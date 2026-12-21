@@ -17,6 +17,7 @@ jobs:
       - run: python computations/exp001_idempotents/exp001.py --seed 2026 --trials 200
       - run: python computations/exp002_group_algebras/exp002.py --max-n 40 --primes 2 3 5 7 11
       - run: python computations/exp003_sl_elementary/exp003.py --seed 2026 --trials 300
+      - run: python computations/exp004_FxM2/exp004.py --primes 2 3 5 7
   lean:
     runs-on: ubuntu-latest
     defaults:
