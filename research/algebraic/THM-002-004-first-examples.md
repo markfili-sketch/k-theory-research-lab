@@ -1,7 +1,7 @@
 # First examples: $\mathbb Z$, finite products of fields, matrix rings
 
-All three are **known results**. Proofs below are complete; review status is **self-review** only; no formalization yet.
-Conventions: `00-conventions.md`. Sources: REF-001 (Weibel Ch. II §2), REF-002 (Rosenberg Ch. 1); pinpoint references not yet checked.
+All three are **known results**. Proofs below are complete. Review: THM-004 **independently reviewed** 2026-12-21 (accepted with minor corrections, applied; `reports/review-THM-001-004.md`); THM-002, THM-003 self-review only. No formalization yet.
+Conventions: `00-conventions.md`. Sources: REF-001, Weibel Ch. II: Ex. 2.1.2 ($K_0(M_n(F))\cong\mathbb Z$ by length, $[V]\mapsto1$, free modules generate a subgroup of index $n$), Ex. 2.1.3 (products), §2 unnumbered paragraph (fields, local rings, PIDs). Checked 2026-12-21 on the author's PDF.
 
 ---
 
@@ -36,19 +36,19 @@ is an isomorphism. Under it $[R]\mapsto(1,\ldots,1)$ and $[R e_i]=[F_i]\mapsto$ 
 
 ## THM-004 — $K_0(M_n(F))\cong\mathbb Z$, and $[M_n(F)]=n\,[V]$
 
-**Statement.** Let $R=M_n(F)$, $n\ge1$, and $V=F^n$ (column vectors), a simple left $R$-module. Then
+**Statement.** Let $R=M_n(F)$, $n\ge1$, and $V=F^n$ (column vectors), a simple left $R$-module (if $v_j\neq0$, the matrix whose $j$-th column is $w\,v_j^{-1}$ and other columns zero sends $v\mapsto w$, so $Rv=V$; simplicity is not used below). Then
 
 1. every f.g. left $R$-module $M$ is isomorphic to $V^m$ for a unique $m$, namely $m=\dim_F(E_{11}M)=\dim_F(M)/n$;
 2. $\mu:K_0(R)\to\mathbb Z$, $[M]\mapsto\dim_F(M)/n$, is an isomorphism, $[V]\mapsto1$ is a generator;
 3. the regular module satisfies $R\cong V^n$, hence $[R]=n[V]\mapsto n$.
 
 **Proof.**
-* *$R\cong V^n$.* The $j$-th column of a matrix gives an $R$-linear isomorphism $R\to V^n$, $A\mapsto(Ae_1,\ldots,Ae_n)$. Equivalently, $R=\bigoplus_j RE_{jj}$ and $RE_{jj}\cong V$. In particular $V\cong RE_{11}$ is projective.
+* *$R\cong V^n$.* The columns of a matrix give an $R$-linear isomorphism $R\to V^n$, $A\mapsto(A\varepsilon_1,\ldots,A\varepsilon_n)$, where $\varepsilon_j$ is the $j$-th standard column vector. Equivalently, $R=\bigoplus_j RE_{jj}$ and $RE_{jj}\cong V$. In particular $V\cong RE_{11}$ is projective.
 * *Structure of $M$.* $F$ acts on $M$ through the scalar matrices, which are central. Put $M_i=E_{ii}M$. Since $\sum_iE_{ii}=1$ and the $E_{ii}$ are orthogonal idempotents, $M=\bigoplus_iM_i$ as $F$-spaces, and $E_{i1}:M_1\to M_i$ is $F$-linear with inverse $E_{1i}$. Choose an $F$-basis $x_1,\ldots,x_m$ of $M_1$ (finite since $M$ is f.g. over $R$, hence over $F$). Define
 $$\varphi:V^m\to M,\qquad (v^{(1)},\ldots,v^{(m)})\mapsto\sum_{k=1}^m\sum_{i=1}^n v^{(k)}_iE_{i1}x_k .$$
-  *$R$-linearity* (checked on matrix units): $E_{ab}\sum_iv_iE_{i1}x=v_bE_{a1}x$, and $(E_{ab}v)_i=\delta_{ia}v_b$ gives the same. *Bijectivity:* $\varphi$ sends the $F$-basis $\{e_i\text{ in slot }k\}$ of $V^m$ to $\{E_{i1}x_k\}$, which is an $F$-basis of $\bigoplus_iM_i=M$.
+  *$R$-linearity:* $\varphi$ is $F$-linear and $R$ is $F$-spanned by the $E_{ab}$, with scalar matrices commuting with every $E_{ab}$; so it suffices to check matrix units: $E_{ab}\sum_iv_iE_{i1}x=v_bE_{a1}x$, and $(E_{ab}v)_i=\delta_{ia}v_b$ gives the same. *Bijectivity:* $\varphi$ sends the $F$-basis $\{e_i\text{ in slot }k\}$ of $V^m$ to $\{E_{i1}x_k\}$, which is an $F$-basis of $\bigoplus_iM_i=M$.
 * *Uniqueness of $m$.* $\dim_F V^m=nm$, so $m=\dim_FM/n$.
-* Hence every f.g. module is projective, $V(R)\to\mathbb N$, $\langle M\rangle\mapsto\dim_FM/n$, is a monoid isomorphism, and Steps 3–7 of THM-001 give $\mu$. ∎
+* Hence every f.g. module is projective, $V(R)\to\mathbb N$, $\langle M\rangle\mapsto\dim_FM/n$, is a monoid isomorphism, and Steps 3–7 of THM-001, with $[F]$ replaced by $[V]$ and $F^p$ by $V^p$, give $\mu$. ∎
 
 **Regular module vs simple module.** Under $K_0(M_n(F))\cong\mathbb Z$:
 
@@ -57,6 +57,6 @@ $$\varphi:V^m\to M,\qquad (v^{(1)},\ldots,v^{(m)})\mapsto\sum_{k=1}^m\sum_{i=1}^
 | simple $V=F^n\cong R E_{11}$ | $n$ | $1$ (generator) |
 | regular $R=M_n(F)$ | $n^2$ | $n$ |
 
-So for $n\ge2$ the class of the ring is **not** a generator. The abstract group $K_0$ cannot distinguish $M_n(F)$ from $F$; the pair $(K_0(R),[R])=(\mathbb Z,n)$ can, and so can the ordered triple $(K_0(R),K_0(R)^+,[R])=(\mathbb Z,\mathbb N,n)$. This is the algebraic shadow of Morita invariance: $M\mapsto E_{11}M$ is an equivalence $R\text{-Mod}\simeq F\text{-Mod}$ inducing $K_0(M_n(F))\cong K_0(F)$ that sends $[V]\mapsto[F]$ and $[R]\mapsto n[F]$. The map $\iota_*:K_0(F)\to K_0(M_n(F))$ induced by the ring map $F\to M_n(F)$ (scalars) sends $[F]\mapsto[M_n(F)]=n[V]$, i.e. it is **multiplication by $n$**, not the Morita isomorphism. Confusing the two is a classic error.
+So for $n\ge2$ the class of the ring is **not** a generator. The abstract group $K_0$ cannot distinguish $M_n(F)$ from $F$; the pair $(K_0(R),[R])=(\mathbb Z,n)$ can, and so can the ordered triple $(K_0(R),K_0(R)^+,[R])=(\mathbb Z,\mathbb N,n)$. This is the algebraic shadow of Morita invariance: $M\mapsto E_{11}M$ is an equivalence $R\text{-Mod}\simeq F\text{-Mod}$ inducing $K_0(M_n(F))\cong K_0(F)$ that sends $[V]\mapsto[F]$ and $[R]\mapsto n[F]$. The map $s_*:K_0(F)\to K_0(M_n(F))$ induced by the ring map $s:F\to M_n(F)$ (scalars) sends $[F]\mapsto[M_n(F)]=n[V]$, i.e. it is **multiplication by $n$**, not the Morita isomorphism. Confusing the two is a classic error.
 
 **Computational evidence.** EXP-001 checks, on random idempotent matrices over $\mathbb Q$ and $\mathbb F_p$, that $\dim_F(R^ke)=n\cdot\mathrm{rk}(e)$ and $\dim_F E_{11}R^ke=\mathrm{rk}(e)$, i.e. $[R^ke]=\mathrm{rk}_F(e)\,[V]$. This is evidence, not proof.
