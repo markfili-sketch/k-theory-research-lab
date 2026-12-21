@@ -23,7 +23,7 @@ Every objective has a **verification criterion**. An objective is done only when
 - [x] THM-002 K₀(ℤ), THM-003 products of fields, THM-004 M_n(F) with [R] = n[V]
 - [x] EXP-001 exact idempotent experiment + unit tests
 - [x] Lean core of THM-001 compiled locally (no `sorry`, standard axioms only)
-- [ ] CI green on GitHub Actions (Python tests; Lean build)
+- [x] CI green on GitHub Actions (Python tests; Lean build with Mathlib cache)
 - [ ] Markiyan confirms preparation level → re-pace M3–M7
 
 ## Rules of progression
