@@ -16,15 +16,19 @@ Every objective has a **verification criterion**. An objective is done only when
 | **M6** Topological K-theory | 60–80 (→ 2027-03-11) | K⁰(X) via vector bundles, Swan's theorem (hypotheses: X compact Hausdorff), K⁰(point), K̃⁰(S²) statement, Bott periodicity statement | each link algebraic ↔ topological justified by a cited theorem with hypotheses |
 | **M7** C*-algebras | 75–90 (→ 2027-03-21) | K₀ of a unital C*-algebra via projections; K₀(ℂ), K₀(M_n(ℂ)) (same group, different order unit, cf. THM-004), K₀(C(X)) = K⁰(X) | comparison note distinguishing the three K₀'s; draft survey paper `papers/` |
 
-## Detailed objectives — M1 (current)
+## Status by milestone (updated 2026-12-21)
 
-- [x] DEF-001…005, LEM-001: conventions (`research/algebraic/00-conventions.md`)
-- [x] THM-001 K₀(F) ≅ ℤ, proof + self-review
-- [x] THM-002 K₀(ℤ), THM-003 products of fields, THM-004 M_n(F) with [R] = n[V]
-- [x] EXP-001 exact idempotent experiment + unit tests
-- [x] Lean core of THM-001 compiled locally (no `sorry`, standard axioms only)
-- [x] CI green on GitHub Actions (Python tests; Lean build with Mathlib cache)
-- [ ] Markiyan confirms preparation level → re-pace M3–M7
+| Milestone | Criterion met? | Evidence |
+|---|---|---|
+| M1 | yes | THM-001…004, EXP-001, Lean core, CI green |
+| M2 | yes, with one recorded gap | THM-005…010, EX-001; independent review of THM-001/004 (`reports/`); Weibel pinpoints checked. Gap: THM-010 is a sketch (LEM-002 / Steinitz cited); arXiv/zbMATH not reachable, replaced by publisher and author pages |
+| M3 | yes | `KTheoryLab/K0.lean`: V(R), K₀(R), K₀(D) ≃+ ℤ; standard axioms only |
+| M4 | partly | EXP-002 (𝔽_p[C_n], three methods), EXP-001. Not done: K̃₀(ℤ[G]) for small G (needs locally free class groups; deferred) |
+| M5 | yes | THM-012 proved, EXP-003; higher K only cited (THM-013–015) |
+| M6 | yes | Swan, Bott cited with hypotheses; THM-017 deduction |
+| M7 | yes (draft) | comparison note `research/operator/`; survey draft `papers/k0-foundations/main.tex` compiled in CI |
+
+Open across milestones: Markiyan's preparation level (issue #9); independent review of THM-005…012; formalization beyond THM-001; reading full texts behind cited results (Swan, Quillen, RLL, Blackadar).
 
 ## Rules of progression
 

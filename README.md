@@ -19,6 +19,9 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 | `RESEARCH_STATE.md` | current results, gaps, failed attempts, next action |
 | `AGENTS.md` | roles, inputs, outputs and verification criteria |
 | `research/algebraic/` | conventions, definitions and proofs (Markdown + LaTeX) |
+| `research/topological/`, `research/operator/` | topological and C*-algebra K-theory (cited bridges) |
+| `reports/` | independent reviews |
+| `papers/` | survey draft (LaTeX, compiled in CI) |
 | `assets/logo/` | lab logo (wordmark and mark, light/dark SVG); the mark is the lattice $\mathbb{N}\times\mathbb{N}$ with the diagonals $(a,b)\sim(a+c,b+c)$ of the Grothendieck completion |
 | `literature/` | `references.bib` (verified entries only) and `search-log.md` |
 | `computations/` | reproducible experiments (exact arithmetic) |
@@ -29,16 +32,26 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 
 | Id | Statement | Proof | Review | Lean |
 |---|---|---|---|---|
-| THM-001 | $K_0(F)\cong\mathbb Z$, $[F]\mapsto1$ | complete | self-review | abstract core (see RESEARCH_STATE) |
-| THM-002 | $K_0(\mathbb Z)\cong\mathbb Z$ | complete | self-review | — |
-| THM-003 | $K_0(F_1\times\cdots\times F_k)\cong\mathbb Z^k$ | complete | self-review | — |
-| THM-004 | $K_0(M_n(F))\cong\mathbb Z$, $[M_n(F)]=n[F^n]$ | complete | self-review | — |
+| THM-001 | $K_0(D)\cong\mathbb Z$ for a field or division ring, $[D]\mapsto1$ | complete | independent | compiled (`K0.equivInt`) |
+| THM-002, 009 | $K_0(\mathbb Z)\cong\mathbb Z$; PIDs | complete | self-review | — |
+| THM-003, 006 | finite products: $K_0(R_1\times R_2)\cong K_0(R_1)\oplus K_0(R_2)$ | complete | self-review | — |
+| THM-004, 007 | $K_0(M_n(R))\cong K_0(R)$, $[M_n(F)]=n[F^n]$ | complete | independent (004) | — |
+| THM-005 | functoriality | complete | self-review | — |
+| THM-008 | local rings | complete | self-review | — |
+| THM-010 | Dedekind: $K_0\cong\mathbb Z\oplus\mathrm{Cl}$ | sketch (Steinitz cited) | self-review | — |
+| THM-011 | semisimple rings; $\mathbb F_p[C_n]$, $p\nmid n$ | complete (Wedderburn cited) | self-review | — |
+| THM-012 | $K_1(F)\cong F^\times$ | complete | self-review | — |
+| THM-013–021 | Whitehead, $K_*(\mathbb F_q)$, Swan, Bott, C*-algebra $K_0$ | cited | — | — |
+
+Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods), EXP-003 ($SL_n=E_n$). Survey draft: `papers/k0-foundations/main.tex`.
 
 ## Reproduce
 
 ```bash
 python3 -m unittest discover -s tests -v
 python3 computations/exp001_idempotents/exp001.py --seed 2026 --trials 200
+python3 computations/exp002_group_algebras/exp002.py
+python3 computations/exp003_sl_elementary/exp003.py
 cd formalization/lean && lake exe cache get && lake build KTheoryLab.AxiomCheck
 ```
 
