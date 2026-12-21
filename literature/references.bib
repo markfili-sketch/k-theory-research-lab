@@ -1,0 +1,66 @@
+% K-Theory Research Lab — bibliography.
+% Rule: an entry is added only after author, title, venue, year and identifiers
+% were checked against a primary page. The `note` field records what was
+% verified, when, and how. Unverified fields are left out, not guessed.
+
+@book{REF-001-Weibel-Kbook,
+  author    = {Weibel, Charles A.},
+  title     = {The {$K$}-book: An Introduction to Algebraic {$K$}-theory},
+  series    = {Graduate Studies in Mathematics},
+  volume    = {145},
+  publisher = {American Mathematical Society},
+  address   = {Providence, RI},
+  year      = {2013},
+  isbn      = {978-0-8218-9132-2},
+  url       = {https://sites.math.rutgers.edu/~weibel/Kbook.html},
+  note      = {Verified 2026-12-21: series, volume, year and chapter list on the author's page;
+               ISBN from a bookseller listing (secondary). Author's page links a free PDF.
+               Used: Ch. II (K_0), sections 1 (group completion) and 2 (K_0 of a ring).}
+}
+
+@book{REF-002-Rosenberg-AKT,
+  author    = {Rosenberg, Jonathan},
+  title     = {Algebraic {$K$}-Theory and Its Applications},
+  series    = {Graduate Texts in Mathematics},
+  volume    = {147},
+  publisher = {Springer-Verlag},
+  address   = {New York},
+  year      = {1994},
+  isbn      = {978-0-387-94248-3},
+  note      = {Verified 2026-12-21 via library catalogue records and the Springer ISBN link
+               (search result listing only; full text not accessed). DOI not yet checked.}
+}
+
+@book{REF-003-Milnor-IntroAKT,
+  author    = {Milnor, John},
+  title     = {Introduction to Algebraic {$K$}-Theory},
+  series    = {Annals of Mathematics Studies},
+  volume    = {72},
+  publisher = {Princeton University Press},
+  address   = {Princeton, NJ},
+  year      = {1971},
+  note      = {Verified 2026-12-21 via Princeton University Press and library catalogue listings
+               (search results only; full text not accessed).}
+}
+
+@article{REF-004-Kaplansky-Projective,
+  author  = {Kaplansky, Irving},
+  title   = {Projective Modules},
+  journal = {Annals of Mathematics. Second Series},
+  volume  = {68},
+  year    = {1958},
+  pages   = {372--377},
+  note    = {Verified 2026-12-21 via the Stacks Project bibliography (secondary).
+             Full text not accessed. Used only for: projectives over local rings are free.}
+}
+
+@misc{REF-005-Mathlib-GrothendieckGroup,
+  author       = {{The mathlib Community}},
+  title        = {Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup},
+  howpublished = {Lean 4 library mathlib4, tag v4.37.1, commit 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf},
+  url          = {https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/GroupTheory/MonoidLocalization/GrothendieckGroup.lean},
+  year         = {2025},
+  note         = {Source read 2026-12-21. Defines Algebra.GrothendieckGroup / GrothendieckAddGroup
+                  as the localization at the top submonoid, with `of`, `lift` (universal property)
+                  and `of_injective` for cancellative monoids. File copyright 2025, A. J. Best, Y. Dillies.}
+}
