@@ -16,19 +16,19 @@ Every objective has a **verification criterion**. An objective is done only when
 | **M6** Topological K-theory | 60–80 (→ 2027-03-11) | K⁰(X) via vector bundles, Swan's theorem (hypotheses: X compact Hausdorff), K⁰(point), K̃⁰(S²) statement, Bott periodicity statement | each link algebraic ↔ topological justified by a cited theorem with hypotheses |
 | **M7** C*-algebras | 75–90 (→ 2027-03-21) | K₀ of a unital C*-algebra via projections; K₀(ℂ), K₀(M_n(ℂ)) (same group, different order unit, cf. THM-004), K₀(C(X)) = K⁰(X) | comparison note distinguishing the three K₀'s; draft survey paper `papers/` |
 
-## Status by milestone (updated 2026-12-21)
+## Status by milestone (updated 2026-12-22)
 
 | Milestone | Criterion met? | Evidence |
 |---|---|---|
 | M1 | yes | THM-001…004, EXP-001, Lean core, CI green |
 | M2 | yes, with one recorded gap | THM-005…010, EX-001; independent review of THM-001/004 (`reports/`); Weibel pinpoints checked. THM-010 completed with LEM-002/LEM-005; arXiv/zbMATH not reachable, replaced by publisher and author pages |
-| M3 | yes | `KTheoryLab/K0.lean`: V(R), K₀(R), K₀(D) ≃+ ℤ; standard axioms only |
+| M3 | yes, extended 2026-12-22 | `KTheoryLab/K0.lean`: V(R), K₀(R), K₀(D) ≃+ ℤ; `Product.lean` (THM-006), `Matrix.lean` (THM-007), `Examples.lean` ($F\times F$, $M_n(D)$, $F\times M_2(F)$); 30 declarations checked, standard axioms only |
 | M4 | partly | EXP-002 (𝔽_p[C_n], three methods), EXP-001. Not done: K̃₀(ℤ[G]) for small G (needs locally free class groups; deferred) |
 | M5 | yes | THM-012 proved, EXP-003; higher K only cited (THM-013–015) |
 | M6 | yes | Swan, Bott cited with hypotheses; THM-017 deduction |
 | M7 | yes (draft) | comparison note `research/operator/`; survey draft `papers/k0-foundations/main.tex` compiled in CI |
 
-Open across milestones: Markiyan's preparation level (issue #9); independent review of THM-005…012; formalization beyond THM-001; reading full texts behind cited results (Swan, Quillen, RLL, Blackadar).
+Open across milestones: Markiyan's preparation level (issue #9); independent review of THM-002, THM-003 (THM-005…012 reviewed 2026-12-21, THM-008 re-checked 2026-12-22); Lean base change (L6), THM-008–012 not formalized; reading full texts behind cited results (Swan, Quillen, RLL, Blackadar).
 
 ## Rules of progression
 

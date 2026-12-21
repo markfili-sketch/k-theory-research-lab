@@ -1,24 +1,32 @@
 # Research state
 
-_Last updated: 2026-12-21 (night): self-contained THM-010 and second round of independent reviews._
+_Last updated: 2026-12-22: consolidation steps 4–6 (documents aligned; Lean products, Morita and $F\times M_2(F)$)._
 
 ## Results
+
+Statuses aligned with `README.md` and the notes on 2026-12-22 (earlier versions of this table predated the second review round).
 
 | Id | Kind | Proof | Review | Formalization | File |
 |---|---|---|---|---|---|
 | DEF-001…005, LEM-001 | definitions, known result | complete | self-review | V(R), K₀(R) in Lean | `research/algebraic/00-conventions.md` |
-| THM-001 $K_0(D)\cong\mathbb Z$ (fields, division rings) | known result | complete | **independent** (accepted, minor corrections applied) | **compiled** | `research/algebraic/THM-001-K0-field.md` |
-| THM-002 $K_0(\mathbb Z)$, THM-003 products of fields | known result | complete | self-review | none | `THM-002-004-first-examples.md` |
-| THM-004 $K_0(M_n(F))$, $[R]=n[V]$ | known result | complete | **independent** (accepted, minor corrections applied) | none | same |
-| THM-005 functoriality, THM-006 products, THM-007 matrix Morita, THM-008 local, THM-009 PID | known result | complete | self-review (007 partly checked by the independent reviewer) | none | `THM-005-010-structure-of-K0.md` |
-| THM-010 Dedekind $\mathbb Z\oplus\mathrm{Cl}$, LEM-002, LEM-005 | known result | complete modulo standard facts ($\bigwedge$, invertible ideals) | self-review | none | same |
-| EX-001 order-2 element in $K_0(\mathbb Z[\sqrt{-5}])$ | deduction | complete | self-review | none | same |
-| THM-011 semisimple, $\mathbb F_p[C_n]$ | known result / deduction | complete modulo Wedderburn | self-review | none | `THM-011-semisimple-and-group-algebras.md` |
-| LEM-003, LEM-004, THM-012 $K_1(F)\cong F^\times$ | known result | complete | self-review | none | `THM-012-K1-and-higher.md` |
+| THM-001 $K_0(D)\cong\mathbb Z$ (fields, division rings) | known result | complete | independent | compiled (`K0.equivInt`) | `THM-001-K0-field.md` |
+| THM-002 $K_0(\mathbb Z)$, THM-003 products of fields | known result | complete | self-review | THM-003 for two division rings: compiled (`K0.prodEquivIntInt`) | `THM-002-004-first-examples.md` |
+| THM-004 $K_0(M_n(F))$, $[R]=n[V]$ | known result | complete | independent | compiled (`K0.matrixEquivInt_regular`, `_column`) | same |
+| THM-005 functoriality | known result | complete | independent (review A) | none | `THM-005-010-structure-of-K0.md` |
+| THM-006 products | known result | complete | independent (review A) | compiled, arbitrary rings, via central idempotents (`K0.prodEquiv`); identification with base change not formalized | same |
+| THM-007 matrix Morita | known result | complete | independent (review A) | compiled, $n\ge1$, via Mathlib's `ModuleCat.matrixEquivalence` (`K0.matrixEquiv`) | same |
+| THM-008 local rings | known result | complete (circular step fixed 2026-12-22) | independent + targeted re-check (`reports/review-3-THM-008.md`) | none | same |
+| THM-009 PID | known result | complete | independent (review A) | none | same |
+| THM-010 Dedekind $\mathbb Z\oplus\mathrm{Cl}$, LEM-002, LEM-005–010 | known result | complete, self-contained | independent (review B) | none | `THM-010-dedekind.md` |
+| EX-001 order-2 element in $K_0(\mathbb Z[\sqrt{-5}])$ | deduction | (i) $2x=0$, (ii) $x\ne0$ complete; (iii) full group cited | independent (review B) | none | `THM-005-010-structure-of-K0.md` |
+| THM-011 semisimple, $\mathbb F_p[C_n]$; THM-011a ordered group | known result / deduction | complete modulo Wedderburn | independent (review C) | $F\times M_2(F)$ values compiled (`thetaFM2_*`); cone not formalized | `THM-011-semisimple-and-group-algebras.md` |
+| LEM-003, LEM-004, THM-012 $K_1(F)\cong F^\times$ | known result | complete | independent (review C) | none | `THM-012-K1-and-higher.md` |
 | THM-013–015 Whitehead, $K_1(\mathbb Z)$, $K_*(\mathbb F_q)$ | known result | cited | — | — | same |
-| THM-016–018 Swan, point, Bott | known / deduction | cited / complete (017) | self-review | — | `research/topological/` |
-| THM-019–021 C*-algebra $K_0$ | deduction / known | complete (019) / cited | self-review | — | `research/operator/` |
-| EXP-001, EXP-002, EXP-003 | computational evidence | — | — | — | `computations/` |
+| THM-016, 018 Swan, Bott | known result | cited | — | — | `research/topological/` |
+| THM-017 $K^0_{\mathrm{top}}(\mathrm{pt})\cong\mathbb Z$ | deduction | complete (direct proof) | independent (review C) | none | same |
+| THM-019 $K_0^{C^*}(M_n(\mathbb C))\cong\mathbb Z$ | deduction | complete (direct proof) | independent (review C) | none | `research/operator/` |
+| THM-020, 021 C*-algebra bridges | known result | cited | — | — | same |
+| EXP-001 … EXP-004 | computational evidence | — | — | — | `computations/` |
 
 ## Verification performed (actual outputs, 2026-12-21)
 
@@ -73,7 +81,7 @@ REF-001…010 in `literature/references.bib`; queries and access levels in `lite
 - M4: $\tilde K_0(\mathbb Z[G])$ for small $G$ not done (needs locally free class groups and sources).
 - THM-002, THM-003 reviewed only by self-review.
 - THM-010 not formalized in Lean.
-- Lean covers THM-001 only; THM-004/007 (Morita) would need module-category equivalences in Mathlib.
+- Lean: THM-005 (functoriality, base change) and the identification $e_1P\cong R_1\otimes_{R_1\times R_2}P$ in THM-006 are not formalized (plan step L6); the positive cone of THM-011a is not formalized.
 - arXiv / zbMATH Open not reachable from the cloud environment.
 - Preparation level of Markiyan unconfirmed (issue #9).
 
@@ -82,8 +90,20 @@ REF-001…010 in `literature/references.bib`; queries and access levels in `lite
 - Lean, `Basic.lean` first build: `simp` unfolded `GrothendieckAddGroup.of` and stalled; fixed with `rw` + definitional `show`.
 - Lean, `K0.lean` first build: instance-implicit structure fields `[x : C carrier]` were rejected in this Lean version (error "Unknown identifier `carrier`"); fixed with explicit fields + `attribute [instance]`. Missing imports for `Module.finrank_zero_of_subsingleton` and `Module.Free.of_divisionRing` fixed by importing `Mathlib.LinearAlgebra.Dimension.Finite` and `Mathlib.LinearAlgebra.Basis.VectorSpace`.
 
+## Consolidation, steps 4–6 (2026-12-22)
+
+* **Documents aligned:** this table rewritten to the statuses of `README.md` and the notes (it still showed pre-review statuses); `ROADMAP.md` status and open items updated; paper status section updated.
+* **Lean L1** `Completion.lean`: maps of completions, transport of equivalences, $G(M\times N)\simeq G(M)\times G(N)$.
+* **Lean L3** `Product.lean`: $V(R\times S)\simeq V(R)\times V(S)$ and $K_0(R\times S)\simeq K_0(R)\times K_0(S)$ for arbitrary rings (no commutativity), via the central idempotents $(1,0)$, $(0,1)$; finiteness and projectivity transferred with the lifting property. Values: $[R\times S]\mapsto([R],[S])$, $[R\times0]\mapsto([R],0)$, $[0\times S]\mapsto(0,[S])$; for division rings $\mathbb Z^2$ with $(1,1)$, $(1,0)$, $(0,1)$.
+* **Lean L4** `Matrix.lean`: $K_0(M_n(R))\simeq K_0(R)$ for $n\ge1$, restricting Mathlib's `ModuleCat.matrixEquivalence` (columns $Q\mapsto Q^n$, corner $M\mapsto E_{00}M$) to f.g. projectives; projectivity transported by `Equivalence.map_projective_iff`. $[M_n(R)]\mapsto[R^n]$, $[R^n_{\mathrm{col}}]\mapsto[R]$.
+* **Lean L5** `Examples.lean`: $K_0(M_n(D))\simeq\mathbb Z$ with $[M_n(D)]\mapsto n$, $[D^n_{\mathrm{col}}]\mapsto1$; for $A=F\times M_2(F)$, $\theta[F\times0]=(1,0)$, $\theta[0\times F^2_{\mathrm{col}}]=(0,1)$, $\theta[A]=(1,2)$ and $[A]=[F\times0]+2[0\times F^2_{\mathrm{col}}]$.
+* **Verification (actual output):** `lake build KTheoryLab` success (3653 jobs); `scripts/check_axioms.py` → `OK (30 declarations, axioms within ['Classical.choice', 'Quot.sound', 'propext'])`; no `sorry`/`admit`. Mathlib's `Mathlib.RingTheory.Morita.Matrix` and category files were built from source locally (about 4 minutes).
+* **EXP-004:** $\theta$ recomputed over $\mathbb F_p$, $p\in\{2,3,5,7\}$, for $F\times0$, both columns and $A$, in the Lean order; also checks left-ideal closure, $\dim_F M=\theta_1+2\theta_2$, additivity and that a component swap is detected. 16 cases, 0 failures. `Ran 23 tests … OK`.
+* **Failed attempts:** in `Completion.lean`, `simp` again unfolded `GrothendieckAddGroup.of` (fixed with `simp only`/`rw`); a componentwise `Module (R × S) (A × B)` instance would create a diamond with the regular module, so a type synonym `PMod` is used; `M ≃ₗ[R × S] A × B ≃ₗ ...` parsed with the wrong precedence until parenthesized.
+
 ## Next action
 
-1. Independent review of THM-007, THM-010, THM-012 (issue #15).
-2. Lean: $K_0(R_1\times R_2)$ and the matrix Morita isomorphism (issue #16).
-3. M4 extension: $K_0$ of $\mathbb Z[C_p]$ via Rim's theorem, source to be located (issue #17).
+1. L6: base change (THM-005) and the identification of the projection maps in L3 with base change; the regression test $(a,b)\mapsto(2a,2b)$ vs $(2b,2a)$ on $F\times F$ from the consolidation plan.
+2. EXP-002, modular cases $p\mid n$ (consolidation plan, §5A).
+3. M4 extension: $K_0(\mathbb Z[C_p])$ via Rim's theorem, source to be located (issue #17).
+4. Independent review of THM-002, THM-003.
