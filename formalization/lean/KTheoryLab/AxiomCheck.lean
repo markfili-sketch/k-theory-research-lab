@@ -1,0 +1,4 @@
+import KTheoryLab.Basic
+#print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
+#print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
+#print axioms KTheoryLab.grothendieckNatEquivInt
