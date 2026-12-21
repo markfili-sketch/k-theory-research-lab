@@ -32,7 +32,10 @@ class Fp:
         return a % self.p
 
     def inv(self, a):
-        return pow(a % self.p, self.p - 2, self.p)
+        a %= self.p
+        if a == 0:
+            raise ZeroDivisionError(f"0 has no inverse in F_{self.p}")
+        return pow(a, self.p - 2, self.p)
 
     def rand(self, rng):
         return rng.randrange(self.p)
@@ -156,6 +159,8 @@ def bfs_order_sl2(p):
 
 
 def run(seed, trials):
+    if not isinstance(trials, int) or trials < 1:
+        raise ValueError(f"trials must be a positive integer, got {trials!r}")
     rng = random.Random(seed)
     fields = [Q(), Fp(2), Fp(3), Fp(5), Fp(7), Fp(101)]
     fails = []
@@ -165,7 +170,7 @@ def run(seed, trials):
         A = random_sl(K, n, rng)
         ops = reduce_to_identity(K, A)
         if rebuild(K, n, ops) != A:
-            fails.append(("Q1", t, K.name, n))
+            fails.append(("Q1", t, K.name, n, [[str(x) for x in r] for r in A]))
         if n >= 3:
             i, j, k = rng.sample(range(n), 3)
             a = K.rand(rng)
@@ -184,6 +189,8 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--trials", type=int, default=300)
     a = ap.parse_args(argv)
+    if a.trials < 1:
+        ap.error("--trials must be a positive integer")
     fails, orders = run(a.seed, a.trials)
     print(f"python {sys.version.split()[0]}  seed={a.seed}  trials={a.trials}")
     print(f"|<e12(1), e21(1)>| vs p(p^2-1): {orders}")

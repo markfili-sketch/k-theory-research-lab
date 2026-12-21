@@ -19,7 +19,7 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 
 | # | Query / URL | Found | Access | Limits |
 |---|---|---|---|---|
-| 7 | Weibel, Ch. II PDF (author's site) | II Ex. 2.1.2 ($K_0(M_n(F))$, index $n$), Ex. 2.1.3 (products), Cor. 2.6.3 ($K_0\cong H_0\oplus\mathrm{Pic}$, 1-dim. noetherian), Cor. 2.7.1 + Ex. 2.7.2 (Morita), §2 unnumbered paragraph (fields, local rings, PIDs), stable isomorphism criterion | full text, read through an automated extraction tool (quotes checked against its output, not by eye) | last ~17% of the PDF not read |
+| 7 | Weibel, Ch. II PDF (author's site) | II Ex. 2.1.2 ($K_0(M_n(F))$, index $n$), p. 6 product paragraph at the end of Ex. 2.1.3 (Ex. 2.1.3 itself: flasque rings; corrected 2026-12-22 after external reading), Ex. 2.1.4 (semisimple), Cor. 2.6.3 ($K_0\cong H_0\oplus\mathrm{Pic}$, 1-dim. noetherian), Cor. 2.7.1 + Ex. 2.7.2 (Morita), §2 unnumbered paragraph (fields, local rings, PIDs), stable isomorphism criterion | full text, read through an automated extraction tool (quotes checked against its output, not by eye) | last ~17% of the PDF not read |
 | 8 | Weibel, Ch. III PDF | III Def. 1.1 ($K_1$), Ex. 1.1.2 ($K_1(F)=F^\times$), Ex. 1.1.4 (matrices), Lemma 1.3.3 (Whitehead), Ex. 1.3.5 (Euclidean, $K_1(\mathbb Z)$), Prop. 1.6.4 (Morita) | same | Matsumoto's theorem number not found in the read part |
 | 9 | `Swan 1962 "Vector bundles and projective modules"` → ams.org | REF-007 with DOI, MR | publisher metadata | theorem text not read |
 | 10 | `Rørdam Larsen Laustsen ... Student Texts 49` → cambridge.org | REF-009 | publisher preface page | series number from secondary listing |

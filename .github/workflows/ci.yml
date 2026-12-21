@@ -5,11 +5,14 @@ on:
 jobs:
   python:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
       - run: python computations/exp001_idempotents/exp001.py --seed 2026 --trials 200
       - run: python computations/exp002_group_algebras/exp002.py --max-n 40 --primes 2 3 5 7 11
@@ -27,11 +30,22 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lake exe cache get
       - run: lake build KTheoryLab
-      - name: Axioms and no sorry
+      - name: Check Lean declarations and axioms
+        shell: bash
         run: |
-          ! grep -rnE '\bsorry\b|\badmit\b' KTheoryLab
-          lake env lean KTheoryLab/AxiomCheck.lean | tee axioms.txt
-          ! grep -q sorryAx axioms.txt
+          set -euo pipefail
+          if grep -rnwE 'sorry|admit' KTheoryLab; then
+            echo "sorry/admit found in sources" >&2
+            exit 1
+          fi
+          lake env lean KTheoryLab/AxiomCheck.lean 2>&1 | tee axioms.txt
+          test -s axioms.txt
+          python3 scripts/check_axioms.py axioms.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-axioms-log
+          path: formalization/lean/axioms.txt
   paper:
     runs-on: ubuntu-latest
     steps:
@@ -41,6 +55,14 @@ jobs:
           root_file: main.tex
           working_directory: papers/k0-foundations
           latexmk_use_lualatex: false
+      - name: No unresolved citations or references
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE "undefined|Citation .* undefined" papers/k0-foundations/main.log; then
+            echo "unresolved citations or references" >&2
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: k0-foundations-pdf

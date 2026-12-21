@@ -5,7 +5,7 @@ Status legend used throughout the repository:
 | Field | Values |
 |---|---|
 | Kind | definition · known result · deduction · conjecture · heuristic · computational evidence · open question |
-| Proof | none · sketch · complete |
+| Proof | none · sketch · complete · cited (stated with a checked source, not proved here) |
 | Review | not reviewed · self-review · independent review |
 | Formalization | none · statement · compiled (no `sorry`) |
 

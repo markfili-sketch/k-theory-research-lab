@@ -1,0 +1,47 @@
+"""Check the output of `lake env lean KTheoryLab/AxiomCheck.lean`.
+
+Fails (non-zero exit) if the log is empty, if a declaration in EXPECTED is
+missing or duplicated, if an unexpected declaration appears, or if any
+declaration depends on an axiom outside ALLOWED (e.g. `sorryAx`).
+Format parsed: Lean 4.37.1 `#print axioms` output.
+
+Usage: python3 scripts/check_axioms.py axioms.txt
+"""
+from pathlib import Path
+import re
+import sys
+
+EXPECTED = {
+    "KTheoryLab.grothendieckEquivIntOfEquivNat",
+    "KTheoryLab.grothendieckEquivIntOfEquivNat_gen",
+    "KTheoryLab.grothendieckNatEquivInt",
+    "KTheoryLab.K0.equivInt",
+    "KTheoryLab.K0.equivInt_cls",
+    "KTheoryLab.K0.equivInt_regular",
+}
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+PATTERN = re.compile(
+    r"'([^'\n]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
+)
+
+
+def check(log: str) -> str:
+    if not log.strip():
+        raise SystemExit("empty axiom log")
+    seen = set()
+    for match in PATTERN.finditer(log):
+        name, raw = match.groups()
+        if name in seen:
+            raise SystemExit(f"duplicate declaration: {name}")
+        seen.add(name)
+        used = set() if raw is None else {s.strip() for s in raw.split(",") if s.strip()}
+        extra = used - ALLOWED
+        if extra:
+            raise SystemExit(f"{name} depends on disallowed axioms: {sorted(extra)}")
+    if seen != EXPECTED:
+        raise SystemExit(f"unexpected or missing declarations: {sorted(seen ^ EXPECTED)}")
+    return f"OK ({len(seen)} declarations, axioms within {sorted(ALLOWED)})"
+
+
+if __name__ == "__main__":
+    print(check(Path(sys.argv[1]).read_text(encoding="utf-8")))

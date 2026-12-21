@@ -19,7 +19,16 @@ and the classes of the $r$ simple modules $D_i^{n_i}$ form the standard basis.
 
 *Precisions (review C, F2–F4).* THM-006 is applied by induction on $r$, and THM-005 transports $K_0$ along the isomorphism $A\cong\prod M_{n_i}(D_i)$. The simple $A$-modules are exactly the $r$ column modules $D_i^{n_i}$ (with the other factors acting by $0$), and by THM-007 the $i$-th one maps to the $i$-th basis vector. In 11b, a primitive $n$-th root of unity $\zeta$ exists in $\overline{\mathbb F}_p$ because $x^n-1$ is separable, and the minimal polynomial of $\zeta^a$ over $\mathbb F_p$ is $\prod_j(x-\zeta^{ap^j})$ over the Frobenius orbit, so its degree is the orbit size.
 
-**Invariant content.** $K_0(A)$ alone remembers only $r$, the number of simple factors. The order unit $[A]=(n_1,\ldots,n_r)$ remembers the matrix sizes; neither remembers the $D_i$ (e.g. $\mathbb C$ and $\mathbb H$ as $\mathbb R$-algebras both give $(\mathbb Z,1)$).
+**Invariant content (corrected 2026-12-22).** In the basis of the simple classes,
+$$(K_0(A),K_0(A)^+,[A])\cong(\mathbb Z^r,\mathbb N^r,(n_1,\ldots,n_r)).$$
+* The group alone remembers only $r$.
+* The pair (group, regular class) does **not** determine the block sizes when $r\ge2$: for $F\times F$ and $F\times M_2(F)$ the pairs are $(\mathbb Z^2,(1,1))$ and $(\mathbb Z^2,(1,2))$, and $T(x,y)=(x,x+y)$ is a group automorphism with $T(1,1)=(1,2)$. $T$ does not preserve $\mathbb N^2$ ($T^{-1}(1,0)=(1,-1)$).
+* With the positive cone the sizes are recovered up to permutation: a monoid automorphism of $\mathbb N^r$ permutes the indecomposable nonzero elements (the standard basis vectors), so the triple determines the multiset $\{n_1,\ldots,n_r\}$. Equivalently: the regular class *written in the basis of simple classes* determines it.
+* For one block ($r=1$, THM-004) the pair $(\mathbb Z,n)$ already determines $n$ (up to the sign automorphism).
+* Neither determines the $D_i$ (e.g. $\mathbb C$ and $\mathbb H$ as $\mathbb R$-algebras both give $(\mathbb Z,\mathbb N,1)$).
+* For a general ring, $K_0(R)^+$ denotes the image of $V(R)$; whether the induced preorder is an order is a separate question (it is for semisimple rings, by the above).
+
+Source: Weibel II Ex. 2.1.4 (semisimple rings), p. 6.
 
 ## THM-011b — $\mathbb F_p[C_n]$ with $p\nmid n$
 

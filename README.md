@@ -37,11 +37,12 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 | THM-003, 006 | finite products: $K_0(R_1\times R_2)\cong K_0(R_1)\oplus K_0(R_2)$ | complete | self-review (003); independent (006) | — |
 | THM-004, 007 | $K_0(M_n(R))\cong K_0(R)$, $[M_n(F)]=n[F^n]$ | complete | independent | — |
 | THM-005 | functoriality | complete | independent | — |
-| THM-008 | local rings | complete | independent | — |
+| THM-008 | local rings | complete (circular step fixed 2026-12-22) | independent + targeted re-check | — |
 | THM-010 | Dedekind: $K_0\cong\mathbb Z\oplus\mathrm{Cl}$ | complete, self-contained | independent | — |
 | THM-011 | semisimple rings; $\mathbb F_p[C_n]$, $p\nmid n$ | complete | independent | — |
 | THM-012 | $K_1(F)\cong F^\times$ | complete | independent | — |
-| THM-013–021 | Whitehead, $K_*(\mathbb F_q)$, Swan, Bott, C*-algebra $K_0$ | cited | — | — |
+| THM-013–016, 018, 020, 021 | Whitehead, $K_1(\mathbb Z)$, $K_*(\mathbb F_q)$, Swan, Bott, C*-algebra bridges | cited | — | — |
+| THM-017, 019 | $K^0_{\mathrm{top}}(\mathrm{pt})\cong\mathbb Z$; $K_0^{C^*}(M_n(\mathbb C))\cong\mathbb Z$, $[1]=n$ | complete (direct proofs) | independent | — |
 
 Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods), EXP-003 ($SL_n=E_n$). Survey draft: `papers/k0-foundations/main.tex`.
 
