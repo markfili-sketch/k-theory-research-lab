@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
-    <img alt="Grothendieck-Graph Lab" src="assets/logo/logo-light.svg" width="520">
+    <img alt="K₀ Lab" src="assets/logo/logo-light.svg" width="360">
   </picture>
 </p>
 
