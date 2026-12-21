@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
+    <img alt="Grothendieck-Graph Lab" src="assets/logo/logo-light.svg" width="520">
+  </picture>
+</p>
+
 # K-Theory Research Lab
 
 Computational and formal foundations of algebraic $K_0$, extended gradually to higher, topological and operator K-theory.
@@ -12,6 +19,7 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 | `RESEARCH_STATE.md` | current results, gaps, failed attempts, next action |
 | `AGENTS.md` | roles, inputs, outputs and verification criteria |
 | `research/algebraic/` | conventions, definitions and proofs (Markdown + LaTeX) |
+| `assets/logo/` | lab logo (wordmark and mark, light/dark SVG); the mark is the lattice $\mathbb{N}\times\mathbb{N}$ with the diagonals $(a,b)\sim(a+c,b+c)$ of the Grothendieck completion |
 | `literature/` | `references.bib` (verified entries only) and `search-log.md` |
 | `computations/` | reproducible experiments (exact arithmetic) |
 | `tests/` | unit tests for the computations |

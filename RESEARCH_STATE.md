@@ -51,6 +51,8 @@ REF-001 Weibel, REF-002 Rosenberg, REF-003 Milnor, REF-004 Kaplansky, REF-005 Ma
 - CI (GitHub Actions run 50841530967): Python and Lean jobs both green on main.
 - Markiyan's background to be confirmed to re-pace the roadmap (issue #9).
 
+- Lab name and logo: umbrella name "Grothendieck-Graph Lab" chosen by Markiyan (2026-12-21), logo in `assets/logo/`. Web search found related but distinct names (grothendiecklab.com; IHES "Alexander Grothendieck Laboratory"; "Grothendieck Graph Neural Networks", TMLR 2026). Trademark registries (EUIPO, USPTO, TMview, WIPO) were not reachable from the cloud environment: no trademark clearance was done.
+
 ## Failed attempts (kept)
 
 - Lean, first build: `simp` unfolded `GrothendieckAddGroup.of` into `AddLocalization.addMonoidOf ⊤` and then could not close `dimHom_of`, `hom_ext` and the generator lemma. Fix: avoid `simp` on `of`, use `rw [dimHom, lift_of]` and definitional `show`/`exact`. First unjustified step: relying on `simp` normal form for an `abbrev`.
