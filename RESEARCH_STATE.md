@@ -51,7 +51,7 @@ REF-001 Weibel, REF-002 Rosenberg, REF-003 Milnor, REF-004 Kaplansky, REF-005 Ma
 - CI (GitHub Actions run 50841530967): Python and Lean jobs both green on main.
 - Markiyan's background to be confirmed to re-pace the roadmap (issue #9).
 
-- Lab name and logo: umbrella name "Grothendieck-Graph Lab" chosen by Markiyan (2026-12-21), logo in `assets/logo/`. Web search found related but distinct names (grothendiecklab.com; IHES "Alexander Grothendieck Laboratory"; "Grothendieck Graph Neural Networks", TMLR 2026). Trademark registries (EUIPO, USPTO, TMview, WIPO) were not reachable from the cloud environment: no trademark clearance was done.
+- Lab name and logo: name "K₀ Lab" chosen by Markiyan (2026-12-21), logo in `assets/logo/`. A web search found no lab or project of that name; "K0" is also the neutral kaon (particle physics) and a geotechnical coefficient. Earlier candidates "Grothendieck Lab" and "Grothendieck-Graph Lab" were dropped (grothendiecklab.com; IHES "Alexander Grothendieck Laboratory"; "Grothendieck Graph Neural Networks", TMLR 2026). Trademark registries (EUIPO, USPTO, TMview, WIPO) were not reachable from the cloud environment: no trademark clearance was done.
 
 ## Failed attempts (kept)
 
