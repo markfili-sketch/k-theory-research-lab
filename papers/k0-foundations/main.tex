@@ -15,7 +15,7 @@
 
 \begin{document}
 \begin{abstract}
-We give a self-contained, cross-checked account of the first computations of the Grothendieck group $K_0$ of a ring: fields and division rings, $\Z$, principal ideal domains, local rings, finite products, matrix rings, semisimple rings and the group algebras $\F_p[C_n]$ with $p\nmid n$. Each result carries three independent statuses: a written proof (reviewed independently for the two central cases), exact computational evidence, and, for the field case, a machine-checked proof in Lean~4 with Mathlib. We close with $K_1$ of a field and a comparison with topological and operator $K$-theory, keeping the three theories strictly apart. This is an expository note: all theorems are known; the contribution is the verification apparatus.
+We give a self-contained, cross-checked account of the first computations of the Grothendieck group $K_0$ of a ring: fields and division rings, $\Z$, principal ideal domains, local rings, finite products, matrix rings, semisimple rings and the group algebras $\F_p[C_n]$ with $p\nmid n$. Each result carries independent statuses: a written proof (reviewed independently for the two central cases), exact computational evidence, and, for the field case, a machine-checked proof in Lean~4 with Mathlib. We close with $K_1$ of a field and a comparison with topological and operator $K$-theory, keeping the three theories strictly apart. This is an expository note: all theorems are known; the contribution is the verification apparatus.
 \end{abstract}
 \maketitle
 
@@ -35,7 +35,7 @@ Only F1 and F2 are used: the argument applies to any ring with invariant basis n
 \begin{proposition}[THM-002, 006--009]
 (a) $K_0(R_1\times R_2)\cong K_0(R_1)\oplus K_0(R_2)$. (b) $K_0(R)\cong\Z$ for $R$ local or a PID, in particular for $\Z$. (c) For any ring $R$, $P\mapsto P^n$ and $M\mapsto E_{11}M$ give $K_0(M_n(R))\cong K_0(R)$, under which $[M_n(R)]\leftrightarrow n[R]$; the map induced by $R\to M_n(R)$, $r\mapsto rI_n$, is multiplication by $n$.
 \end{proposition}
-References: \cite[II Ex.~2.1.3, Cor.~2.7.1, Ex.~2.7.2]{REF-001-Weibel-Kbook}. For $R=F$ a field this says $K_0(M_n(F))\cong\Z$ with the simple module $F^n$ as generator and $[M_n(F)]=n$ \cite[II Ex.~2.1.2]{REF-001-Weibel-Kbook}; the group $K_0$ alone does not see $n$, the pair $(K_0,[R])$ does.
+References: \cite[II \S2, p.~6 (products), Cor.~2.7.1, Ex.~2.7.2]{REF-001-Weibel-Kbook}. For $R=F$ a field this says $K_0(M_n(F))\cong\Z$ with the simple module $F^n$ as generator and $[M_n(F)]=n$ \cite[II Ex.~2.1.2]{REF-001-Weibel-Kbook}; the group $K_0$ alone does not see $n$, the pair $(K_0,[R])$ does.
 
 \begin{remark}[Dedekind domains, THM-010]
 For a Dedekind domain, $K_0(R)\cong\Z\oplus\Cl(R)$; this is a special case of \cite[II Cor.~2.6.3]{REF-001-Weibel-Kbook}. For $R=\Z[\sqrt{-5}]$ and $I=(2,1+\sqrt{-5})$ one checks by hand that $I$ is not principal and $I^2=(2)$, so $[I]-[R]$ has order $2$.
@@ -58,7 +58,7 @@ EXP-003 checks the elimination algorithm (300 trials) and $|\langle e_{12}(1),e_
 Topological $K^0(X)$ (vector bundles on compact Hausdorff $X$) and $K_0$ of a unital C$^*$-algebra (projections up to Murray--von Neumann equivalence) are distinct theories. Swan's theorem \cite{REF-007-Swan-VectorBundles} gives $K^0(X)\cong K_0(C(X))$, and for unital C$^*$-algebras the projection picture agrees with algebraic $K_0$ \cite{REF-010-Blackadar-OperatorK,REF-009-RLL-CstarK}. The agreement fails for $K_1$: algebraic $K_1(\mathbb C)=\mathbb C^\times$, while the topological and C$^*$-algebraic $K_1(\mathbb C)$ vanish since $GL_n(\mathbb C)$ is connected. Bott periodicity \cite{REF-006-Atiyah-Ktheory} has no analogue for $K_*(\F_q)$.
 
 \section*{Status of verification}
-Proofs of THM-001 and THM-004 were reviewed by an independent agent that derived its own solution first (accepted with minor corrections). Other proofs are self-reviewed. Statements marked as cited are not reproved. LaTeX source not yet compiled in the build environment.
+Each result carries four statuses in the repository: kind, proof, review, formalization. Proofs of THM-001 and THM-004 to THM-012 were reviewed by separate agents that derived their own solutions first (AI-assisted review, not yet a human referee); one circular step in a correction to THM-008 was found later by an external reading and repaired. THM-002 and THM-003 are self-reviewed. Statements marked as cited are not reproved. Only Theorem~\ref{thm:field} is formalized in Lean. This PDF is compiled in continuous integration.
 
 \bibliographystyle{amsplain}
 \bibliography{../../literature/references}

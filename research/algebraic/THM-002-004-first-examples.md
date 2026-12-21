@@ -1,7 +1,7 @@
 # First examples: $\mathbb Z$, finite products of fields, matrix rings
 
 All three are **known results**. Proofs below are complete. Review: THM-004 **independently reviewed** 2026-12-21 (accepted with minor corrections, applied; `reports/review-THM-001-004.md`); THM-002, THM-003 self-review only. No formalization yet.
-Conventions: `00-conventions.md`. Sources: REF-001, Weibel Ch. II: Ex. 2.1.2 ($K_0(M_n(F))\cong\mathbb Z$ by length, $[V]\mapsto1$, free modules generate a subgroup of index $n$), Ex. 2.1.3 (products), §2 unnumbered paragraph (fields, local rings, PIDs). Checked 2026-12-21 on the author's PDF.
+Conventions: `00-conventions.md`. Sources: REF-001, Weibel Ch. II: Ex. 2.1.2 ($K_0(M_n(F))\cong\mathbb Z$ by length, $[V]\mapsto1$, free modules generate a subgroup of index $n$), p. 6 paragraph on products (at the end of Ex. 2.1.3, which concerns flasque rings; corrected 2026-12-22), §2 unnumbered paragraph (fields, local rings, PIDs). Checked 2026-12-21 on the author's PDF.
 
 ---
 
@@ -14,7 +14,7 @@ Conventions: `00-conventions.md`. Sources: REF-001, Weibel Ch. II: Ex. 2.1.2 ($K
 2. *Rank is well defined and additive.* $\mathbb Q\otimes_{\mathbb Z}-$ preserves $\oplus$ and isomorphisms, and $\mathbb Q\otimes\mathbb Z^n\cong\mathbb Q^n$. This replaces F2 (IBN of $\mathbb Z$ via the field of fractions).
 3. Steps 3–7 of THM-001 now apply word for word with $F$ replaced by $\mathbb Z$ and $\dim$ by $\mathrm{rk}$. ∎
 
-**Delicate point.** $\mathbb Z/2$ is a f.g. $\mathbb Z$-module but not projective, so it has no class in $K_0(\mathbb Z)$. (It has a class in $G_0(\mathbb Z)$, built from all f.g. modules, where $[\mathbb Z/2]=[\mathbb Z]-[\mathbb Z]=0$ via $0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0$. $K_0$ and $G_0$ are different theories; the map $K_0(\mathbb Z)\to G_0(\mathbb Z)$ is an isomorphism because $\mathbb Z$ is regular, but that is a separate theorem.)
+**Delicate point.** $\mathbb Z/2$ is a f.g. $\mathbb Z$-module but not projective, so it has no *direct* class in $K_0(\mathbb Z)$: it is not an object of $\mathbf P(\mathbb Z)$. It does have an *Euler class* through a finite projective resolution, $0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0$, namely $[\mathbb Z]-[\mathbb Z]=0\in K_0(\mathbb Z)$; this is a different construction (independence of the resolution is a separate lemma, not proved here). (It has a class in $G_0(\mathbb Z)$, built from all f.g. modules, where $[\mathbb Z/2]=[\mathbb Z]-[\mathbb Z]=0$ via $0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0$. $K_0$ and $G_0$ are different theories; the map $K_0(\mathbb Z)\to G_0(\mathbb Z)$ is an isomorphism because $\mathbb Z$ is regular, but that is a separate theorem.)
 
 ---
 

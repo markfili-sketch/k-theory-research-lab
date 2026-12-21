@@ -44,13 +44,25 @@ Three separate agents, each writing its own solutions before reading the reposit
 
 | Review | Scope | Errors | Verdict |
 |---|---|---|---|
-| A | THM-005–009 | 0 | all accepted with minor corrections (2 small gaps: closure of $E_{11}M$; two-sidedness of $\mathfrak m$ in THM-008) |
+| A | THM-005–009 | 0 reported | all accepted with minor corrections (2 small gaps: closure of $E_{11}M$; two-sidedness of $\mathfrak m$ in THM-008). **Correction 2026-12-22:** the fix then inserted for THM-008 was circular (it used right-closure of $\mathfrak m$ before proving it), and neither the review nor the session caught it; an external reading did. Fixed; see below. |
 | B | THM-010, LEM-002, LEM-005–010, EX-001 | 0 | accepted / accepted with minor corrections; EX-001 had 2 small gaps ($I\neq R$; reliance on the Dedekind hypothesis), both fixed |
 | C | THM-011, LEM-003/004, THM-012, THM-016–021, comparison table | 0 | correct; imprecisions fixed (periodicity cell, Swan remark, THM-017 primary proof) |
 
 All suggested corrections were applied in the files. Still **self-review only**: THM-002, THM-003. Citation pinpoints were not re-checked by the reviewers (no network access for them).
 
 THM-010 is now proved from the definition "domain in which every nonzero ideal is invertible" (`research/algebraic/THM-010-dedekind.md`): LEM-006 (invertible ⇒ f.g. projective), LEM-007 (maps of fractional ideals), LEM-008 (factorization), LEM-009 (moving lemma), LEM-002, LEM-005 (Steinitz), LEM-010 (determinant ideal replacing $\bigwedge^r$). Outside inputs: linear algebra over $K$, CRT, localization, ACC, universal property of $G$.
+
+## Consolidation, step 1–3 (2026-12-22)
+
+Triggered by an external reading of commit 4c1e95c (consolidation plan). Each point was re-checked on current `main` before changing it.
+
+* **THM-008:** circular step confirmed and fixed (two-sidedness via $f_r:a\mapsto ar+\mathfrak m$ first, then units). Earlier statements in this file and in chat that the second review round found "no errors" were too optimistic for THM-008. Targeted re-check by a fresh reviewer (own proof first): `reports/review-3-THM-008.md`, accepted with minor corrections (one small gap: converse inclusion for units), applied.
+* **THM-011a:** interpretive sentence corrected: (group, regular class) does not determine block sizes for $r\ge2$ ($F\times F$ vs $F\times M_2(F)$ via $T(x,y)=(x,x+y)$); the positive cone does, up to permutation.
+* **Weibel pinpoint:** products are in the p. 6 paragraph at the end of II Ex. 2.1.3, whose subject is flasque rings; all citations of "Ex. 2.1.3 (products)" corrected. Semisimple rings: II Ex. 2.1.4.
+* **THM-002** (direct vs Euler class), **THM-007** (column module $\cong SE_{11}$ is projective, not free), **EX-001** ($I^{-1}=\tfrac12I$; the three claims $2x=0$, $x\ne0$, full group kept apart).
+* **Python:** EXP-001 `--json` prints one JSON document (summary on stderr) and checks $\operatorname{rk}e=r_{\text{target}}$; EXP-002 rejects non-primes and invalid `--max-n`; EXP-003 rejects non-positive `--trials`, and `Fp.inv(0)` raises. New tests: all $2\times2$ idempotents over $\mathbb F_2,\mathbb F_3$ (counts $(1,6,1)$, $(1,12,1)$), all $486$ matrices of $SL_2(\mathbb F_p)$, $p\le7$, rebuilt, CLI exit codes. `Ran 18 tests … OK`. CI runs Python 3.10 and 3.12.
+* **Lean CI:** `set -euo pipefail`; `scripts/check_axioms.py` checks an explicit list of 6 declarations and allowed axioms. Negative controls run locally: empty log, added `sorryAx`, missing and duplicated declaration all exit 1; a simulated compiler exit 37 under `pipefail` propagates.
+* **Paper CI:** fails on unresolved citations or references.
 
 ## Sources
 

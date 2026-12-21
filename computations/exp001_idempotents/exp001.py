@@ -187,11 +187,13 @@ def run(seed: int, trials: int, fields, max_n: int = 3, max_k: int = 3):
         dimP, dim11 = module_dimensions(K, n, k, e)
         tr = trace(K, e)
         ok = {
+            "rank(e) == r_target": rk == r_target,
             "dimP == n*rank(e)": dimP == n * rk,
             "dim E11 P == rank(e)": dim11 == rk,
             "trace(e) == rank(e) in F": tr == K.from_int(rk),
         }
-        rec = {"trial": t, "field": K.name, "n": n, "k": k, "rank_e": rk,
+        rec = {"trial": t, "seed": seed, "field": K.name, "n": n, "k": k, "r_target": r_target,
+               "e": [[str(x) for x in row] for row in e], "rank_e": rk,
                "dim_P": dimP, "dim_E11P": dim11, "class_in_Z[V]": dim11, **ok}
         records.append(rec)
         if not all(ok.values()):
@@ -205,16 +207,27 @@ def main(argv=None):
     ap.add_argument("--trials", type=int, default=200)
     ap.add_argument("--json", action="store_true", help="print every record as JSON")
     args = ap.parse_args(argv)
+    if args.trials < 1:
+        ap.error("--trials must be a positive integer")
     fields = [Rationals(), PrimeField(2), PrimeField(3), PrimeField(7)]
     records, failures = run(args.seed, args.trials, fields)
-    if args.json:
-        print(json.dumps(records, indent=1))
     regular = [r for r in records if r["k"] == 1 and r["rank_e"] == r["n"]]
-    print(f"python {sys.version.split()[0]}  seed={args.seed}  trials={args.trials}")
-    print(f"fields: {[K.name for K in fields]}")
-    print(f"failures: {len(failures)}")
-    print(f"cases e = 1 in M_n(F) (regular module): {len(regular)}, "
-          f"classes = {sorted({(r['n'], r['class_in_Z[V]']) for r in regular})}")
+    summary = [
+        f"python {sys.version.split()[0]}  seed={args.seed}  trials={args.trials}",
+        f"fields: {[K.name for K in fields]}",
+        f"failures: {len(failures)}",
+        f"cases e = 1 in M_n(F) (regular module): {len(regular)}, "
+        f"classes = {sorted({(r['n'], r['class_in_Z[V]']) for r in regular})}",
+    ]
+    if args.json:
+        # stdout carries exactly one JSON document; the human summary goes to stderr
+        print(json.dumps({"seed": args.seed, "trials": args.trials,
+                          "failures": len(failures), "records": records}, indent=1))
+        print("\n".join(summary), file=sys.stderr)
+    else:
+        print("\n".join(summary))
+        for f in failures:
+            print("FAILURE", json.dumps(f), file=sys.stderr)
     return 1 if failures else 0
 
 

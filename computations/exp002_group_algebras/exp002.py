@@ -164,7 +164,31 @@ def separable(n, p):
     return len(pgcd(f, df, p)) == 1
 
 
+def is_prime(p):
+    if not isinstance(p, int) or p < 2:
+        return False
+    d = 2
+    while d * d <= p:
+        if p % d == 0:
+            return False
+        d += 1
+    return True
+
+
+def validate(max_n, primes):
+    if not isinstance(max_n, int) or max_n < 1:
+        raise ValueError(f"max_n must be a positive integer, got {max_n!r}")
+    if not primes:
+        raise ValueError("at least one prime is required")
+    bad = [p for p in primes if not is_prime(p)]
+    if bad:
+        raise ValueError(f"not prime: {bad}")
+    if len(set(primes)) != len(primes):
+        raise ValueError(f"repeated primes: {primes}")
+
+
 def run(max_n, primes):
+    validate(max_n, primes)
     rows, failures = [], []
     for p in primes:
         for n in range(1, max_n + 1):
@@ -186,9 +210,17 @@ def main(argv=None):
     ap.add_argument("--primes", type=int, nargs="+", default=[2, 3, 5, 7, 11])
     ap.add_argument("--show", action="store_true")
     a = ap.parse_args(argv)
+    try:
+        validate(a.max_n, a.primes)
+    except ValueError as err:
+        ap.error(str(err))
     rows, failures = run(a.max_n, a.primes)
+    if not rows:
+        ap.error("no admissible (p, n) pairs")  # defensive: n = 1 is always admissible
     print(f"python {sys.version.split()[0]}  primes={a.primes}  n<= {a.max_n}  cases={len(rows)}")
     print(f"failures: {len(failures)}")
+    for f in failures:
+        print("FAILURE (p, n, A, B, C):", f, file=sys.stderr)
     for p, n in [(2, 7), (2, 15), (3, 8), (5, 12)]:
         if n <= a.max_n and p in a.primes:
             print(f"K_0(F_{p}[C_{n}]) = Z^{len(method_C_cosets(n, p))}, residue degrees {method_C_cosets(n, p)}")
