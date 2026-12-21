@@ -11,8 +11,8 @@ _Last updated: 2026-12-21 (evening), sessions /initialize and /continue (M2–M7
 | THM-002 $K_0(\mathbb Z)$, THM-003 products of fields | known result | complete | self-review | none | `THM-002-004-first-examples.md` |
 | THM-004 $K_0(M_n(F))$, $[R]=n[V]$ | known result | complete | **independent** (accepted, minor corrections applied) | none | same |
 | THM-005 functoriality, THM-006 products, THM-007 matrix Morita, THM-008 local, THM-009 PID | known result | complete | self-review (007 partly checked by the independent reviewer) | none | `THM-005-010-structure-of-K0.md` |
-| THM-010 Dedekind $\mathbb Z\oplus\mathrm{Cl}$ | known result | sketch | self-review | none | same |
-| EX-001 order-2 element in $K_0(\mathbb Z[\sqrt{-5}])$ | deduction | complete (uses LEM-002, cited) | self-review | none | same |
+| THM-010 Dedekind $\mathbb Z\oplus\mathrm{Cl}$, LEM-002, LEM-005 | known result | complete modulo standard facts ($\bigwedge$, invertible ideals) | self-review | none | same |
+| EX-001 order-2 element in $K_0(\mathbb Z[\sqrt{-5}])$ | deduction | complete | self-review | none | same |
 | THM-011 semisimple, $\mathbb F_p[C_n]$ | known result / deduction | complete modulo Wedderburn | self-review | none | `THM-011-semisimple-and-group-algebras.md` |
 | LEM-003, LEM-004, THM-012 $K_1(F)\cong F^\times$ | known result | complete | self-review | none | `THM-012-K1-and-higher.md` |
 | THM-013–015 Whitehead, $K_1(\mathbb Z)$, $K_*(\mathbb F_q)$ | known result | cited | — | — | same |
@@ -44,7 +44,6 @@ REF-001…010 in `literature/references.bib`; queries and access levels in `lite
 
 ## Gaps and open items
 
-- THM-010: Steinitz / LEM-002 ($I\oplus J\cong R\oplus IJ$) not proved.
 - M4: $\tilde K_0(\mathbb Z[G])$ for small $G$ not done (needs locally free class groups and sources).
 - Independent review only for THM-001/004.
 - Lean covers THM-001 only; THM-004/007 (Morita) would need module-category equivalences in Mathlib.
@@ -58,7 +57,6 @@ REF-001…010 in `literature/references.bib`; queries and access levels in `lite
 
 ## Next action
 
-1. LEM-002 and a complete proof of THM-010.
-2. Independent review of THM-007, THM-010, THM-012.
-3. Lean: $K_0(R_1\times R_2)$ and the matrix Morita isomorphism.
-4. M4 extension: $K_0$ of $\mathbb Z[C_p]$ via Rim's theorem (source to be located).
+1. Independent review of THM-007, THM-010, THM-012 (issue #15).
+2. Lean: $K_0(R_1\times R_2)$ and the matrix Morita isomorphism (issue #16).
+3. M4 extension: $K_0$ of $\mathbb Z[C_p]$ via Rim's theorem, source to be located (issue #17).

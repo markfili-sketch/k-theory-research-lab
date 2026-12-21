@@ -21,7 +21,7 @@ Every objective has a **verification criterion**. An objective is done only when
 | Milestone | Criterion met? | Evidence |
 |---|---|---|
 | M1 | yes | THM-001…004, EXP-001, Lean core, CI green |
-| M2 | yes, with one recorded gap | THM-005…010, EX-001; independent review of THM-001/004 (`reports/`); Weibel pinpoints checked. Gap: THM-010 is a sketch (LEM-002 / Steinitz cited); arXiv/zbMATH not reachable, replaced by publisher and author pages |
+| M2 | yes, with one recorded gap | THM-005…010, EX-001; independent review of THM-001/004 (`reports/`); Weibel pinpoints checked. THM-010 completed with LEM-002/LEM-005; arXiv/zbMATH not reachable, replaced by publisher and author pages |
 | M3 | yes | `KTheoryLab/K0.lean`: V(R), K₀(R), K₀(D) ≃+ ℤ; standard axioms only |
 | M4 | partly | EXP-002 (𝔽_p[C_n], three methods), EXP-001. Not done: K̃₀(ℤ[G]) for small G (needs locally free class groups; deferred) |
 | M5 | yes | THM-012 proved, EXP-003; higher K only cited (THM-013–015) |
