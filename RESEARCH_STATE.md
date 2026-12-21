@@ -48,7 +48,7 @@ REF-001 Weibel, REF-002 Rosenberg, REF-003 Milnor, REF-004 Kaplansky, REF-005 Ma
 - Independent review of THM-001 and THM-004 not done (issues #1, #2).
 - No arXiv / zbMATH Open search yet (hosts not reachable from this environment).
 - GitHub Projects board not created: the Projects API needs GraphQL, which this environment refuses. Milestones M1–M7 and issues #1–#9 replace it for now; a board can be added by hand from the GitHub UI.
-- CI workflow written, not yet observed green on GitHub (issue #8).
+- CI (GitHub Actions run 50841530967): Python and Lean jobs both green on main.
 - Markiyan's background to be confirmed to re-pace the roadmap (issue #9).
 
 ## Failed attempts (kept)
