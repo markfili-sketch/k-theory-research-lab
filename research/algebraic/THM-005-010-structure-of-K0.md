@@ -9,8 +9,10 @@ Conventions: `00-conventions.md`. All results are **known results**. Status per 
 | THM-007 | $K_0(M_n(R))\cong K_0(R)$, $[M_n(R)]\leftrightarrow n[R]$ | complete | self-review | Weibel II Cor. 2.7.1, Ex. 2.7.2 |
 | THM-008 | $K_0(R)\cong\mathbb Z$ for $R$ local | complete | self-review | Weibel II §2, unnumbered paragraph ("for every local ring R by (I.2.2)") |
 | THM-009 | $K_0(R)\cong\mathbb Z$ for $R$ a PID | complete | self-review | Weibel II §2, same unnumbered paragraph ("and also for every PID") |
-| THM-010 | $K_0(R)\cong\mathbb Z\oplus\mathrm{Cl}(R)$ for $R$ Dedekind | sketch (uses Steinitz' theorem, cited) | self-review | Weibel II Cor. 2.6.3 ($K_0\cong H_0\oplus\mathrm{Pic}$ for 1-dim. noetherian) |
+| THM-010 | $K_0(R)\cong\mathbb Z\oplus\mathrm{Cl}(R)$ for $R$ Dedekind | complete modulo standard facts on $\bigwedge$ and invertible ideals (LEM-002, LEM-005 proved below) | self-review | Weibel II Cor. 2.6.3 ($K_0\cong H_0\oplus\mathrm{Pic}$ for 1-dim. noetherian) |
 | EX-001 | $K_0(\mathbb Z[\sqrt{-5}])$ has an element of order $2$ | complete (deduction) | self-review | — |
+| LEM-002 | $I\oplus J\cong R\oplus IJ$ (Dedekind, nonzero ideals) | complete | self-review | — |
+| LEM-005 | f.g. torsion-free over Dedekind $\Rightarrow$ direct sum of ideals | complete | self-review | — |
 
 ---
 
@@ -71,7 +73,20 @@ $$K_0(R)\xrightarrow{\ \cong\ }\mathbb Z\oplus\mathrm{Cl}(R),\qquad [P]\mapsto(\
 
 Weibel states the more general Cor. 2.6.3: for a 1-dimensional commutative noetherian ring, $K_0(R)\cong H_0(R)\oplus\mathrm{Pic}(R)$; for a Dedekind domain $H_0(R)=\mathbb Z$ (connected spectrum) and $\mathrm{Pic}=\mathrm{Cl}$. The identification "Dedekind ⇒ special case" is our deduction; Weibel does not spell it out on that page.
 
-**Status of the gap.** Step 1 (Steinitz) is used, not proved here. Missing lemma to close it: *LEM-002 — for nonzero ideals $I,J$ of a Dedekind domain, $I\oplus J\cong R\oplus IJ$.* (Open item, issue to be filed.)
+**Closing the gap (added 2026-12-21).** Step 1 now follows from LEM-005 and LEM-002 below. What remains cited are standard facts: nonzero (fractional) ideals of a Dedekind domain are invertible, unique factorization of ideals, CRT, $\bigwedge^{p+q}(P\oplus Q)\cong\bigwedge^pP\otimes\bigwedge^qQ$ for projectives of ranks $p,q$, and $I\otimes_RJ\cong IJ$ for invertible ideals.
+
+### LEM-005 — f.g. torsion-free modules are sums of ideals
+
+*Statement.* $R$ Dedekind with fraction field $K$, $P$ f.g. torsion-free of rank $r=\dim_KK\otimes_RP$. Then $P\cong I_1\oplus\cdots\oplus I_r$ with nonzero ideals $I_k$.
+*Proof.* Induction on $r$; $r=0$ gives $P=0$ (torsion-free). Embed $P\subset K\otimes_RP\cong K^r$ and let $\pi$ be the last coordinate. $\pi(P)$ is a nonzero f.g. $R$-submodule of $K$ (if it were $0$, $P\subset K^{r-1}$ would contradict the rank), i.e. a fractional ideal, isomorphic to an ideal by clearing denominators, hence projective. So $P\cong\ker\pi|_P\oplus\pi(P)$, and $\ker\pi|_P$ is f.g. (a summand), torsion-free, of rank $r-1$. ∎
+
+### LEM-002 — $I\oplus J\cong R\oplus IJ$
+
+*Statement.* For nonzero ideals $I,J$ of a Dedekind domain $R$: $I\oplus J\cong R\oplus IJ$.
+*Proof.* (a) *Moving $J$ to be coprime to $I$.* Let $P_1,\ldots,P_k$ be the primes dividing $I$. Since $J^{-1}P_i\subsetneq J^{-1}$, CRT applied to $J^{-1}/J^{-1}P_1\cdots P_k\cong\prod_iJ^{-1}/J^{-1}P_i$ gives $\alpha\in J^{-1}$ with $\alpha\notin J^{-1}P_i$ for all $i$. Then $J':=\alpha J\subseteq R$ is an ideal isomorphic to $J$, and $v_{P_i}(J')=v_{P_i}(\alpha)+v_{P_i}(J)=0$ for every $i$, so $I+J'=R$. Also $IJ'=\alpha IJ\cong IJ$.
+(b) *Coprime case.* If $I+J'=R$, the map $I\oplus J'\to R$, $(a,b)\mapsto a+b$, is surjective with kernel $\{(c,-c):c\in I\cap J'\}\cong I\cap J'=IJ'$ (coprime ideals). $R$ is free, so the sequence splits: $I\oplus J'\cong R\oplus IJ'$. With (a): $I\oplus J\cong I\oplus J'\cong R\oplus IJ'\cong R\oplus IJ$. ∎
+
+**Steinitz form (Step 1 of THM-010).** By LEM-005 and repeated LEM-002, every nonzero $P\in\mathbf P(R)$ of rank $r$ satisfies $P\cong R^{r-1}\oplus I_1\cdots I_r$.
 
 ## EX-001 — Torsion in $K_0$: $R=\mathbb Z[\sqrt{-5}]$
 
@@ -81,4 +96,4 @@ Let $I=(2,1+\sqrt{-5})$. Everything below is verified by hand (deduction, comple
 * $I^2=(2)$: $I^2=(4,\ 2+2\sqrt{-5},\ (1+\sqrt{-5})^2)=(4,\,2+2\sqrt{-5},\,-4+2\sqrt{-5})=2\,(2,\,1+\sqrt{-5},\,-2+\sqrt{-5})$, and the last ideal contains $(1+\sqrt{-5})-(-2+\sqrt{-5})=3$ and $2$, hence $1$.
 * By LEM-002, $I\oplus I\cong R\oplus I^2\cong R\oplus R$. So $x:=[I]-[R]$ satisfies $2x=0$, while $x\neq0$ because $I\not\cong R$ and (THM-010) the class map is injective.
 
-Hence $K_0(\mathbb Z[\sqrt{-5}])\supseteq\mathbb Z\oplus\mathbb Z/2$ (equality iff $\mathrm{Cl}\cong\mathbb Z/2$, a classical computation, not reproved here). First example in this repository of a ring whose $K_0$ is **not** detected by rank.
+Hence (LEM-002 now proved above) $K_0(\mathbb Z[\sqrt{-5}])\supseteq\mathbb Z\oplus\mathbb Z/2$ (equality iff $\mathrm{Cl}\cong\mathbb Z/2$, a classical computation, not reproved here). First example in this repository of a ring whose $K_0$ is **not** detected by rank.
