@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Kind | known result (11a: Wedderburn–Artin is cited); 11b is a deduction from 11a/THM-003 |
-| Proof | complete modulo the cited Wedderburn–Artin theorem |
-| Review | self-review |
+| Proof | complete (Wedderburn–Artin is needed only to apply 11a to an arbitrary semisimple ring, not in the proof) |
+| Review | independent: `reports/review-2-C.md` (correct; minor corrections applied) |
 | Formalization | none |
 | Evidence | EXP-002 (three independent computations agree on 151 cases) |
 | Depends on | THM-001, THM-003, THM-006, THM-007, THM-008 |
@@ -16,6 +16,8 @@ $$K_0(A)\cong\mathbb Z^r,\qquad [A]\mapsto(n_1,\ldots,n_r),\qquad K_0(A)^+=\math
 and the classes of the $r$ simple modules $D_i^{n_i}$ form the standard basis.
 
 **Proof.** THM-006 reduces to one factor; THM-007 gives $K_0(M_{n_i}(D_i))\cong K_0(D_i)$ with $[M_{n_i}(D_i)]\mapsto n_i[D_i]$ and the column module $D_i^{n_i}\mapsto[D_i]$; THM-001 (division-ring version, formalized in Lean as `K0.equivInt`) gives $K_0(D_i)\cong\mathbb Z$. Positivity: every module over a semisimple ring is a direct sum of simples, so classes of modules are exactly $\mathbb N^r$. ∎
+
+*Precisions (review C, F2–F4).* THM-006 is applied by induction on $r$, and THM-005 transports $K_0$ along the isomorphism $A\cong\prod M_{n_i}(D_i)$. The simple $A$-modules are exactly the $r$ column modules $D_i^{n_i}$ (with the other factors acting by $0$), and by THM-007 the $i$-th one maps to the $i$-th basis vector. In 11b, a primitive $n$-th root of unity $\zeta$ exists in $\overline{\mathbb F}_p$ because $x^n-1$ is separable, and the minimal polynomial of $\zeta^a$ over $\mathbb F_p$ is $\prod_j(x-\zeta^{ap^j})$ over the Frobenius orbit, so its degree is the orbit size.
 
 **Invariant content.** $K_0(A)$ alone remembers only $r$, the number of simple factors. The order unit $[A]=(n_1,\ldots,n_r)$ remembers the matrix sizes; neither remembers the $D_i$ (e.g. $\mathbb C$ and $\mathbb H$ as $\mathbb R$-algebras both give $(\mathbb Z,1)$).
 
