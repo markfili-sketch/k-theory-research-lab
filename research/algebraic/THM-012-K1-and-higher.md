@@ -5,9 +5,9 @@ Algebraic K-theory only. Higher K-groups are **stated as known results with sour
 | Id | Statement | Kind | Proof | Review | Source |
 |---|---|---|---|---|---|
 | DEF-006 | $K_1(R)=GL(R)/[GL(R),GL(R)]$ | definition | — | — | Weibel III Def. 1.1 |
-| LEM-003 | $e_{ij}(a)=[e_{ik}(a),e_{kj}(1)]$; $E_n(R)$ perfect for $n\ge3$ | known result | complete | self-review | Weibel III §1 (Whitehead's Lemma 1.3.3 context) |
-| LEM-004 | $SL_n(F)=E_n(F)$ for a field $F$, all $n\ge1$ | known result | complete | self-review | — (standard Gaussian elimination) |
-| THM-012 | $\det:K_1(F)\xrightarrow{\cong}F^\times$ for a field $F$ | known result | complete | self-review | Weibel III Ex. 1.1.2, Ex. 1.3.5 |
+| LEM-003 | $e_{ij}(a)=[e_{ik}(a),e_{kj}(1)]$; $E_n(R)$ perfect for $n\ge3$ | known result | complete | independent (review C) | Weibel III §1 (Whitehead's Lemma 1.3.3 context) |
+| LEM-004 | $SL_n(F)=E_n(F)$ for a field $F$, all $n\ge1$ | known result | complete | independent (review C) | — (standard Gaussian elimination) |
+| THM-012 | $\det:K_1(F)\xrightarrow{\cong}F^\times$ for a field $F$ | known result | complete | independent (review C) | Weibel III Ex. 1.1.2, Ex. 1.3.5 |
 | THM-013 | Whitehead's lemma $[GL(R),GL(R)]=E(R)$ | known result | cited | — | Weibel III Lemma 1.3.3 |
 | THM-014 | $K_1(\mathbb Z)=\{\pm1\}$; $SK_1=0$ for Euclidean domains | known result | cited | — | Weibel III Ex. 1.3.5 |
 | THM-015 | $K_n(\mathbb F_q)$: $K_{2i-1}\cong\mathbb Z/(q^i-1)$, $K_{2i}=0$ ($i\ge1$) | known result | cited | — | Quillen 1972 (REF-008) |
@@ -20,10 +20,12 @@ $GL(R)=\bigcup_nGL_n(R)$ via $A\mapsto\begin{pmatrix}A&0\\0&1\end{pmatrix}$; $E(
 
 For distinct $i,j,k$: $e_{ik}(a)\,e_{kj}(1)\,e_{ik}(-a)\,e_{kj}(-1)=e_{ij}(a)$.
 *Proof.* Expand with $E_{ik}E_{kj}=E_{ij}$ and $E_{kj}E_{ik}=0$ (as $j\neq i$): $(I+aE_{ik})(I+E_{kj})=I+aE_{ik}+E_{kj}+aE_{ij}$; multiplying on the right by $(I-aE_{ik})(I-E_{kj})=I-aE_{ik}-E_{kj}+aE_{ik}E_{kj}=I-aE_{ik}-E_{kj}+aE_{ij}$ and using $E_{ik}^2=E_{kj}^2=E_{ij}E_{ik}=E_{ij}E_{kj}=0$, $E_{kj}E_{ij}=0$, $E_{ik}E_{ij}=0$ gives $I+aE_{ij}$. ∎ Hence for $n\ge3$ every generator of $E_n(R)$ is a commutator of elements of $E_n(R)$. (EXP-003 Q2 confirms the identity on random inputs.)
+(Review C, F6: the vanishing products also include $E_{ij}^2=0$; the only surviving cross term is $-aE_{ik}E_{kj}=-aE_{ij}$.)
 
 ## LEM-004 — $SL_n(F)=E_n(F)$
 
 *Proof.* $E_n(F)\subseteq SL_n(F)$ since $\det e_{ij}(a)=1$. Conversely let $A\in SL_n(F)$. Left multiplication by $e_{ij}(c)$ is the row operation $R_i\mathrel{+}=cR_j$. Column by column: if $A_{jj}=0$, some $A_{ij}\neq0$ with $i>j$ (after columns $1,\ldots,j-1$ are cleared, they are zero in rows $\ge j$; if column $j$ were also zero in rows $\ge j$, the first $j$ columns would span a space of dimension $\le j-1$, contradicting invertibility, which row operations preserve), and $R_j\mathrel{+}=R_i$ makes it nonzero; then clear the rest of column $j$. This yields a diagonal $\mathrm{diag}(d_1,\ldots,d_n)$ with $\prod d_i=1$. Finally
+(Review C, F7–F8: the pivot fix $R_j\mathrel{+}=R_i$ and the clearing step leave columns $1,\ldots,j-1$ unchanged, since the rows involved are zero there; the 4-step sequence needs $d\neq0$ and $e\neq0$, which hold since $de=\det\neq0$ on the block, and its last coefficient simplifies to $(d-1)/d$. Over a noncommutative division ring the analogue is the Dieudonné determinant, not treated here.)
 $$\mathrm{diag}(d,e)\ \xrightarrow{R_2+=d^{-1}R_1}\ \xrightarrow{R_1-=(d-1)R_2}\ \xrightarrow{R_2-=R_1}\ \xrightarrow{R_1+=\frac{(d-1)e}{de}R_2}\ \mathrm{diag}(1,de)$$
 moves the diagonal down to $\mathrm{diag}(1,\ldots,1,\prod d_i)=I$. Inverting the recorded operations writes $A$ as a product of elementary matrices. ∎ This is exactly the algorithm of EXP-003 Q1 (0 failures in 300 trials over $\mathbb Q,\mathbb F_2,\ldots,\mathbb F_{101}$, $2\le n\le5$). Q3 independently checks $|E_2(\mathbb F_p)|=|SL_2(\mathbb F_p)|=p(p^2-1)$ for $p\le7$ by enumeration.
 
@@ -32,7 +34,7 @@ moves the diagonal down to $\mathrm{diag}(1,\ldots,1,\prod d_i)=I$. Inverting th
 **Proof (self-contained for fields).** $\det:GL(F)\to F^\times$ is a surjective homomorphism compatible with stabilization ($\det\mathrm{diag}(a,1,\ldots)=a$) with kernel $SL(F)$. Since $F^\times$ is abelian, $[GL(F),GL(F)]\subseteq SL(F)$. By LEM-004, $SL(F)=E(F)$, and by LEM-003, $E(F)=\bigcup_{n\ge3}E_n(F)\subseteq[GL(F),GL(F)]$. Hence $[GL(F),GL(F)]=SL(F)$ and $\det$ induces $K_1(F)=GL(F)/SL(F)\cong F^\times$. ∎
 For a field this avoids the general Whitehead lemma (THM-013), which is needed for arbitrary rings.
 
-**Comparison with $K_0$.** $K_0(F)\cong\mathbb Z$ is "rank", $K_1(F)\cong F^\times$ is "determinant". Both are computed by a single invariant; for Dedekind domains $K_0$ already needs $\det$ on projectives (THM-010), and $K_1(R)\cong R^\times\oplus SK_1(R)$.
+**Comparison with $K_0$.** $K_0(F)\cong\mathbb Z$ is "rank", $K_1(F)\cong F^\times$ is "determinant". Both are computed by a single invariant; for Dedekind domains $K_0$ already needs a determinant invariant on projectives (THM-010); for every commutative ring $K_1(R)\cong R^\times\oplus SK_1(R)$ (split by $R^\times=GL_1(R)$; review C, F10).
 
 ## Higher K-theory (statements only)
 

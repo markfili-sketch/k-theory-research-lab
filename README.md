@@ -33,14 +33,14 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 | Id | Statement | Proof | Review | Lean |
 |---|---|---|---|---|
 | THM-001 | $K_0(D)\cong\mathbb Z$ for a field or division ring, $[D]\mapsto1$ | complete | independent | compiled (`K0.equivInt`) |
-| THM-002, 009 | $K_0(\mathbb Z)\cong\mathbb Z$; PIDs | complete | self-review | — |
-| THM-003, 006 | finite products: $K_0(R_1\times R_2)\cong K_0(R_1)\oplus K_0(R_2)$ | complete | self-review | — |
-| THM-004, 007 | $K_0(M_n(R))\cong K_0(R)$, $[M_n(F)]=n[F^n]$ | complete | independent (004) | — |
-| THM-005 | functoriality | complete | self-review | — |
-| THM-008 | local rings | complete | self-review | — |
-| THM-010 | Dedekind: $K_0\cong\mathbb Z\oplus\mathrm{Cl}$ | complete (standard facts cited) | self-review | — |
-| THM-011 | semisimple rings; $\mathbb F_p[C_n]$, $p\nmid n$ | complete (Wedderburn cited) | self-review | — |
-| THM-012 | $K_1(F)\cong F^\times$ | complete | self-review | — |
+| THM-002, 009 | $K_0(\mathbb Z)\cong\mathbb Z$; PIDs | complete | self-review (002); independent (009) | — |
+| THM-003, 006 | finite products: $K_0(R_1\times R_2)\cong K_0(R_1)\oplus K_0(R_2)$ | complete | self-review (003); independent (006) | — |
+| THM-004, 007 | $K_0(M_n(R))\cong K_0(R)$, $[M_n(F)]=n[F^n]$ | complete | independent | — |
+| THM-005 | functoriality | complete | independent | — |
+| THM-008 | local rings | complete | independent | — |
+| THM-010 | Dedekind: $K_0\cong\mathbb Z\oplus\mathrm{Cl}$ | complete, self-contained | independent | — |
+| THM-011 | semisimple rings; $\mathbb F_p[C_n]$, $p\nmid n$ | complete | independent | — |
+| THM-012 | $K_1(F)\cong F^\times$ | complete | independent | — |
 | THM-013–021 | Whitehead, $K_*(\mathbb F_q)$, Swan, Bott, C*-algebra $K_0$ | cited | — | — |
 
 Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods), EXP-003 ($SL_n=E_n$). Survey draft: `papers/k0-foundations/main.tex`.

@@ -1,6 +1,6 @@
 # Research state
 
-_Last updated: 2026-12-21 (evening), sessions /initialize and /continue (M2–M7)._
+_Last updated: 2026-12-21 (night): self-contained THM-010 and second round of independent reviews._
 
 ## Results
 
@@ -38,6 +38,20 @@ No `sorry`, `admit` or added axioms. Formalization convention: module carriers l
 
 **Independent review** of THM-001 and THM-004 by a separate agent that wrote its own solutions first: `reports/review-THM-001-004.md` (+ its independent solutions). Verdict: both accepted with minor corrections; corrections 2–4, 6–10 applied in THM-001/004, finding 13 (multiplication by $n$ on all of $K_0(R)$) applied in THM-007.
 
+## Second review round (2026-12-21, night)
+
+Three separate agents, each writing its own solutions before reading the repository (`reports/review-2-{A,B,C}.md` with `*-independent-solutions.md`):
+
+| Review | Scope | Errors | Verdict |
+|---|---|---|---|
+| A | THM-005–009 | 0 | all accepted with minor corrections (2 small gaps: closure of $E_{11}M$; two-sidedness of $\mathfrak m$ in THM-008) |
+| B | THM-010, LEM-002, LEM-005–010, EX-001 | 0 | accepted / accepted with minor corrections; EX-001 had 2 small gaps ($I\neq R$; reliance on the Dedekind hypothesis), both fixed |
+| C | THM-011, LEM-003/004, THM-012, THM-016–021, comparison table | 0 | correct; imprecisions fixed (periodicity cell, Swan remark, THM-017 primary proof) |
+
+All suggested corrections were applied in the files. Still **self-review only**: THM-002, THM-003. Citation pinpoints were not re-checked by the reviewers (no network access for them).
+
+THM-010 is now proved from the definition "domain in which every nonzero ideal is invertible" (`research/algebraic/THM-010-dedekind.md`): LEM-006 (invertible ⇒ f.g. projective), LEM-007 (maps of fractional ideals), LEM-008 (factorization), LEM-009 (moving lemma), LEM-002, LEM-005 (Steinitz), LEM-010 (determinant ideal replacing $\bigwedge^r$). Outside inputs: linear algebra over $K$, CRT, localization, ACC, universal property of $G$.
+
 ## Sources
 
 REF-001…010 in `literature/references.bib`; queries and access levels in `literature/search-log.md`. Weibel II and III pinpoints checked against the author's PDFs (through an automated extraction tool). Swan, Quillen, RLL, Blackadar, Atiyah: metadata verified, texts not read.
@@ -45,7 +59,8 @@ REF-001…010 in `literature/references.bib`; queries and access levels in `lite
 ## Gaps and open items
 
 - M4: $\tilde K_0(\mathbb Z[G])$ for small $G$ not done (needs locally free class groups and sources).
-- Independent review only for THM-001/004.
+- THM-002, THM-003 reviewed only by self-review.
+- THM-010 not formalized in Lean.
 - Lean covers THM-001 only; THM-004/007 (Morita) would need module-category equivalences in Mathlib.
 - arXiv / zbMATH Open not reachable from the cloud environment.
 - Preparation level of Markiyan unconfirmed (issue #9).

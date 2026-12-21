@@ -5,7 +5,7 @@
 | Id | Statement | Kind | Proof | Source |
 |---|---|---|---|---|
 | DEF-008 | $K_0^{C^*}(A)=G(\mathcal D(A))$, $A$ unital | definition | — | Rørdam–Larsen–Laustsen (REF-009), Ch. 3 (pinpoint not checked) |
-| THM-019 | $K_0^{C^*}(\mathbb C)\cong\mathbb Z$, $K_0^{C^*}(M_n(\mathbb C))\cong\mathbb Z$ with $[1]=n$ | deduction | complete | — |
+| THM-019 | $K_0^{C^*}(\mathbb C)\cong\mathbb Z$, $K_0^{C^*}(M_n(\mathbb C))\cong\mathbb Z$ with $[1]=n$ | deduction | complete, independently reviewed (review C) | — |
 | THM-020 | $K_0^{C^*}(C(X))\cong K^0_{\mathrm{top}}(X)$, $X$ compact Hausdorff | known result | cited | REF-009, REF-010 |
 | THM-021 | For unital $A$: $K_0^{C^*}(A)\cong K_0(A)$ (algebraic, underlying ring) | known result | cited | REF-010 (Blackadar), pinpoint not checked |
 
@@ -31,4 +31,4 @@ For $A=M_n(\mathbb C)$: a projection $p\in M_k(M_n(\mathbb C))=M_{kn}(\mathbb C)
 | $K_0$ of a point / field | $\mathbb Z$ (THM-001) | $\mathbb Z$ (THM-017) | $\mathbb Z$ (THM-019) |
 | bridge | — | THM-016 (Swan): $\cong K_0(C(X))$ | THM-021: $\cong K_0$ of underlying ring; THM-020: $C(X)$ |
 | $K_1$ of $\mathbb C$ | $\mathbb C^\times$ | $K^{-1}(\mathrm{pt})=0$ | $0$ |
-| periodicity | no | Bott, period 2 | Bott, period 2 |
+| periodicity | not for integral $K_*$ (appears with finite coefficients / Bott inverted) | Bott, period 2 | Bott, period 2 |
