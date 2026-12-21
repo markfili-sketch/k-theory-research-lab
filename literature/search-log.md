@@ -14,3 +14,14 @@ Each entry: date, query, where, what was found, access level (full text / abstra
 | 6 | `алгебраическая К-теория группа K0 проективные модули поле учебник` (Russian) | web search | Great Russian Encyclopedia entry "Алгебраическая K-теория" (bigenc.ru), Encyclopedia of Mathematics "Algebraic K-theory", a RUDN journal survey | search listing only | nothing read in full; no new primary source for THM-001 |
 
 Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv.org and zbmath.org are outside this environment's network allowlist; web search listings only). To be done in the /literature session for M2.
+
+## 2026-12-21 (evening) — pinpoints for M2–M7
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 7 | Weibel, Ch. II PDF (author's site) | II Ex. 2.1.2 ($K_0(M_n(F))$, index $n$), Ex. 2.1.3 (products), Cor. 2.6.3 ($K_0\cong H_0\oplus\mathrm{Pic}$, 1-dim. noetherian), Cor. 2.7.1 + Ex. 2.7.2 (Morita), §2 unnumbered paragraph (fields, local rings, PIDs), stable isomorphism criterion | full text, read through an automated extraction tool (quotes checked against its output, not by eye) | last ~17% of the PDF not read |
+| 8 | Weibel, Ch. III PDF | III Def. 1.1 ($K_1$), Ex. 1.1.2 ($K_1(F)=F^\times$), Ex. 1.1.4 (matrices), Lemma 1.3.3 (Whitehead), Ex. 1.3.5 (Euclidean, $K_1(\mathbb Z)$), Prop. 1.6.4 (Morita) | same | Matsumoto's theorem number not found in the read part |
+| 9 | `Swan 1962 "Vector bundles and projective modules"` → ams.org | REF-007 with DOI, MR | publisher metadata | theorem text not read |
+| 10 | `Rørdam Larsen Laustsen ... Student Texts 49` → cambridge.org | REF-009 | publisher preface page | series number from secondary listing |
+| 11 | `Atiyah "K-theory" Benjamin 1967; Blackadar MSRI 5` | REF-006 (catalogue), REF-010 (Springer) | catalogue / publisher | full texts not read |
+| 12 | `Quillen 1972 ... finite field` → MaRDI portal | REF-008 DOI, zbMATH id | catalogue | volume/pages unverified |

@@ -1,65 +1,64 @@
 # Research state
 
-_Last updated: 2026-12-21, session /initialize (single agent; review = self-review)._
+_Last updated: 2026-12-21 (evening), sessions /initialize and /continue (M2–M7)._
 
 ## Results
 
 | Id | Kind | Proof | Review | Formalization | File |
 |---|---|---|---|---|---|
-| DEF-001…005, LEM-001 | definitions, known result | complete | self-review | group completion: Mathlib (REF-005) | `research/algebraic/00-conventions.md` |
-| THM-001 $K_0(F)\cong\mathbb Z$ | known result | complete | self-review | abstract core compiled | `research/algebraic/THM-001-K0-field.md` |
-| THM-002 $K_0(\mathbb Z)\cong\mathbb Z$ | known result | complete | self-review | none | `research/algebraic/THM-002-004-first-examples.md` |
-| THM-003 $K_0(\prod_{i=1}^k F_i)\cong\mathbb Z^k$ | known result | complete | self-review | none | same |
-| THM-004 $K_0(M_n(F))\cong\mathbb Z$, $[M_n(F)]=n[F^n]$ | known result | complete | self-review | none | same |
-| EXP-001 classes of $R^ke$ over $M_n(F)$ | computational evidence | — | — | — | `computations/exp001_idempotents/` |
+| DEF-001…005, LEM-001 | definitions, known result | complete | self-review | V(R), K₀(R) in Lean | `research/algebraic/00-conventions.md` |
+| THM-001 $K_0(D)\cong\mathbb Z$ (fields, division rings) | known result | complete | **independent** (accepted, minor corrections applied) | **compiled** | `research/algebraic/THM-001-K0-field.md` |
+| THM-002 $K_0(\mathbb Z)$, THM-003 products of fields | known result | complete | self-review | none | `THM-002-004-first-examples.md` |
+| THM-004 $K_0(M_n(F))$, $[R]=n[V]$ | known result | complete | **independent** (accepted, minor corrections applied) | none | same |
+| THM-005 functoriality, THM-006 products, THM-007 matrix Morita, THM-008 local, THM-009 PID | known result | complete | self-review (007 partly checked by the independent reviewer) | none | `THM-005-010-structure-of-K0.md` |
+| THM-010 Dedekind $\mathbb Z\oplus\mathrm{Cl}$ | known result | sketch | self-review | none | same |
+| EX-001 order-2 element in $K_0(\mathbb Z[\sqrt{-5}])$ | deduction | complete (uses LEM-002, cited) | self-review | none | same |
+| THM-011 semisimple, $\mathbb F_p[C_n]$ | known result / deduction | complete modulo Wedderburn | self-review | none | `THM-011-semisimple-and-group-algebras.md` |
+| LEM-003, LEM-004, THM-012 $K_1(F)\cong F^\times$ | known result | complete | self-review | none | `THM-012-K1-and-higher.md` |
+| THM-013–015 Whitehead, $K_1(\mathbb Z)$, $K_*(\mathbb F_q)$ | known result | cited | — | — | same |
+| THM-016–018 Swan, point, Bott | known / deduction | cited / complete (017) | self-review | — | `research/topological/` |
+| THM-019–021 C*-algebra $K_0$ | deduction / known | complete (019) / cited | self-review | — | `research/operator/` |
+| EXP-001, EXP-002, EXP-003 | computational evidence | — | — | — | `computations/` |
 
-Deduction recorded in THM-001 §4: the proof works verbatim for division rings, and for any ring with IBN whose f.g. projectives are all free.
+## Verification performed (actual outputs, 2026-12-21)
 
-## Verification performed this session (actual outputs)
+**Python 3.13.18**, standard library: `python3 -m unittest discover -s tests` → `Ran 10 tests … OK`.
+- EXP-001 (seed 2026, 200 trials): failures 0; regular module of $M_n(F)$ has class $n$ for $n=1,2,3$.
+- EXP-002 ($p\in\{2,3,5,7,11\}$, $n\le40$, $p\nmid n$): 151 cases, 0 disagreements between Berlekamp, distinct-degree factorization and cyclotomic cosets. E.g. $K_0(\mathbb F_2[C_{15}])\cong\mathbb Z^5$, degrees $1,2,4,4,4$.
+- EXP-003 (seed 2026, 300 trials, $n\le5$, fields $\mathbb Q,\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb F_7,\mathbb F_{101}$): 0 failures; $|\langle e_{12}(1),e_{21}(1)\rangle|=p(p^2-1)$ for $p=2,3,5,7$.
 
-**Python** (Python 3.13.18, standard library only):
+**Lean 4.37.1, Mathlib v4.37.1** (`lake build KTheoryLab.AxiomCheck`, 3248 jobs, success):
 ```
-$ python3 -m unittest discover -s tests -v
-Ran 3 tests in 0.149s — OK
-$ python3 computations/exp001_idempotents/exp001.py --seed 2026 --trials 200
-fields: ['Q', 'F_2', 'F_3', 'F_7']   failures: 0
-cases e = 1 in M_n(F) (regular module): 21, classes = [(1, 1), (2, 2), (3, 3)]
-```
-Expected = observed: $\dim_F R^ke=n\,\mathrm{rk}(e)$, $\dim_F E_{11}R^ke=\mathrm{rk}(e)$, $\mathrm{tr}(e)=\mathrm{rk}(e)\cdot1_F$ on all trials; regular module of $M_n(F)$ has class $n$. Limits: $n,k\le3$, small random entries; evidence only.
-
-**Lean** (Lean 4.37.1, Mathlib tag v4.37.1, commit `58f6e1ab…`):
-```
-$ cd formalization/lean && lake build KTheoryLab.AxiomCheck
 'KTheoryLab.grothendieckEquivIntOfEquivNat' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KTheoryLab.grothendieckEquivIntOfEquivNat_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KTheoryLab.grothendieckNatEquivInt' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (1654 jobs).
+'KTheoryLab.K0.equivInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KTheoryLab.K0.equivInt_cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KTheoryLab.K0.equivInt_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
-No `sorry`, no `admit`, no added axioms. Warnings only: Mathlib files use the Lean module system and ours does not (harmless). Formalized: $M\simeq\mathbb N\Rightarrow G(M)\simeq\mathbb Z$ with $\iota(m)\mapsto e(m)$ and both compositions. **Not** formalized: $V(F)\simeq\mathbb N$ (issue #4).
+No `sorry`, `admit` or added axioms. Formalization convention: module carriers live in the universe of the ring (no isomorphism class is lost, since every f.g. projective is a summand of `Fin n → R`; this remark is not formalized).
 
-Environment note: `cache.mathlib.org`, `release.lean-lang.org` and `reservoir.lean-lang.org` are blocked in the cloud build container; Lean was installed from GitHub releases and the needed part of Mathlib built from source in about 5 minutes.
+**Independent review** of THM-001 and THM-004 by a separate agent that wrote its own solutions first: `reports/review-THM-001-004.md` (+ its independent solutions). Verdict: both accepted with minor corrections; corrections 2–4, 6–10 applied in THM-001/004, finding 13 (multiplication by $n$ on all of $K_0(R)$) applied in THM-007.
 
 ## Sources
 
-REF-001 Weibel, REF-002 Rosenberg, REF-003 Milnor, REF-004 Kaplansky, REF-005 Mathlib (`literature/references.bib`). Search log: `literature/search-log.md`. Pinpoint references (example/section numbers) are **not yet checked** (issue #6).
+REF-001…010 in `literature/references.bib`; queries and access levels in `literature/search-log.md`. Weibel II and III pinpoints checked against the author's PDFs (through an automated extraction tool). Swan, Quillen, RLL, Blackadar, Atiyah: metadata verified, texts not read.
 
 ## Gaps and open items
 
-- Independent review of THM-001 and THM-004 not done (issues #1, #2).
-- No arXiv / zbMATH Open search yet (hosts not reachable from this environment).
-- GitHub Projects board not created: the Projects API needs GraphQL, which this environment refuses. Milestones M1–M7 and issues #1–#9 replace it for now; a board can be added by hand from the GitHub UI.
-- CI (GitHub Actions run 50841530967): Python and Lean jobs both green on main.
-- Markiyan's background to be confirmed to re-pace the roadmap (issue #9).
-
-- Lab name and logo: name "K₀ Lab" chosen by Markiyan (2026-12-21), logo in `assets/logo/`. A web search found no lab or project of that name; "K0" is also the neutral kaon (particle physics) and a geotechnical coefficient. Earlier candidates "Grothendieck Lab" and "Grothendieck-Graph Lab" were dropped (grothendiecklab.com; IHES "Alexander Grothendieck Laboratory"; "Grothendieck Graph Neural Networks", TMLR 2026). Trademark registries (EUIPO, USPTO, TMview, WIPO) were not reachable from the cloud environment: no trademark clearance was done.
+- THM-010: Steinitz / LEM-002 ($I\oplus J\cong R\oplus IJ$) not proved.
+- M4: $\tilde K_0(\mathbb Z[G])$ for small $G$ not done (needs locally free class groups and sources).
+- Independent review only for THM-001/004.
+- Lean covers THM-001 only; THM-004/007 (Morita) would need module-category equivalences in Mathlib.
+- arXiv / zbMATH Open not reachable from the cloud environment.
+- Preparation level of Markiyan unconfirmed (issue #9).
 
 ## Failed attempts (kept)
 
-- Lean, first build: `simp` unfolded `GrothendieckAddGroup.of` into `AddLocalization.addMonoidOf ⊤` and then could not close `dimHom_of`, `hom_ext` and the generator lemma. Fix: avoid `simp` on `of`, use `rw [dimHom, lift_of]` and definitional `show`/`exact`. First unjustified step: relying on `simp` normal form for an `abbrev`.
-- `lake exe cache get` failed (host blocked), see environment note.
+- Lean, `Basic.lean` first build: `simp` unfolded `GrothendieckAddGroup.of` and stalled; fixed with `rw` + definitional `show`.
+- Lean, `K0.lean` first build: instance-implicit structure fields `[x : C carrier]` were rejected in this Lean version (error "Unknown identifier `carrier`"); fixed with explicit fields + `attribute [instance]`. Missing imports for `Module.finrank_zero_of_subsingleton` and `Module.Free.of_divisionRing` fixed by importing `Mathlib.LinearAlgebra.Dimension.Finite` and `Mathlib.LinearAlgebra.Basis.VectorSpace`.
 
 ## Next action
 
-1. /review THM-001 with a fresh reviewer (issue #1).
-2. /formalize: define `V(R)` and prove `V(F) ≃+ ℕ` (issue #4).
-3. /prove THM-005 (functoriality) and THM-006 (Morita invariance of $K_0$).
+1. LEM-002 and a complete proof of THM-010.
+2. Independent review of THM-007, THM-010, THM-012.
+3. Lean: $K_0(R_1\times R_2)$ and the matrix Morita isomorphism.
+4. M4 extension: $K_0$ of $\mathbb Z[C_p]$ via Rim's theorem (source to be located).
