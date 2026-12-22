@@ -540,11 +540,6 @@ theorem K0.prodEquiv_pmod (P : FGProj R) (Q : FGProj S) :
       (Quotient.sound ⟨PMod.part₁Equiv P.carrier Q.carrier⟩))
     (congrArg GrothendieckAddGroup.of (Quotient.sound ⟨PMod.part₂Equiv P.carrier Q.carrier⟩))
 
-theorem K0.cls_zero : K0.cls (FGProj.zero R) = 0 := map_zero GrothendieckAddGroup.of
-
-theorem K0.cls_congr {P Q : FGProj R} (e : P.carrier ≃ₗ[R] Q.carrier) : K0.cls P = K0.cls Q :=
-  congrArg GrothendieckAddGroup.of (Quotient.sound ⟨e⟩)
-
 variable (R S)
 
 /-- The regular `R × S`-module is `R × S` with componentwise action. -/

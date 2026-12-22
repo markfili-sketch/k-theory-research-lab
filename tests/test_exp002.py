@@ -27,5 +27,33 @@ class TestKnownFactorizations(unittest.TestCase):
         self.assertEqual(failures, [])
 
 
+class TestModular(unittest.TestCase):
+    """THM-022: p | n."""
+
+    def test_hand_checked(self):
+        # F_2[C_2] = F_2[x]/(x+1)^2 is local: one factor, idempotents {0, 1}
+        self.assertEqual(X.method_A_berlekamp(2, 2), 1)
+        self.assertEqual(X.method_D_idempotents(2, 2), 2)
+        # F_2[C_6] = F_2[x]/((x+1)^2 (x^2+x+1)^2): two local factors, 4 idempotents
+        self.assertEqual(X.method_A_berlekamp(6, 2), 2)
+        self.assertEqual(X.method_D_idempotents(6, 2), 4)
+        self.assertEqual(X.p_part(12, 2), (2, 3))
+
+    def test_frobenius_identity(self):
+        for p, n in [(2, 8), (3, 9), (3, 12), (5, 10)]:
+            self.assertTrue(X.frobenius_identity(n, p))
+
+    def test_multiplicity_is_not_counted(self):
+        # x^4 - 1 = (x+1)^4 over F_2: four roots with multiplicity, one local factor
+        self.assertEqual(X.method_A_berlekamp(4, 2), 1)
+        self.assertEqual(X.method_D_idempotents(4, 2), 2)
+
+    def test_run_modular(self):
+        rows, failures = X.run_modular(30, [2, 3, 5])
+        self.assertTrue(rows)
+        self.assertEqual(failures, [])
+        self.assertTrue(any(r[6] is not None for r in rows))
+
+
 if __name__ == "__main__":
     unittest.main()

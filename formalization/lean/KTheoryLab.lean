@@ -4,3 +4,4 @@ import KTheoryLab.Completion
 import KTheoryLab.Product
 import KTheoryLab.Matrix
 import KTheoryLab.Examples
+import KTheoryLab.BaseChange

@@ -42,6 +42,12 @@ EXPECTED = {
     "KTheoryLab.thetaFM2_column",
     "KTheoryLab.thetaFM2_regular",
     "KTheoryLab.regular_eq_FM2",
+    "KTheoryLab.K0.baseChange",
+    "KTheoryLab.K0.baseChange_cls",
+    "KTheoryLab.K0.baseChange_regular",
+    "KTheoryLab.K0.cls_pow",
+    "KTheoryLab.matTensorEquiv",
+    "KTheoryLab.K0.matrixEquiv_baseChange",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PATTERN = re.compile(

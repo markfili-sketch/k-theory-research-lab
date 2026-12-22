@@ -1,4 +1,4 @@
-"""EXP-002: K_0 of the group algebras F_p[C_n], p prime, p not dividing n.
+"""EXP-002: K_0 of the group algebras F_p[C_n], p prime (semisimple and modular cases).
 
 Question
     THM-011 predicts K_0(F_p[C_n]) = Z^r with [R] = (1, ..., 1), where r is
@@ -16,10 +16,26 @@ Reduction
     (gcd with its derivative n x^(n-1) is 1), so CRT gives a product of
     fields and THM-003 applies. The experiment checks the separability too.
 
+Modular part (--modular, added 2026-12-22; THM-022)
+    For n = p^a m with a >= 1, p not dividing m, THM-022 predicts
+    K_0(F_p[C_n]) = Z^r with r = r(m), the number of irreducible factors of x^m - 1.
+    The script does not compute K_0: it checks the ring-theoretic facts the proof uses
+    (r local factors, counted without multiplicity) and prints the predicted rank.
+    Checks, for every n <= max-n divisible by p:
+      F. (x^m - 1)^(p^a) = x^n - 1 in F_p[x]   (the Frobenius identity used in the proof)
+      A'. Berlekamp count n - rank(Q - I) on the NON-squarefree x^n - 1; its kernel
+          {g : g^p = g} has one F_p-line per local factor, so it must equal r(m)
+      C'. p-cyclotomic cosets modulo m (no polynomials), cross-checked against the
+          number of factors found by distinct-degree factorization of x^m - 1 (B')
+      D. brute force, when p^n <= 16384: the number of idempotents of F_p[x]/(x^n - 1)
+         must be 2^A' (THM-022, step 7); this comparison uses neither C' nor B'
+    and that x^n - 1 is NOT separable.
+
 Arithmetic: exact (integers mod p). Evidence, not proof.
 
 Reproduce
     python3 computations/exp002_group_algebras/exp002.py --max-n 40 --primes 2 3 5 7 11
+    python3 computations/exp002_group_algebras/exp002.py --modular --max-n 40 --primes 2 3 5 7
 """
 from __future__ import annotations
 
@@ -204,16 +220,86 @@ def run(max_n, primes):
     return rows, failures
 
 
+def p_part(n, p):
+    a, m = 0, n
+    while m % p == 0:
+        a, m = a + 1, m // p
+    return a, m
+
+
+def frobenius_identity(n, p):
+    a, m = p_part(n, p)
+    g = [1]
+    base = x_n_minus_1(m, p)
+    for _ in range(p ** a):
+        g = pmul(g, base, p)
+    return g == trim(x_n_minus_1(n, p))
+
+
+def method_D_idempotents(n, p, limit=16384):
+    """Number of idempotents of F_p[x]/(x^n - 1) by brute force, or None if p^n > limit."""
+    if p ** n > limit:
+        return None
+    from itertools import product
+    count = 0
+    for e in product(range(p), repeat=n):
+        sq = [0] * n
+        for i, x in enumerate(e):
+            if x:
+                for j, y in enumerate(e):
+                    if y:
+                        sq[(i + j) % n] = (sq[(i + j) % n] + x * y) % p
+        if tuple(sq) == e:
+            count += 1
+    return count
+
+
+def run_modular(max_n, primes):
+    validate(max_n, primes)
+    rows, failures = [], []
+    for p in primes:
+        for n in range(p, max_n + 1, p):
+            a, m = p_part(n, p)
+            A = method_A_berlekamp(n, p)
+            C = method_C_cosets(m, p)
+            B = method_B_ddf(m, p)
+            F = frobenius_identity(n, p)
+            D = method_D_idempotents(n, p)
+            ok = (F and not separable(n, p) and A == len(C) and B == C
+                  and (D is None or D == 2 ** A))
+            rows.append((p, n, a, m, A, C, D))
+            if not ok:
+                failures.append((p, n, a, m, A, C, D, F))
+    return rows, failures
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-n", type=int, default=40)
     ap.add_argument("--primes", type=int, nargs="+", default=[2, 3, 5, 7, 11])
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--modular", action="store_true", help="check THM-022 (p divides n)")
     a = ap.parse_args(argv)
     try:
         validate(a.max_n, a.primes)
     except ValueError as err:
         ap.error(str(err))
+    if a.modular:
+        rows, failures = run_modular(a.max_n, a.primes)
+        brute = sum(1 for r in rows if r[6] is not None)
+        print(f"python {sys.version.split()[0]}  modular  primes={a.primes}  n<= {a.max_n}  "
+              f"cases={len(rows)}  brute-force idempotent checks={brute}")
+        print(f"failures: {len(failures)}")
+        for f in failures:
+            print("FAILURE (p, n, a, m, A, C, D, F):", f, file=sys.stderr)
+        for p, n in [(2, 2), (2, 12), (3, 6), (2, 30)]:
+            if n <= a.max_n and p in a.primes:
+                _, m = p_part(n, p)
+                print(f"predicted by THM-022: K_0(F_{p}[C_{n}]) = Z^{len(method_C_cosets(m, p))} (as for C_{m})")
+        if a.show:
+            for r in rows:
+                print(r)
+        return 1 if failures else 0
     rows, failures = run(a.max_n, a.primes)
     if not rows:
         ap.error("no admissible (p, n) pairs")  # defensive: n = 1 is always admissible

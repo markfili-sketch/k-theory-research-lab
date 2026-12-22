@@ -10,11 +10,12 @@ Conventions: `00-conventions.md`. Sources: REF-001, Weibel Ch. II: Ex. 2.1.2 ($K
 **Statement.** $\mathrm{rk}:K_0(\mathbb Z)\to\mathbb Z$, $[P]-[Q]\mapsto\mathrm{rk}\,P-\mathrm{rk}\,Q$, is an isomorphism with inverse $n\mapsto n[\mathbb Z]$, where $\mathrm{rk}\,P:=\dim_{\mathbb Q}(\mathbb Q\otimes_{\mathbb Z}P)$.
 
 **Proof.**
-1. *Every $P\in\mathbf P(\mathbb Z)$ is free of finite rank.* $P$ is a direct summand, hence a submodule, of some $\mathbb Z^n$. A submodule of $\mathbb Z^n$ is free of rank $\le n$ (induction on $n$: project to the last coordinate; the image is an ideal $a\mathbb Z$, which is $0$ or free of rank $1$, so the sequence splits and the kernel lies in $\mathbb Z^{n-1}$). This replaces F1 of THM-001 and uses that $\mathbb Z$ is a PID.
+1. *Every $P\in\mathbf P(\mathbb Z)$ is free of finite rank.* $P$ is a direct summand, hence a submodule, of some $\mathbb Z^n$. A submodule of $\mathbb Z^n$ is free of rank $\le n$ (induction on $n$: project to the last coordinate; the image is an ideal $a\mathbb Z$, which is $0$ or free of rank $1$, so the sequence splits and the kernel lies in $\mathbb Z^{n-1}$). This replaces F1 of THM-001 for f.g. *projective* modules only (f.g. modules such as $\mathbb Z/2$ are not free) and uses that $\mathbb Z$ is a PID.
 2. *Rank is well defined and additive.* $\mathbb Q\otimes_{\mathbb Z}-$ preserves $\oplus$ and isomorphisms, and $\mathbb Q\otimes\mathbb Z^n\cong\mathbb Q^n$. This replaces F2 (IBN of $\mathbb Z$ via the field of fractions).
-3. Steps 3–7 of THM-001 now apply word for word with $F$ replaced by $\mathbb Z$ and $\dim$ by $\mathrm{rk}$. ∎
+3. *$\mathrm{rk}:V(\mathbb Z)\to\mathbb N$ is a monoid isomorphism.* By 1, $P\cong\mathbb Z^{s}$ for some $s$, and by 2, $s=\mathrm{rk}\,P$; so $P\cong\mathbb Z^{\mathrm{rk}P}$, giving injectivity, and $\mathrm{rk}\,\mathbb Z^s=s$ gives surjectivity (review 4, F1).
+4. Steps 3–7 of THM-001 now apply word for word with $F$ replaced by $\mathbb Z$ and $\dim$ by $\mathrm{rk}$. ∎
 
-**Delicate point.** $\mathbb Z/2$ is a f.g. $\mathbb Z$-module but not projective, so it has no *direct* class in $K_0(\mathbb Z)$: it is not an object of $\mathbf P(\mathbb Z)$. It does have an *Euler class* through a finite projective resolution, $0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0$, namely $[\mathbb Z]-[\mathbb Z]=0\in K_0(\mathbb Z)$; this is a different construction (independence of the resolution is a separate lemma, not proved here). (It has a class in $G_0(\mathbb Z)$, built from all f.g. modules, where $[\mathbb Z/2]=[\mathbb Z]-[\mathbb Z]=0$ via $0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0$. $K_0$ and $G_0$ are different theories; the map $K_0(\mathbb Z)\to G_0(\mathbb Z)$ is an isomorphism because $\mathbb Z$ is regular, but that is a separate theorem.)
+**Delicate point.** $\mathbb Z/2$ is a f.g. $\mathbb Z$-module but not projective, so it has no *direct* class in $K_0(\mathbb Z)$: it is not an object of $\mathbf P(\mathbb Z)$. It does have an *Euler class* through a finite projective resolution, $0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0$, namely $[\mathbb Z]-[\mathbb Z]=0\in K_0(\mathbb Z)$; this is a different construction (independence of the resolution is a separate lemma, not proved here). (It has a class in $G_0(\mathbb Z)$, built from all f.g. modules, where the same sequence gives $[\mathbb Z/2]=0$. $K_0$ and $G_0$ are different theories; the map $K_0(\mathbb Z)\to G_0(\mathbb Z)$ is an isomorphism because $\mathbb Z$ is regular, but that is a separate theorem.)
 
 ---
 
@@ -22,15 +23,15 @@ Conventions: `00-conventions.md`. Sources: REF-001, Weibel Ch. II: Ex. 2.1.2 ($K
 
 **Statement.** Let $R=F_1\times\cdots\times F_k$ with $F_i$ fields and $e_i$ the $i$-th standard idempotent. The map
 $$\underline\dim: K_0(R)\to\mathbb Z^k,\qquad [P]\mapsto(\dim_{F_1}e_1P,\ldots,\dim_{F_k}e_kP)$$
-is an isomorphism. Under it $[R]\mapsto(1,\ldots,1)$ and $[R e_i]=[F_i]\mapsto$ the $i$-th basis vector.
+is an isomorphism ($k\ge1$; for $k=0$, $R=0$ and both sides are $0$). It is defined on classes $[P]$ and extended to $[P]-[Q]$ by the universal property of the completion. Under it $[R]\mapsto(1,\ldots,1)$, $[Re_i]\mapsto$ the $i$-th basis vector (here $Re_i\cong F_i$ with $R$ acting through the projection $R\to F_i$), and the positive cone is $\mathbb N^k$.
 
 **Proof.**
 1. *Decomposition of modules.* The $e_i$ are central orthogonal idempotents with $\sum e_i=1$, so every $R$-module $M$ splits as $M=\bigoplus_i e_iM$, where $e_iM$ is an $F_i$-module ($R$ acts through the projection $R\to F_i$). Morphisms respect the splitting: $f(e_im)=e_if(m)$. Hence $M\cong N$ iff $e_iM\cong e_iN$ for all $i$.
 2. *Finite generation and projectivity.* $M$ is f.g. iff every $e_iM$ is f.g. Each $e_iM$ is a vector space, hence $e_iM\cong F_i^{p_i}= (Re_i)^{p_i}$, and $Re_i$ is a direct summand of $R$. So every f.g. $R$-module is projective, and $M\cong\bigoplus_i(Re_i)^{p_i}$.
-3. *The monoid.* By 1–2 and F2 for each $F_i$, $V(R)\to\mathbb N^k$, $\langle M\rangle\mapsto(\dim e_iM)_i$, is a monoid isomorphism.
+3. *The monoid.* By 1–2 and F1, F2 for each $F_i$, $V(R)\to\mathbb N^k$, $\langle M\rangle\mapsto(\dim e_iM)_i$, is a monoid isomorphism.
 4. $G(\mathbb N^k)\cong\mathbb Z^k$ (the universal property commutes with finite products), and the class computations follow from $e_iR=F_i$ and $e_j(Re_i)=0$ for $j\ne i$. ∎
 
-**What changes from THM-001.** IBN still holds ($R\ne0$ commutative), but not every f.g. projective is free: $Re_1$ is projective and not free when $k\ge2$ (a free module has all $\dim e_iM$ equal). The *rank* is no longer a single number but a locally constant function on $\mathrm{Spec}\,R=\{k\text{ points}\}$. This is the first appearance of the general fact $K_0(R\times S)\cong K_0(R)\oplus K_0(S)$.
+**What changes from THM-001.** IBN still holds ($R\ne0$ commutative, $k\ge1$), but not every f.g. projective is free: $Re_1$ is projective and not free when $k\ge2$ (a free module has all $\dim e_iM$ equal). The *rank* is no longer a single number but a locally constant function on $\mathrm{Spec}\,R=\{k\text{ points}\}$. This is the first appearance of the general fact $K_0(R\times S)\cong K_0(R)\oplus K_0(S)$.
 
 ---
 

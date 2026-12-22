@@ -4,6 +4,7 @@ import KTheoryLab.Completion
 import KTheoryLab.Product
 import KTheoryLab.Matrix
 import KTheoryLab.Examples
+import KTheoryLab.BaseChange
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
 #print axioms KTheoryLab.grothendieckNatEquivInt
@@ -34,3 +35,9 @@ import KTheoryLab.Examples
 #print axioms KTheoryLab.thetaFM2_column
 #print axioms KTheoryLab.thetaFM2_regular
 #print axioms KTheoryLab.regular_eq_FM2
+#print axioms KTheoryLab.K0.baseChange
+#print axioms KTheoryLab.K0.baseChange_cls
+#print axioms KTheoryLab.K0.baseChange_regular
+#print axioms KTheoryLab.K0.cls_pow
+#print axioms KTheoryLab.matTensorEquiv
+#print axioms KTheoryLab.K0.matrixEquiv_baseChange

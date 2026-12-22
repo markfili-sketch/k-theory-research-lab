@@ -103,6 +103,13 @@ abbrev K0 : Type (u + 1) := GrothendieckAddGroup (V R)
 /-- The class `[P] ∈ K₀(R)`. -/
 def K0.cls {R : Type u} [Ring R] (P : FGProj R) : K0 R := GrothendieckAddGroup.of (V.mk P)
 
+theorem K0.cls_zero {R : Type u} [Ring R] : K0.cls (FGProj.zero R) = 0 :=
+  map_zero GrothendieckAddGroup.of
+
+theorem K0.cls_congr {R : Type u} [Ring R] {P Q : FGProj R} (e : P.carrier ≃ₗ[R] Q.carrier) :
+    K0.cls P = K0.cls Q :=
+  congrArg GrothendieckAddGroup.of (Quotient.sound ⟨e⟩)
+
 section DivisionRing
 
 variable (D : Type u) [DivisionRing D]

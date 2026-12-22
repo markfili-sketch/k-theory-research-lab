@@ -6,7 +6,7 @@ Status legend used throughout the repository:
 |---|---|
 | Kind | definition · known result · deduction · conjecture · heuristic · computational evidence · open question |
 | Proof | none · sketch · complete · cited (stated with a checked source, not proved here) |
-| Review | not reviewed · self-review · independent review |
+| Review | not reviewed · self-review · AI review (a separate AI agent of the same model family, which writes its own solution before reading the proof; called "independent review" in reports before 2026-12-22) · human review (none yet) |
 | Formalization | none · statement · compiled (no `sorry`) |
 
 ## Rings and modules

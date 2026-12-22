@@ -1,0 +1,243 @@
+{
+ "_doc": "Single source of truth for the four statuses of each result (kind / proof / review / formalization). README.md and RESEARCH_STATE.md tables are generated from this file by scripts/results.py --write; CI runs scripts/results.py --check. 'lean' lists declarations that must appear in formalization/lean/scripts/check_axioms.py EXPECTED.",
+ "results": [
+  {
+   "id": "DEF-001..005, LEM-001",
+   "statement": "f.g. projective modules, $V(R)$, $K_0(R)$, group completion",
+   "kind": "definitions, known result",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": [
+    "K0.equivInt"
+   ],
+   "lean_note": "$V(R)$, $K_0(R)$ defined for any ring",
+   "file": "research/algebraic/00-conventions.md"
+  },
+  {
+   "id": "THM-001",
+   "statement": "$K_0(D)\\cong\\mathbb Z$, $D$ a field or division ring, $[D]\\mapsto1$",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review",
+   "lean": [
+    "K0.equivInt",
+    "K0.equivInt_cls",
+    "K0.equivInt_regular"
+   ],
+   "lean_note": "compiled",
+   "file": "research/algebraic/THM-001-K0-field.md"
+  },
+  {
+   "id": "THM-002",
+   "statement": "$K_0(\\mathbb Z)\\cong\\mathbb Z$",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review (review 4)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-002-004-first-examples.md"
+  },
+  {
+   "id": "THM-003",
+   "statement": "$K_0(F_1\\times\\cdots\\times F_r)\\cong\\mathbb Z^r$",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review (review 4)",
+   "lean": [
+    "K0.prodEquivIntInt",
+    "K0.prodEquivIntInt_regular",
+    "K0.prodEquivIntInt_fstSummand",
+    "K0.prodEquivIntInt_sndSummand"
+   ],
+   "lean_note": "compiled for $r=2$ (two division rings)",
+   "file": "research/algebraic/THM-002-004-first-examples.md"
+  },
+  {
+   "id": "THM-004",
+   "statement": "$K_0(M_n(F))\\cong\\mathbb Z$, $[M_n(F)]=n[F^n_{\\mathrm{col}}]$",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review",
+   "lean": [
+    "K0.matrixEquivInt_regular",
+    "K0.matrixEquivInt_column"
+   ],
+   "lean_note": "compiled ($n\\ge1$, division rings)",
+   "file": "research/algebraic/THM-002-004-first-examples.md"
+  },
+  {
+   "id": "THM-005",
+   "statement": "functoriality (base change)",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review (review A)",
+   "lean": [
+    "K0.baseChange",
+    "K0.baseChange_cls",
+    "K0.baseChange_regular"
+   ],
+   "lean_note": "compiled for a commutative base ring $R$ and any $R$-algebra; noncommutative base not covered (Mathlib's tensor product needs a commutative base)",
+   "file": "research/algebraic/THM-005-010-structure-of-K0.md"
+  },
+  {
+   "id": "THM-006",
+   "statement": "$K_0(R_1\\times R_2)\\cong K_0(R_1)\\oplus K_0(R_2)$",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review (review A)",
+   "lean": [
+    "V.prodEquiv",
+    "K0.prodEquiv",
+    "K0.prodEquiv_cls",
+    "K0.prodEquiv_regular",
+    "K0.prodEquiv_fstSummand",
+    "K0.prodEquiv_sndSummand"
+   ],
+   "lean_note": "compiled, arbitrary rings, via central idempotents; identification with base change not formalized",
+   "file": "research/algebraic/THM-005-010-structure-of-K0.md"
+  },
+  {
+   "id": "THM-007",
+   "statement": "$K_0(M_n(R))\\cong K_0(R)$, $[M_n(R)]\\leftrightarrow n[R]$",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review (review A)",
+   "lean": [
+    "V.matrixEquiv",
+    "K0.matrixEquiv",
+    "K0.matrixEquiv_col",
+    "K0.matrixEquiv_regular",
+    "K0.matrixEquiv_column",
+    "K0.matrixEquiv_baseChange"
+   ],
+   "lean_note": "compiled, $n\\ge1$, from Mathlib's `ModuleCat.matrixEquivalence`; $\\mu(s_*x)=nx$ for all $x$ (commutative $R$)",
+   "file": "research/algebraic/THM-005-010-structure-of-K0.md"
+  },
+  {
+   "id": "THM-008",
+   "statement": "$K_0(R)\\cong\\mathbb Z$, $R$ local",
+   "kind": "known result",
+   "proof": "complete (circular step fixed 2026-12-22)",
+   "review": "AI review + targeted re-check (review 3)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-005-010-structure-of-K0.md"
+  },
+  {
+   "id": "THM-009",
+   "statement": "$K_0(R)\\cong\\mathbb Z$, $R$ a PID",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review (review A)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-005-010-structure-of-K0.md"
+  },
+  {
+   "id": "THM-010",
+   "statement": "Dedekind domains: $K_0(R)\\cong\\mathbb Z\\oplus\\mathrm{Cl}(R)$ (with LEM-002, LEM-005..010)",
+   "kind": "known result",
+   "proof": "complete, self-contained",
+   "review": "AI review (review B)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-010-dedekind.md"
+  },
+  {
+   "id": "EX-001",
+   "statement": "an element of order 2 in $K_0(\\mathbb Z[\\sqrt{-5}])$",
+   "kind": "deduction",
+   "proof": "(i) $2x=0$, (ii) $x\\ne0$ complete; full group cited",
+   "review": "AI review (review B)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-005-010-structure-of-K0.md"
+  },
+  {
+   "id": "THM-011",
+   "statement": "semisimple rings (11a, ordered group); $\\mathbb F_p[C_n]$, $p\\nmid n$ (11b)",
+   "kind": "known result / deduction",
+   "proof": "complete modulo Wedderburn",
+   "review": "AI review (review C)",
+   "lean": [
+    "thetaFM2",
+    "thetaFM2_fstSummand",
+    "thetaFM2_column",
+    "thetaFM2_regular",
+    "regular_eq_FM2"
+   ],
+   "lean_note": "values for $F\\times M_2(F)$ compiled; cone not",
+   "file": "research/algebraic/THM-011-semisimple-and-group-algebras.md"
+  },
+  {
+   "id": "THM-012",
+   "statement": "$K_1(F)\\cong F^\\times$ (with LEM-003, LEM-004)",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "AI review (review C)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-012-K1-and-higher.md"
+  },
+  {
+   "id": "THM-013..015",
+   "statement": "Whitehead, $K_1(\\mathbb Z)$, $K_*(\\mathbb F_q)$",
+   "kind": "known result",
+   "proof": "cited",
+   "review": "-",
+   "lean": [],
+   "lean_note": "-",
+   "file": "research/algebraic/THM-012-K1-and-higher.md"
+  },
+  {
+   "id": "THM-016, 018",
+   "statement": "Swan, Bott periodicity",
+   "kind": "known result",
+   "proof": "cited",
+   "review": "-",
+   "lean": [],
+   "lean_note": "-",
+   "file": "research/topological/THM-016-018-topological-K.md"
+  },
+  {
+   "id": "THM-017",
+   "statement": "$K^0_{\\mathrm{top}}(\\mathrm{pt})\\cong\\mathbb Z$",
+   "kind": "deduction",
+   "proof": "complete (direct proof)",
+   "review": "AI review (review C)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/topological/THM-016-018-topological-K.md"
+  },
+  {
+   "id": "THM-019",
+   "statement": "$K_0^{C^*}(M_n(\\mathbb C))\\cong\\mathbb Z$, $[1]=n$",
+   "kind": "deduction",
+   "proof": "complete (direct proof)",
+   "review": "AI review (review C)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/operator/THM-019-021-Cstar-K0.md"
+  },
+  {
+   "id": "THM-020, 021",
+   "statement": "C*-algebra bridges",
+   "kind": "known result",
+   "proof": "cited",
+   "review": "-",
+   "lean": [],
+   "lean_note": "-",
+   "file": "research/operator/THM-019-021-Cstar-K0.md"
+  },
+  {
+   "id": "THM-022",
+   "statement": "$K_0(\\mathbb F_p[C_n])\\cong\\mathbb Z^{r(m)}$, $n=p^am$ (modular case)",
+   "kind": "deduction",
+   "proof": "complete",
+   "review": "AI review (review 4)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-022-modular-cyclic-group-algebras.md"
+  }
+ ]
+}
