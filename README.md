@@ -9,6 +9,8 @@
 
 Computational and formal foundations of algebraic $K_0$, extended gradually to higher, topological and operator K-theory.
 
+A project of [K₀ Lab](https://k0lab.com). The website introduces it for readers without a background in algebra.
+
 Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, `EXP-`) and carries four separate statuses: **kind** (definition, known result, deduction, conjecture, heuristic, computational evidence, open question), **proof**, **review** and **formalization**.
 
 ## Layout
