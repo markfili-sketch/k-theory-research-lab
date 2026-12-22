@@ -1,6 +1,6 @@
 # Independent solutions (written before reading the repository)
 
-Reviewer: an AI model (Claude, same model family as the author of the repository notes).
+Reviewer: an AI model (same model family as the author of the repository notes).
 Conventions: rings associative with 1, modules unital left, V(R) = iso classes of f.g. projective
 left R-modules under ⊕, K_0(R) = group completion of V(R). Black boxes: THM-001, THM-005, THM-006,
 THM-008, linear algebra, structure theorem for f.g. modules over a PID.

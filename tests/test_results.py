@@ -29,8 +29,14 @@ class TestRegistry(unittest.TestCase):
 
     def test_inconsistent_lean_status_rejected(self):
         bad = copy.deepcopy(RESULTS)
-        bad[2]["lean_note"] = "compiled"
+        i = next(k for k, r in enumerate(bad) if not r["lean"])
+        bad[i]["lean_note"] = "compiled"
         self.assertTrue(any("no declaration" in e for e in R.validate(bad)))
+
+    def test_paper_table_up_to_date(self):
+        text = R.PAPER.read_text()
+        i, j = text.index(R.TEX_BEGIN), text.index(R.TEX_END) + len(R.TEX_END)
+        self.assertEqual(text[i:j], R.render_tex(RESULTS))
 
     def test_missing_file_rejected(self):
         bad = copy.deepcopy(RESULTS)

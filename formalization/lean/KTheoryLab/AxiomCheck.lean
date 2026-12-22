@@ -5,6 +5,7 @@ import KTheoryLab.Product
 import KTheoryLab.Matrix
 import KTheoryLab.Examples
 import KTheoryLab.BaseChange
+import KTheoryLab.Local
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
 #print axioms KTheoryLab.grothendieckNatEquivInt
@@ -41,3 +42,12 @@ import KTheoryLab.BaseChange
 #print axioms KTheoryLab.K0.cls_pow
 #print axioms KTheoryLab.matTensorEquiv
 #print axioms KTheoryLab.K0.matrixEquiv_baseChange
+#print axioms KTheoryLab.K0.equivIntLocal
+#print axioms KTheoryLab.K0.equivIntLocal_cls
+#print axioms KTheoryLab.K0.equivIntLocal_regular
+#print axioms KTheoryLab.thetaFM2_cone
+#print axioms KTheoryLab.K0.equivIntOfFree
+#print axioms KTheoryLab.K0.equivIntPID
+#print axioms KTheoryLab.K0.equivIntPID_cls
+#print axioms KTheoryLab.K0.equivIntPID_regular
+#print axioms KTheoryLab.K0.equivInt_Z_regular

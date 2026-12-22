@@ -5,3 +5,4 @@ import KTheoryLab.Product
 import KTheoryLab.Matrix
 import KTheoryLab.Examples
 import KTheoryLab.BaseChange
+import KTheoryLab.Local

@@ -11,24 +11,25 @@ Generated from `research/results.json` (the only place where statuses are edited
 |---|---|---|---|---|---|---|
 | DEF-001..005, LEM-001 | f.g. projective modules, $V(R)$, $K_0(R)$, group completion | definitions, known result | complete | self-review | $V(R)$, $K_0(R)$ defined for any ring (`K0.equivInt`) | [00-conventions.md](research/algebraic/00-conventions.md) |
 | THM-001 | $K_0(D)\cong\mathbb Z$, $D$ a field or division ring, $[D]\mapsto1$ | known result | complete | AI review | compiled (`K0.equivInt`, `K0.equivInt_cls`, …) | [THM-001-K0-field.md](research/algebraic/THM-001-K0-field.md) |
-| THM-002 | $K_0(\mathbb Z)\cong\mathbb Z$ | known result | complete | AI review (review 4) | none | [THM-002-004-first-examples.md](research/algebraic/THM-002-004-first-examples.md) |
+| THM-002 | $K_0(\mathbb Z)\cong\mathbb Z$ | known result | complete | AI review (review 4) | compiled as the case $R=\mathbb Z$ of THM-009 (`K0.equivInt_Z_regular`) | [THM-002-004-first-examples.md](research/algebraic/THM-002-004-first-examples.md) |
 | THM-003 | $K_0(F_1\times\cdots\times F_r)\cong\mathbb Z^r$ | known result | complete | AI review (review 4) | compiled for $r=2$ (two division rings) (`K0.prodEquivIntInt`, `K0.prodEquivIntInt_regular`, …) | [THM-002-004-first-examples.md](research/algebraic/THM-002-004-first-examples.md) |
 | THM-004 | $K_0(M_n(F))\cong\mathbb Z$, $[M_n(F)]=n[F^n_{\mathrm{col}}]$ | known result | complete | AI review | compiled ($n\ge1$, division rings) (`K0.matrixEquivInt_regular`, `K0.matrixEquivInt_column`) | [THM-002-004-first-examples.md](research/algebraic/THM-002-004-first-examples.md) |
 | THM-005 | functoriality (base change) | known result | complete | AI review (review A) | compiled for a commutative base ring $R$ and any $R$-algebra; noncommutative base not covered (Mathlib's tensor product needs a commutative base) (`K0.baseChange`, `K0.baseChange_cls`, …) | [THM-005-010-structure-of-K0.md](research/algebraic/THM-005-010-structure-of-K0.md) |
 | THM-006 | $K_0(R_1\times R_2)\cong K_0(R_1)\oplus K_0(R_2)$ | known result | complete | AI review (review A) | compiled, arbitrary rings, via central idempotents; identification with base change not formalized (`V.prodEquiv`, `K0.prodEquiv`, …) | [THM-005-010-structure-of-K0.md](research/algebraic/THM-005-010-structure-of-K0.md) |
 | THM-007 | $K_0(M_n(R))\cong K_0(R)$, $[M_n(R)]\leftrightarrow n[R]$ | known result | complete | AI review (review A) | compiled, $n\ge1$, from Mathlib's `ModuleCat.matrixEquivalence`; $\mu(s_*x)=nx$ for all $x$ (commutative $R$) (`V.matrixEquiv`, `K0.matrixEquiv`, …) | [THM-005-010-structure-of-K0.md](research/algebraic/THM-005-010-structure-of-K0.md) |
-| THM-008 | $K_0(R)\cong\mathbb Z$, $R$ local | known result | complete (circular step fixed 2026-12-22) | AI review + targeted re-check (review 3) | none | [THM-005-010-structure-of-K0.md](research/algebraic/THM-005-010-structure-of-K0.md) |
-| THM-009 | $K_0(R)\cong\mathbb Z$, $R$ a PID | known result | complete | AI review (review A) | none | [THM-005-010-structure-of-K0.md](research/algebraic/THM-005-010-structure-of-K0.md) |
-| THM-010 | Dedekind domains: $K_0(R)\cong\mathbb Z\oplus\mathrm{Cl}(R)$ (with LEM-002, LEM-005..010) | known result | complete, self-contained | AI review (review B) | none | [THM-010-dedekind.md](research/algebraic/THM-010-dedekind.md) |
+| THM-008 | $K_0(R)\cong\mathbb Z$, $R$ local | known result | complete (circular step fixed 2026-12-22) | AI review + targeted re-check (review 3) | compiled for commutative local rings (Mathlib: projective over local is free); noncommutative case not formalized (`K0.equivIntLocal`, `K0.equivIntLocal_cls`, …) | [THM-005-010-structure-of-K0.md](research/algebraic/THM-005-010-structure-of-K0.md) |
+| THM-009 | $K_0(R)\cong\mathbb Z$, $R$ a PID | known result | complete | AI review (review A) | compiled (Mathlib: f.g. torsion-free over a PID is free) (`K0.equivIntPID`, `K0.equivIntPID_cls`, …) | [THM-005-010-structure-of-K0.md](research/algebraic/THM-005-010-structure-of-K0.md) |
+| THM-010 | Dedekind domains: $K_0(R)\cong\mathbb Z\oplus\mathrm{Cl}(R)$ (with LEM-002, LEM-005..010) | known result | complete, self-contained | AI review (review B) | none: needs Steinitz classes for Mathlib's `ClassGroup`, not available | [THM-010-dedekind.md](research/algebraic/THM-010-dedekind.md) |
 | EX-001 | an element of order 2 in $K_0(\mathbb Z[\sqrt{-5}])$ | deduction | (i) $2x=0$, (ii) $x\ne0$ complete; full group cited | AI review (review B) | none | [THM-005-010-structure-of-K0.md](research/algebraic/THM-005-010-structure-of-K0.md) |
-| THM-011 | semisimple rings (11a, ordered group); $\mathbb F_p[C_n]$, $p\nmid n$ (11b) | known result / deduction | complete modulo Wedderburn | AI review (review C) | values for $F\times M_2(F)$ compiled; cone not (`thetaFM2`, `thetaFM2_fstSummand`, …) | [THM-011-semisimple-and-group-algebras.md](research/algebraic/THM-011-semisimple-and-group-algebras.md) |
-| THM-012 | $K_1(F)\cong F^\times$ (with LEM-003, LEM-004) | known result | complete | AI review (review C) | none | [THM-012-K1-and-higher.md](research/algebraic/THM-012-K1-and-higher.md) |
+| THM-011 | semisimple rings (11a, ordered group); $\mathbb F_p[C_n]$, $p\nmid n$ (11b) | known result / deduction | complete modulo Wedderburn | AI review (review C) | values and positive cone $\mathbb N^2$ for $F\times M_2(F)$ compiled; general case not (needs $K_0$ along ring isomorphisms and finite products indexed by Fin r; Wedderburn–Artin is in Mathlib) (`thetaFM2`, `thetaFM2_fstSummand`, …) | [THM-011-semisimple-and-group-algebras.md](research/algebraic/THM-011-semisimple-and-group-algebras.md) |
+| THM-012 | $K_1(F)\cong F^\times$ (with LEM-003, LEM-004) | known result | complete | AI review (review C) | none: Mathlib has no $K_1$ ($GL(R)$ as a colimit, $E(R)$) | [THM-012-K1-and-higher.md](research/algebraic/THM-012-K1-and-higher.md) |
 | THM-013..015 | Whitehead, $K_1(\mathbb Z)$, $K_*(\mathbb F_q)$ | known result | cited | - | - | [THM-012-K1-and-higher.md](research/algebraic/THM-012-K1-and-higher.md) |
 | THM-016, 018 | Swan, Bott periodicity | known result | cited | - | - | [THM-016-018-topological-K.md](research/topological/THM-016-018-topological-K.md) |
 | THM-017 | $K^0_{\mathrm{top}}(\mathrm{pt})\cong\mathbb Z$ | deduction | complete (direct proof) | AI review (review C) | none | [THM-016-018-topological-K.md](research/topological/THM-016-018-topological-K.md) |
 | THM-019 | $K_0^{C^*}(M_n(\mathbb C))\cong\mathbb Z$, $[1]=n$ | deduction | complete (direct proof) | AI review (review C) | none | [THM-019-021-Cstar-K0.md](research/operator/THM-019-021-Cstar-K0.md) |
 | THM-020, 021 | C*-algebra bridges | known result | cited | - | - | [THM-019-021-Cstar-K0.md](research/operator/THM-019-021-Cstar-K0.md) |
 | THM-022 | $K_0(\mathbb F_p[C_n])\cong\mathbb Z^{r(m)}$, $n=p^am$ (modular case) | deduction | complete | AI review (review 4) | none | [THM-022-modular-cyclic-group-algebras.md](research/algebraic/THM-022-modular-cyclic-group-algebras.md) |
+| THM-023 | Rim: $K_0(\mathbb Z[C_p])\cong K_0(\mathbb Z[\zeta_p])\cong\mathbb Z\oplus\mathrm{Cl}(\mathbb Z[\zeta_p])$ | known result; deduction from cited Mayer–Vietoris (Weibel II Thm. 2.9) and THM-010 | complete modulo three cited inputs (C1 Mayer–Vietoris, C2 Dedekind, C3 Eisenstein) | AI review (review 5) | none | [THM-023-rim.md](research/algebraic/THM-023-rim.md) |
 <!-- results:end -->
 
 ## Verification performed (actual outputs, 2026-12-21)
@@ -81,12 +82,20 @@ REF-001…010 in `literature/references.bib`; queries and access levels in `lite
 
 ## Gaps and open items
 
-- M4: $\tilde K_0(\mathbb Z[G])$ for small $G$ not done (needs locally free class groups and sources).
-- THM-002, THM-003 reviewed only by self-review.
-- THM-010 not formalized in Lean.
-- Lean: THM-005 (functoriality, base change) and the identification $e_1P\cong R_1\otimes_{R_1\times R_2}P$ in THM-006 are not formalized (plan step L6); the positive cone of THM-011a is not formalized.
+Stated limitations (not tasks this lab can close alone):
+- **No human review.** Every review is an AI review (same model family) or a self-review; see `00-conventions.md`.
+- Cited inputs are not reproved (Wedderburn–Artin, Mayer–Vietoris for Milnor squares, $\mathbb Z[\zeta_p]$ Dedekind, Swan, Bott, Quillen). Rim's 1959 paper was not accessed; THM-023 follows Weibel II Ex. 2.9.
 - arXiv / zbMATH Open not reachable from the cloud environment.
-- Preparation level of Markiyan unconfirmed (issue #9).
+- Preparation level of Markiyan unconfirmed (issue #9); the roadmap keeps its stated assumption.
+
+Lean, out of reach of Mathlib v4.37.1 (exact missing step):
+- THM-010: Steinitz classes for Mathlib's `ClassGroup` (an f.g. projective over a Dedekind domain is $R^{n-1}\oplus I$) are not in Mathlib.
+- THM-011 general: $K_0$ along ring isomorphisms and products indexed by `Fin r` are not built here; Wedderburn–Artin is in Mathlib. The case $F\times M_2(F)$ (values and cone) is compiled.
+- THM-012: Mathlib has no $K_1$ ($GL(R)$ as a colimit, $E(R)$, Whitehead lemma).
+- THM-005 for a noncommutative base and THM-008 for noncommutative local rings: Mathlib's tensor product and `free_of_flat_of_isLocalRing` need commutativity.
+- THM-022/023: depend on the above (THM-008 composition over a finite product is possible but not done; THM-023 needs Mayer–Vietoris).
+
+Next phase (outside the current plan): the research question of the self-critique §3 and $\tilde K_0(\mathbb Z[G])$ for non-cyclic $G$.
 
 ## Failed attempts (kept)
 
@@ -113,10 +122,13 @@ See `reports/self-critique-2026-12-22.md` for the reasoning.
 * **Lean L6** `BaseChange.lean`: `K0.baseChange` for a commutative base, $[R]\mapsto[A]$; `matTensorEquiv : M_n(R)\otimes_RP\cong(P^n)^n$; `K0.matrixEquiv_baseChange`: $\mu(s_*x)=nx$ for all $x$. `lake build KTheoryLab` success (3685 jobs); `check_axioms.py` → `OK (36 declarations, …)`.
 * **Python:** `Ran 33 tests … OK` (Python 3.13 locally; CI 3.10, 3.12).
 
+## Closing round (2026-12-22)
+
+* **Lean:** `Local.lean`: generic `K0.equivIntOfFree` (f.g. projective free ⇒ $K_0\cong\mathbb Z$ by rank); THM-008 for commutative local rings (`K0.equivIntLocal`), THM-009 for PIDs (`K0.equivIntPID`), THM-002 as $R=\mathbb Z$; `thetaFM2_cone` (image of $V(F\times M_2(F))$ is $\mathbb N^2$). `lake build KTheoryLab` success (4995 jobs); no `sorry`/`admit`; `check_axioms.py` → `OK (45 declarations, axioms within ['Classical.choice', 'Quot.sound', 'propext'])`.
+* **THM-023 (Rim):** $K_0(\mathbb Z[C_p])\cong\mathbb Z\oplus\mathrm{Cl}(\mathbb Z[\zeta_p])$ via the Milnor square and Mayer–Vietoris (Weibel II Thm 2.9, Ex. 2.9, checked; search log entry 13). AI review 5 (`reports/review-5-*.md`): findings F1–F9 applied. Closes issue #17 (no comment posted on GitHub).
+* **Paper** rewritten around $F\times F$ versus $F\times M_2(F)$ (Theorem A, fully formalized), with THM-022, THM-023, Lean names in the text and a status table generated from the registry (`scripts/results.py` now also checks `main.tex`).
+* **Python:** `Ran 34 tests … OK`.
+
 ## Next action
 
-1. Lean: THM-008 (local rings) from Mathlib's "projective over local is free", then THM-022 by composition.
-2. Research question (a) of the self-critique: certified ordered $K_0$ of finite-dimensional $\mathbb F_q$-algebras, starting with $\mathbb F_p[G]$ for small non-abelian $G$.
-3. Paper restructured around $F\times F$ versus $F\times M_2(F)$, each statement linked to the registry.
-4. Needs a person: a human referee for THM-008 and THM-010; Markiyan's background (issue #9).
-5. $K_0(\mathbb Z[C_p])$ via Rim (issue #17).
+The current plan is closed. Next phase: research question (a) of the self-critique (certified ordered $K_0$ of finite-dimensional $\mathbb F_q$-algebras, starting with $\mathbb F_p[G]$ for small non-abelian $G$). A human referee remains welcome but is not required to continue.

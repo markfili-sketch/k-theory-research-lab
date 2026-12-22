@@ -25,3 +25,9 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 | 10 | `Rørdam Larsen Laustsen ... Student Texts 49` → cambridge.org | REF-009 | publisher preface page | series number from secondary listing |
 | 11 | `Atiyah "K-theory" Benjamin 1967; Blackadar MSRI 5` | REF-006 (catalogue), REF-010 (Springer) | catalogue / publisher | full texts not read |
 | 12 | `Quillen 1972 ... finite field` → MaRDI portal | REF-008 DOI, zbMATH id | catalogue | volume/pages unverified |
+
+## 2026-12-22 — Rim's theorem (issue #17)
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 13 | Weibel, Ch. II PDF, search for "Rim", $\mathbb Z[C_p]$, $\mathbb Z[\zeta]$ | II Ex. 2.9 "Rim squares" (pp. 15–16): $\mathbb Z[G]\to\mathbb Z[\zeta]$ induces $K_0(\mathbb Z[G])\cong K_0(\mathbb Z[\zeta])$ for $G$ cyclic of prime order, hence $Wh_0(G)\cong\mathrm{Pic}(\mathbb Z[\zeta])$; hint: Milnor square with quotients $\mathbb Z$, $\mathbb F_p$ and cyclotomic units. II Thm. 2.9 (Mayer–Vietoris, p. 13): exact $GL(S/I)\to K_0(R)\to K_0(S)\oplus K_0(R/I)\to K_0(S/I)$ for a Milnor square, image of $\partial$ = double cosets $GL(S)\backslash GL(S/I)/GL(R/I)$ | full text through an automated extraction tool (paraphrase plus short quotes; not checked by eye) | Rim's 1959 paper itself not accessed; the fact that $\mathbb Z[\zeta_p]$ is the ring of integers of $\mathbb Q(\zeta_p)$ not checked against a source |

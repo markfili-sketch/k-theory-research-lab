@@ -1,6 +1,7 @@
 \documentclass[11pt]{amsart}
-\usepackage{amssymb,amsmath,mathtools,hyperref}
+\usepackage{amssymb,amsmath,mathtools,hyperref,longtable}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theoremA}{Theorem A}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
@@ -8,43 +9,89 @@
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
 \newcommand{\Proj}{\mathbf P}\DeclareMathOperator{\rk}{rk}\DeclareMathOperator{\Cl}{Cl}
+\newcommand{\lean}[1]{\texttt{#1}}
 
 \title{Computational and formal foundations of algebraic $K_0$:\\ a verified first chapter}
 \author{K$_0$ Lab}
-\date{Draft, 21 December 2026}
+\date{Draft, 22 December 2026}
 
 \begin{document}
 \begin{abstract}
-We give a self-contained, cross-checked account of the first computations of the Grothendieck group $K_0$ of a ring: fields and division rings, $\Z$, principal ideal domains, local rings, finite products, matrix rings, semisimple rings and the group algebras $\F_p[C_n]$ with $p\nmid n$. Each result carries independent statuses: a written proof (reviewed independently for the two central cases), exact computational evidence, and, for fields, finite products and matrix rings, a machine-checked proof in Lean~4 with Mathlib. We close with $K_1$ of a field and a comparison with topological and operator $K$-theory, keeping the three theories strictly apart. This is an expository note: all theorems are known; the contribution is the verification apparatus.
+Two semisimple algebras, $F\times F$ and $F\times M_2(F)$, have the same Grothendieck group $\Z^2$, and an automorphism of $\Z^2$ even carries one regular class to the other. What separates them is the positive cone. We use this example to organize a cross-checked account of the first computations of $K_0$: division rings, products, matrix rings and base change, local rings, principal ideal domains, Dedekind domains, semisimple rings, the group algebras $\F_p[C_n]$ in the semisimple and in the modular case, and Rim's theorem for $\Z[C_p]$. Each result carries four separate statuses: kind, written proof, review, and formalization. The review is an AI review: a separate agent of the same model family writes its own solution before reading ours. No result has had a human referee. Where possible we give exact computational evidence and a Lean~4/Mathlib proof; the example itself is fully formalized, including the cone. All theorems are known; the contribution is the verification apparatus.
 \end{abstract}
 \maketitle
 
-\section{Conventions}
-Rings are associative and unital; modules are unital left modules. $\Proj(R)$ is the category of finitely generated projective $R$-modules and $V(R)$ the monoid of their isomorphism classes under $\oplus$. For a commutative monoid $M$, the group completion $G(M)=(M\times M)/\!\sim$, $(a,b)\sim(c,d)\iff\exists k:\ a+d+k=b+c+k$, satisfies the universal property for monoid maps to abelian groups \cite{REF-001-Weibel-Kbook}. We set $K_0(R)=G(V(R))$. Then $[P]=[Q]$ iff $P\oplus R^n\cong Q\oplus R^n$ for some $n$.
+\section{The example}
+Let $F$ be a field, $A_1=F\times F$ and $A_2=F\times M_2(F)$. Both have $K_0\cong\Z^2$ (Theorems~\ref{thm:prod} and~\ref{thm:morita}), with regular classes $[A_1]=(1,1)$ and $[A_2]=(1,2)$ in the bases of simple modules. The automorphism $T(x,y)=(x,x+y)$ of $\Z^2$ sends $(1,1)$ to $(1,2)$, so the pair (group, regular class) does not tell $A_1$ from $A_2$. $T$ does not preserve $\N^2$, and a monoid automorphism of $\N^2$ permutes the basis vectors; so the ordered group with order unit does tell them apart.
 
-\section{Fields and division rings}
+\begin{theoremA}
+For $A=F\times M_2(F)$ let $\theta\colon K_0(A)\to\Z^2$ use $\dim_F$ on the first factor and $\dim_F(E_{11}M)$ on the second. Then $\theta$ is an isomorphism, $\theta[F\times0]=(1,0)$, $\theta[0\times F^2_{\mathrm{col}}]=(0,1)$, $\theta[A]=(1,2)$, so $[A]=[F\times 0]+2[0\times F^2_{\mathrm{col}}]$, and $\theta$ maps the classes of modules onto $\N^2$.
+\end{theoremA}
+In Lean: \lean{thetaFM2}, \lean{thetaFM2\_fstSummand}, \lean{thetaFM2\_column}, \lean{thetaFM2\_regular}, \lean{regular\_eq\_FM2}, \lean{thetaFM2\_cone}. EXP-004 recomputes the three values over $\F_p$, $p\le7$, in the same order. The proof is assembled in \S\ref{sec:back}.
+
+\section{Conventions and statuses}
+Rings are associative and unital; modules are unital left modules. $\Proj(R)$ is the category of finitely generated projective $R$-modules and $V(R)$ the monoid of their isomorphism classes under $\oplus$. For a commutative monoid $M$, the group completion $G(M)=(M\times M)/\!\sim$, $(a,b)\sim(c,d)\iff\exists k:\ a+d+k=b+c+k$, satisfies the universal property for monoid maps to abelian groups \cite{REF-001-Weibel-Kbook}. We set $K_0(R)=G(V(R))$ and $K_0(R)^+$ the image of $V(R)$. Then $[P]=[Q]$ iff $P\oplus R^n\cong Q\oplus R^n$ for some $n$.
+
+Every result has an identifier (THM-$nnn$) and four statuses: \emph{kind} (definition, known result, deduction, cited); \emph{proof} (complete, or complete modulo named cited inputs); \emph{review} (self-review, AI review, human review); \emph{formalization} (Lean declarations compiled in continuous integration, with \lean{\#print axioms} restricted to \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}). The statuses are kept in one registry from which Table~\ref{tab:status} is generated.
+
+\section{Division rings}
 \begin{theorem}[THM-001]\label{thm:field}
-Let $D$ be a division ring. Then $\dim_D$ induces an isomorphism $d\colon K_0(D)\to\Z$, $[P]-[Q]\mapsto\dim P-\dim Q$, with inverse $n\mapsto n[D]$.
+Let $D$ be a division ring. Then $\dim_D$ induces an isomorphism $K_0(D)\to\Z$, $[P]-[Q]\mapsto\dim P-\dim Q$, with inverse $n\mapsto n[D]$.
 \end{theorem}
 \begin{proof}
-Every f.g.\ $D$-module has a finite basis (F1) and its cardinality is invariant (F2); so $\dim\colon V(D)\to\N$ is a monoid isomorphism and $d$ exists by the universal property. $d(n[D])=n$; conversely $[P]-[Q]=[D^p]-[D^q]=(p-q)[D]$ by F1.
+Every f.g.\ $D$-module has a finite basis (F1) and its cardinality is invariant (F2); so $\dim\colon V(D)\to\N$ is a monoid isomorphism and the claim follows from the universal property. $d(n[D])=n$; conversely $[P]-[Q]=[D^p]-[D^q]=(p-q)[D]$ by F1.
 \end{proof}
-Only F1 and F2 are used: the argument applies to any ring with invariant basis number whose f.g.\ projectives are free (more precisely, stably free). Neither commutativity nor more than $1\neq0$ is used. Theorem~\ref{thm:field} is formalized as \texttt{KTheoryLab.K0.equivInt}; the Lean development defines $V(R)$ and $K_0(R)$ for an arbitrary ring, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Only F1 and F2 are used. The same argument, with ``free of well-defined rank'' in place of F1--F2, gives $K_0(R)\cong\Z$ for commutative local rings and PIDs (THM-008, THM-009; Lean: \lean{K0.equivIntOfFree}, \lean{K0.equivIntLocal}, \lean{K0.equivIntPID}); THM-002 ($R=\Z$) is a special case. The written proof of THM-008 also covers noncommutative local rings; that case is not formalized.
 
-\section{First structural results}
-\begin{proposition}[THM-002, 006--009]
-(a) $K_0(R_1\times R_2)\cong K_0(R_1)\oplus K_0(R_2)$. (b) $K_0(R)\cong\Z$ for $R$ local or a PID, in particular for $\Z$. (c) For any ring $R$, $P\mapsto P^n$ and $M\mapsto E_{11}M$ give $K_0(M_n(R))\cong K_0(R)$, under which $[M_n(R)]\leftrightarrow n[R]$; the map induced by $R\to M_n(R)$, $r\mapsto rI_n$, is multiplication by $n$.
+\section{Products, matrices and base change}
+\begin{theorem}[THM-006]\label{thm:prod}
+For rings $R,S$, $P\mapsto(e_1P,e_2P)$ with $e_1=(1,0)$, $e_2=(0,1)$ induces $K_0(R\times S)\cong K_0(R)\oplus K_0(S)$, with $[R\times S]\mapsto([R],[S])$.
+\end{theorem}
+No commutativity is needed: $e_1,e_2$ are central. Lean: \lean{K0.prodEquiv} (finiteness and projectivity of $e_iP$ by the lifting property). For two division rings this gives $\Z^2$ with the values $(1,1)$, $(1,0)$, $(0,1)$ (\lean{K0.prodEquivIntInt}). References: \cite[II \S2, p.~6]{REF-001-Weibel-Kbook}.
+
+\begin{theorem}[THM-007]\label{thm:morita}
+For any ring $R$ and $n\ge1$, $Q\mapsto Q^n$ (columns) and $M\mapsto E_{11}M$ give $\mu\colon K_0(M_n(R))\cong K_0(R)$, with $\mu[M_n(R)]=n[R]$ and $\mu[R^n_{\mathrm{col}}]=[R]$.
+\end{theorem}
+Lean: \lean{K0.matrixEquiv}, obtained by restricting Mathlib's equivalence \lean{ModuleCat.matrixEquivalence} to f.g.\ projectives; projectivity is transported by the categorical equivalence. References: \cite[II Cor.~2.7.1, Ex.~2.7.2]{REF-001-Weibel-Kbook}.
+
+\begin{proposition}[THM-005 and a regression check]
+For a commutative ring $R$ and an $R$-algebra $A$, $[P]\mapsto[A\otimes_RP]$ defines $K_0(R)\to K_0(A)$ with $[R]\mapsto[A]$. For $A=M_n(R)$ and $s\colon R\to M_n(R)$, $r\mapsto rI_n$, one has $\mu(s_*x)=nx$ for every $x\in K_0(R)$.
 \end{proposition}
-References: \cite[II \S2, p.~6 (products), Cor.~2.7.1, Ex.~2.7.2]{REF-001-Weibel-Kbook}. For $R=F$ a field this says $K_0(M_n(F))\cong\Z$ with the simple module $F^n$ as generator and $[M_n(F)]=n$ \cite[II Ex.~2.1.2]{REF-001-Weibel-Kbook}; the group $K_0$ alone does not see $n$, the pair $(K_0,[R])$ does.
+The second statement rests on $M_n(R)\otimes_RP\cong(P^n)^n$ as $M_n(R)$-modules and on extensionality on generators; checking it only on $x=[R]$ would not exclude, for $R=F\times F$, the component swap $(a,b)\mapsto(2b,2a)$. Lean: \lean{K0.baseChange}, \lean{K0.matrixEquiv\_baseChange}. Base change over a noncommutative ring is not formalized (Mathlib's tensor product needs a commutative base).
 
-\begin{remark}[Dedekind domains, THM-010]
-For a Dedekind domain, $K_0(R)\cong\Z\oplus\Cl(R)$; this is a special case of \cite[II Cor.~2.6.3]{REF-001-Weibel-Kbook}. For $R=\Z[\sqrt{-5}]$ and $I=(2,1+\sqrt{-5})$ one checks by hand that $I$ is not principal and $I^2=(2)$, so $[I]-[R]$ has order $2$.
-\end{remark}
+\section{Back to the example: semisimple rings}\label{sec:back}
+\begin{theorem}[THM-011a]
+If $A\cong\prod_{i=1}^rM_{n_i}(D_i)$ with $D_i$ division rings, then $(K_0(A),K_0(A)^+,[A])\cong(\Z^r,\N^r,(n_1,\dots,n_r))$, the classes of the simple modules $D_i^{n_i}$ being the standard basis.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{thm:prod}, \ref{thm:morita} and~\ref{thm:field}; positivity because every f.g.\ module over a semisimple ring is a finite sum of simples.
+\end{proof}
+Theorem~A is the case $r=2$, $(n_1,n_2)=(1,2)$, $D_1=D_2=F$; in Lean it is obtained by composing \lean{K0.prodEquiv}, \lean{K0.matrixEquiv} and \lean{K0.equivInt}. The general case is not formalized: it needs $K_0$ along ring isomorphisms and finite products indexed by $\mathrm{Fin}\,r$ (Wedderburn--Artin itself is in Mathlib).
 
-\section{Semisimple algebras and computational evidence}
-For $A\cong\prod_{i=1}^rM_{n_i}(D_i)$, $K_0(A)\cong\Z^r$ with $[A]=(n_1,\dots,n_r)$. For $p\nmid n$, $\F_p[C_n]\cong\prod_i\F_{p^{d_i}}$ where the $d_i$ are the sizes of the $p$-cyclotomic cosets in $\Z/n$, hence $K_0(\F_p[C_n])\cong\Z^r$.
+\section{Dedekind domains and $\Z[C_p]$}
+\begin{theorem}[THM-010]
+For a domain $R$ in which every nonzero ideal is invertible, $K_0(R)\cong\Z\oplus\Cl(R)$ via rank and Steinitz class.
+\end{theorem}
+The proof in the repository is self-contained (factorization, a moving lemma via the Chinese remainder theorem, Steinitz's normal form, and a determinant ideal replacing exterior powers); compare \cite[II Cor.~2.6.3]{REF-001-Weibel-Kbook}. For $R=\Z[\sqrt{-5}]$ and $I=(2,1+\sqrt{-5})$, $I$ is not principal and $I^2=(2)$, so $[I]-[R]$ has order $2$.
 
-\emph{Experiments} (exact arithmetic, reproducible commands in the repository). EXP-001 verifies $\dim_F R^ke=n\rk(e)$ and $\dim_F E_{11}R^ke=\rk(e)$ for random idempotents $e$ over $\mathbb Q$ and $\F_p$ (200 trials, no failures), i.e.\ $[R^ke]=\rk(e)[F^n]$ in $K_0(M_n(F))$. EXP-002 computes $r$ and $(d_i)$ for $\F_p[C_n]$ by Berlekamp's algorithm, distinct-degree factorization and cyclotomic cosets ($p\le11$, $n\le40$, $151$ cases, no disagreement). These are evidence, not proofs.
+\begin{theorem}[THM-023, Rim]
+For $p$ prime, $\Z[C_p]\to\Z[\zeta_p]$ induces $K_0(\Z[C_p])\cong K_0(\Z[\zeta_p])\cong\Z\oplus\Cl(\Z[\zeta_p])$.
+\end{theorem}
+\begin{proof}[Sketch]
+$\Z[C_p]$, $\Z[\zeta_p]$, $\Z$, $\F_p$ form a Milnor square. Its Mayer--Vietoris sequence \cite[II Thm.~2.9]{REF-001-Weibel-Kbook} has boundary map zero, because every element of $GL(\F_p)$ is the image of a diagonal matrix with a cyclotomic unit $(\zeta^i-1)/(\zeta-1)$ times an elementary matrix lifted from $\Z$. The kernel of $K_0(\Z[\zeta_p])\oplus K_0(\Z)\to K_0(\F_p)$ is the graph of the rank. See \cite[II Ex.~2.9]{REF-001-Weibel-Kbook}.
+\end{proof}
+This uses three cited inputs: Mayer--Vietoris for Milnor squares, that $\Z[\zeta_p]$ is Dedekind, and the irreducibility of $\Phi_p$. The class number is not computed here.
+
+\section{Group algebras over $\F_p$}
+\begin{theorem}[THM-011b, THM-022]
+Let $n=p^am$ with $p\nmid m$, and $x^m-1=f_1\cdots f_r$ over $\F_p$. Then $\F_p[C_n]\cong\prod_i\F_p[x]/(f_i^{p^a})$ is a product of $r$ local rings, and $(K_0,K_0^+,[\F_p[C_n]])\cong(\Z^r,\N^r,(1,\dots,1))$. The degrees $\deg f_i$ are the sizes of the $p$-cyclotomic cosets in $\Z/m$.
+\end{theorem}
+\begin{proof}
+$(x^m-1)^{p^a}=x^n-1$ in characteristic $p$; $x^m-1$ is separable; CRT; each factor is local with residue field $\F_{p^{\deg f_i}}$; Theorems~\ref{thm:prod} and THM-008.
+\end{proof}
+For $a\ge1$ the ring is not semisimple, yet its ordered $K_0$ with order unit equals that of $\F_p[C_m]$: $K_0$ does not see the nilpotents, only the Cartan matrix does.
+
+\emph{Experiments} (exact arithmetic; commands in the repository). EXP-001: $[R^ke]=\rk(e)[F^n]$ in $K_0(M_n(F))$ for random idempotents (200 trials, all $2\times2$ idempotents over $\F_2,\F_3$). EXP-002: $r$ and $(d_i)$ for $p\nmid n$ by Berlekamp, distinct-degree factorization and cosets (151 cases), and for $p\mid n$ by Berlekamp on the non-squarefree $x^n-1$, cosets, and a brute-force count of the $2^r$ idempotents (46 cases). EXP-004: Theorem~A over $\F_p$. These are evidence, not proofs.
 
 \section{$K_1$ and the other $K$-theories}
 \begin{theorem}[THM-012]
@@ -53,12 +100,40 @@ For a field $F$, $\det$ induces $K_1(F)=GL(F)^{\mathrm{ab}}\cong F^\times$.
 \begin{proof}
 $SL_n(F)=E_n(F)$ by Gaussian elimination, and $e_{ij}(a)=[e_{ik}(a),e_{kj}(1)]$ for distinct $i,j,k$; hence $[GL(F),GL(F)]=SL(F)=\ker\det$.
 \end{proof}
-EXP-003 checks the elimination algorithm (300 trials) and $|\langle e_{12}(1),e_{21}(1)\rangle|=|SL_2(\F_p)|$ for $p\le7$. For finite fields Quillen computed all $K_n(\F_q)$ \cite{REF-008-Quillen-FiniteFields}.
+EXP-003 checks the elimination algorithm and $|\langle e_{12}(1),e_{21}(1)\rangle|=|SL_2(\F_p)|$ for $p\le7$. Mathlib has no $K_1$, so THM-012 is not formalized. For finite fields Quillen computed all $K_n(\F_q)$ \cite{REF-008-Quillen-FiniteFields}.
 
-Topological $K^0(X)$ (vector bundles on compact Hausdorff $X$) and $K_0$ of a unital C$^*$-algebra (projections up to Murray--von Neumann equivalence) are distinct theories. Swan's theorem \cite{REF-007-Swan-VectorBundles} gives $K^0(X)\cong K_0(C(X))$, and for unital C$^*$-algebras the projection picture agrees with algebraic $K_0$ \cite{REF-010-Blackadar-OperatorK,REF-009-RLL-CstarK}. The agreement fails for $K_1$: algebraic $K_1(\mathbb C)=\mathbb C^\times$, while the topological and C$^*$-algebraic $K_1(\mathbb C)$ vanish since $GL_n(\mathbb C)$ is connected. Bott periodicity \cite{REF-006-Atiyah-Ktheory} has no analogue for $K_*(\F_q)$.
+Topological $K^0(X)$ and $K_0$ of a unital C$^*$-algebra are distinct theories. Swan's theorem \cite{REF-007-Swan-VectorBundles} gives $K^0(X)\cong K_0(C(X))$, and for unital C$^*$-algebras the projection picture agrees with algebraic $K_0$ \cite{REF-010-Blackadar-OperatorK,REF-009-RLL-CstarK}. The agreement fails for $K_1$: algebraic $K_1(\mathbb C)=\mathbb C^\times$, while the topological and C$^*$-algebraic $K_1(\mathbb C)$ vanish since $GL_n(\mathbb C)$ is connected. Bott periodicity \cite{REF-006-Atiyah-Ktheory} has no analogue for $K_*(\F_q)$.
 
 \section*{Status of verification}
-Each result carries four statuses in the repository: kind, proof, review, formalization. Proofs of THM-001 to THM-012 and THM-022 were reviewed by separate AI agents of the same model family that derived their own solutions first (AI review; no human referee yet); one circular step in a correction to THM-008 was found later by an external reading and repaired. Statements marked as cited are not reproved. In Lean, besides Theorem~\ref{thm:field}, the product formula (for arbitrary rings, via central idempotents) and Morita invariance $K_0(M_n(R))\cong K_0(R)$ (restricting Mathlib's equivalence of module categories) are formalized, together with the example $K_0(F\times M_2(F))\cong\Z^2$, $[F\times M_2(F)]\mapsto(1,2)$; base change along an algebra over a commutative ring and the identity $\mu(s_*x)=nx$ for the scalar inclusion $s:R\to M_n(R)$ are formalized as well; the positive cone is not. This PDF is compiled in continuous integration.
+Table~\ref{tab:status} is generated from the registry \texttt{research/results.json}; continuous integration fails if it is out of date. One circular step in a correction to THM-008 passed an AI review and was found later by an external reading; it is repaired and re-checked. \emph{Limitations:} no human referee has read any proof; cited inputs (Mayer--Vietoris, Wedderburn--Artin, Swan, Bott, Quillen) are not reproved; page references to Weibel were read through an automated extraction of the author's PDF.
+
+% results-tex:begin (generated by scripts/results.py)
+\begin{longtable}{p{0.13\textwidth}p{0.3\textwidth}p{0.2\textwidth}p{0.27\textwidth}}
+\caption{Statuses (generated from the registry).}\label{tab:status}\\
+Id & Proof & Review & Lean (first declarations) \\ \hline
+DEF-001..005, LEM-001 & complete & self-review & \texttt{K0.equivInt} \\
+THM-001 & complete & AI review & \texttt{K0.equivInt}, \texttt{K0.equivInt\_cls}, \dots \\
+THM-002 & complete & AI review (review 4) & \texttt{K0.equivInt\_Z\_regular} \\
+THM-003 & complete & AI review (review 4) & \texttt{K0.prodEquivIntInt}, \texttt{K0.prodEquivIntInt\_regular}, \dots \\
+THM-004 & complete & AI review & \texttt{K0.matrixEquivInt\_regular}, \texttt{K0.matrixEquivInt\_column} \\
+THM-005 & complete & AI review (review A) & \texttt{K0.baseChange}, \texttt{K0.baseChange\_cls}, \dots \\
+THM-006 & complete & AI review (review A) & \texttt{V.prodEquiv}, \texttt{K0.prodEquiv}, \dots \\
+THM-007 & complete & AI review (review A) & \texttt{V.matrixEquiv}, \texttt{K0.matrixEquiv}, \dots \\
+THM-008 & complete (circular step fixed 2026-12-22) & AI review + targeted re-check (review 3) & \texttt{K0.equivIntLocal}, \texttt{K0.equivIntLocal\_cls}, \dots \\
+THM-009 & complete & AI review (review A) & \texttt{K0.equivIntPID}, \texttt{K0.equivIntPID\_cls}, \dots \\
+THM-010 & complete, self-contained & AI review (review B) & -- \\
+EX-001 & (i) $2x=0$, (ii) $x\ne0$ complete; full group cited & AI review (review B) & -- \\
+THM-011 & complete modulo Wedderburn & AI review (review C) & \texttt{thetaFM2}, \texttt{thetaFM2\_fstSummand}, \dots \\
+THM-012 & complete & AI review (review C) & -- \\
+THM-013..015 & cited & - & -- \\
+THM-016, 018 & cited & - & -- \\
+THM-017 & complete (direct proof) & AI review (review C) & -- \\
+THM-019 & complete (direct proof) & AI review (review C) & -- \\
+THM-020, 021 & cited & - & -- \\
+THM-022 & complete & AI review (review 4) & -- \\
+THM-023 & complete modulo three cited inputs (C1 Mayer--Vietoris, C2 Dedekind, C3 Eisenstein) & AI review (review 5) & -- \\
+\end{longtable}
+% results-tex:end
 
 \bibliographystyle{amsplain}
 \bibliography{../../literature/references}

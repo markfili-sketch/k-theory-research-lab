@@ -33,8 +33,10 @@
    "kind": "known result",
    "proof": "complete",
    "review": "AI review (review 4)",
-   "lean": [],
-   "lean_note": "none",
+   "lean": [
+    "K0.equivInt_Z_regular"
+   ],
+   "lean_note": "compiled as the case $R=\\mathbb Z$ of THM-009",
    "file": "research/algebraic/THM-002-004-first-examples.md"
   },
   {
@@ -119,8 +121,12 @@
    "kind": "known result",
    "proof": "complete (circular step fixed 2026-12-22)",
    "review": "AI review + targeted re-check (review 3)",
-   "lean": [],
-   "lean_note": "none",
+   "lean": [
+    "K0.equivIntLocal",
+    "K0.equivIntLocal_cls",
+    "K0.equivIntLocal_regular"
+   ],
+   "lean_note": "compiled for commutative local rings (Mathlib: projective over local is free); noncommutative case not formalized",
    "file": "research/algebraic/THM-005-010-structure-of-K0.md"
   },
   {
@@ -129,8 +135,12 @@
    "kind": "known result",
    "proof": "complete",
    "review": "AI review (review A)",
-   "lean": [],
-   "lean_note": "none",
+   "lean": [
+    "K0.equivIntPID",
+    "K0.equivIntPID_cls",
+    "K0.equivIntPID_regular"
+   ],
+   "lean_note": "compiled (Mathlib: f.g. torsion-free over a PID is free)",
    "file": "research/algebraic/THM-005-010-structure-of-K0.md"
   },
   {
@@ -140,7 +150,7 @@
    "proof": "complete, self-contained",
    "review": "AI review (review B)",
    "lean": [],
-   "lean_note": "none",
+   "lean_note": "none: needs Steinitz classes for Mathlib's `ClassGroup`, not available",
    "file": "research/algebraic/THM-010-dedekind.md"
   },
   {
@@ -164,9 +174,10 @@
     "thetaFM2_fstSummand",
     "thetaFM2_column",
     "thetaFM2_regular",
-    "regular_eq_FM2"
+    "regular_eq_FM2",
+    "thetaFM2_cone"
    ],
-   "lean_note": "values for $F\\times M_2(F)$ compiled; cone not",
+   "lean_note": "values and positive cone $\\mathbb N^2$ for $F\\times M_2(F)$ compiled; general case not (needs $K_0$ along ring isomorphisms and finite products indexed by Fin r; Wedderburn–Artin is in Mathlib)",
    "file": "research/algebraic/THM-011-semisimple-and-group-algebras.md"
   },
   {
@@ -176,7 +187,7 @@
    "proof": "complete",
    "review": "AI review (review C)",
    "lean": [],
-   "lean_note": "none",
+   "lean_note": "none: Mathlib has no $K_1$ ($GL(R)$ as a colimit, $E(R)$)",
    "file": "research/algebraic/THM-012-K1-and-higher.md"
   },
   {
@@ -238,6 +249,16 @@
    "lean": [],
    "lean_note": "none",
    "file": "research/algebraic/THM-022-modular-cyclic-group-algebras.md"
+  },
+  {
+   "id": "THM-023",
+   "statement": "Rim: $K_0(\\mathbb Z[C_p])\\cong K_0(\\mathbb Z[\\zeta_p])\\cong\\mathbb Z\\oplus\\mathrm{Cl}(\\mathbb Z[\\zeta_p])$",
+   "kind": "known result; deduction from cited Mayer–Vietoris (Weibel II Thm. 2.9) and THM-010",
+   "proof": "complete modulo three cited inputs (C1 Mayer–Vietoris, C2 Dedekind, C3 Eisenstein)",
+   "review": "AI review (review 5)",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-023-rim.md"
   }
  ]
 }

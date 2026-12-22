@@ -48,6 +48,15 @@ EXPECTED = {
     "KTheoryLab.K0.cls_pow",
     "KTheoryLab.matTensorEquiv",
     "KTheoryLab.K0.matrixEquiv_baseChange",
+    "KTheoryLab.K0.equivIntLocal",
+    "KTheoryLab.K0.equivIntLocal_cls",
+    "KTheoryLab.K0.equivIntLocal_regular",
+    "KTheoryLab.thetaFM2_cone",
+    "KTheoryLab.K0.equivIntOfFree",
+    "KTheoryLab.K0.equivIntPID",
+    "KTheoryLab.K0.equivIntPID_cls",
+    "KTheoryLab.K0.equivIntPID_regular",
+    "KTheoryLab.K0.equivInt_Z_regular",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PATTERN = re.compile(
