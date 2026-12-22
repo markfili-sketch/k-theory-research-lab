@@ -88,7 +88,7 @@ Let $R=S\times_kZ$ be a fibre product of commutative rings along surjections ont
 \begin{proof}[Sketch]
 Since transvections and units lift, $GL_n(S)\to GL_n(k)$ is onto. For $Q$ f.g.\ projective over $S$, glue $Q$ and $Z^r$ along $Q\to k\otimes_SQ\cong k^r$; the sum with the module glued from a complement of $Q$ is free by the lifting, so the glued module is projective, and it induces $Q$. Conversely, a class killed by $K_0(R)\to K_0(S)$ is also killed by $K_0(R)\to K_0(Z)$, because $K_0(Z)\to K_0(k)$ is injective; so it is $[P]-[R^m]$ with $S\otimes_RP$ and $Z\otimes_RP$ free of rank $m$ after stabilizing. If these are free of rank $m$, then $P$ is the module glued from them, hence free by the same lifting. Details: \texttt{research/algebraic/THM-023-rim.md}.
 \end{proof}
-Lean: \lean{K0.milnorEquiv} for the proposition; \lean{K0.map\_rim\_bijective} and \lean{K0.rimClassGroup} for THM-023, with $\Z[\zeta_p]=\mathcal O_{\Q(\zeta_p)}$ from Mathlib. The class number is not computed here.
+Lean: \lean{K0.milnorEquiv} for the proposition; \lean{K0.map\_rim\_bijective} and \lean{K0.rimClassGroup} for THM-023, with $\Z[\zeta_p]=\mathcal O_{\Q(\zeta_p)}$ from Mathlib. As evaluations of the right-hand side, PARI/GP gives $\Cl(\Z[\zeta_p])=0$ for $p\le19$ (certified) and, assuming GRH, $\Z/3$, $(\Z/2)^3$, $\Z/9$ for $p=23,29,31$ (EXP-005).
 
 \section{Group algebras over $\F_p$}
 \begin{theorem}[THM-011b, THM-022]
@@ -101,7 +101,7 @@ Lean: \lean{K0.cyclicAlgebra}, for every field, with $r$ the number of distinct 
 
 For $a\ge1$ the ring is not semisimple, yet its ordered $K_0$ with order unit equals that of $\F_p[C_m]$: $K_0$ does not see the nilpotents, only the Cartan matrix does.
 
-\emph{Experiments} (exact arithmetic; commands in the repository). EXP-001: $[R^ke]=\rk(e)[F^n]$ in $K_0(M_n(F))$ for random idempotents (200 trials, all $2\times2$ idempotents over $\F_2,\F_3$). EXP-002: $r$ and $(d_i)$ for $p\nmid n$ by Berlekamp, distinct-degree factorization and cosets (151 cases), and for $p\mid n$ by Berlekamp on the non-squarefree $x^n-1$, cosets, and a brute-force count of the $2^r$ idempotents (46 cases). EXP-004: Theorem~A over $\F_p$. These are evidence, not proofs.
+\emph{Experiments} (exact arithmetic; commands in the repository). EXP-001: $[R^ke]=\rk(e)[F^n]$ in $K_0(M_n(F))$ for random idempotents (200 trials, all $2\times2$ idempotents over $\F_2,\F_3$). EXP-002: $r$ and $(d_i)$ for $p\nmid n$ by Berlekamp, distinct-degree factorization and cosets (151 cases), and for $p\mid n$ by Berlekamp on the non-squarefree $x^n-1$, cosets, and a brute-force count of the $2^r$ idempotents (46 cases). EXP-004: Theorem~A over $\F_p$. EXP-005: the same quantities recomputed with PARI/GP and GAP, which share no code with ours, without disagreement. These are evidence, not proofs.
 
 \section{$K_1$ and the other $K$-theories}
 \begin{theorem}[THM-012]
@@ -113,6 +113,9 @@ $SL_n(F)=E_n(F)$ by Gaussian elimination, and $e_{ij}(a)=[e_{ik}(a),e_{kj}(1)]$ 
 EXP-003 checks the elimination algorithm and $|\langle e_{12}(1),e_{21}(1)\rangle|=|SL_2(\F_p)|$ for $p\le7$. Mathlib has no $K_1$; we define $K_1(R)=GL(R)^{\mathrm{ab}}$ for every ring, and THM-012 is \lean{K1.equivUnits}. For finite fields Quillen computed all $K_n(\F_q)$ \cite{REF-008-Quillen-FiniteFields}.
 
 Topological $K^0(X)$ and $K_0$ of a unital C$^*$-algebra are distinct theories. Swan's theorem \cite{REF-007-Swan-VectorBundles} gives $K^0(X)\cong K_0(C(X))$, and for unital C$^*$-algebras the projection picture agrees with algebraic $K_0$ \cite{REF-010-Blackadar-OperatorK,REF-009-RLL-CstarK}. The agreement fails for $K_1$: algebraic $K_1(\mathbb C)=\mathbb C^\times$, while the topological and C$^*$-algebraic $K_1(\mathbb C)$ vanish since $GL_n(\mathbb C)$ is connected. Bott periodicity \cite{REF-006-Atiyah-Ktheory} has no analogue for $K_*(\F_q)$.
+
+\section*{Related formalizations}
+The results formalized here are known, and most of them are also formalized elsewhere. The Lean library Tau Ceti \cite{REF-011-TauCeti} defines $K_0$ of a ring and contains, among others, the cases of division rings, local rings, principal ideal domains, finite products, matrix rings, products of matrix rings over division rings and Dedekind domains, the full ring $K_0(\Z[\sqrt{-5}])$, the Mayer--Vietoris sequence of a Milnor square, and $K_1$ of Euclidean domains. We found in it no statement of THM-023; this is the outcome of a text search, not a claim of priority. Our development does not use it; we compared statements, and did not compile Tau Ceti.
 
 \section*{Status of verification}
 Table~\ref{tab:status} is generated from the registry \texttt{research/results.json}; continuous integration fails if it is out of date. One circular step in a correction to THM-008 passed an AI review and was found later by an external reading; it is repaired and re-checked. \emph{Limitations:} no human referee has read any proof; cited inputs (Swan, Bott, Quillen; Wedderburn--Artin, taken from Mathlib; the general Mayer--Vietoris sequence, used only in the first proof of THM-023) are not reproved; page references to Weibel were read through an automated extraction of the author's PDF.

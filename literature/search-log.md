@@ -31,3 +31,10 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 | # | Query / URL | Found | Access | Limits |
 |---|---|---|---|---|
 | 13 | Weibel, Ch. II PDF, search for "Rim", $\mathbb Z[C_p]$, $\mathbb Z[\zeta]$ | II Ex. 2.9 "Rim squares" (pp. 15–16): $\mathbb Z[G]\to\mathbb Z[\zeta]$ induces $K_0(\mathbb Z[G])\cong K_0(\mathbb Z[\zeta])$ for $G$ cyclic of prime order, hence $Wh_0(G)\cong\mathrm{Pic}(\mathbb Z[\zeta])$; hint: Milnor square with quotients $\mathbb Z$, $\mathbb F_p$ and cyclotomic units. II Thm. 2.9 (Mayer–Vietoris, p. 13): exact $GL(S/I)\to K_0(R)\to K_0(S)\oplus K_0(R/I)\to K_0(S/I)$ for a Milnor square, image of $\partial$ = double cosets $GL(S)\backslash GL(S/I)/GL(R/I)$ | full text through an automated extraction tool (paraphrase plus short quotes; not checked by eye) | Rim's 1959 paper itself not accessed; the fact that $\mathbb Z[\zeta_p]$ is the ring of integers of $\mathbb Q(\zeta_p)$ not checked against a source |
+
+## 2026-12-22 — other formalizations and tables (EXP-005)
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 14 | GitHub search: `k-theory lean`, `algebraic k-theory formalization`, `K-theory language:Lean`, `GrothendieckAddGroup Projective language:Lean`, `k-theory agda`, `K理论`; web search in English and Chinese | REF-011 (Tau Ceti), quillen-k-theory, KMilnorWitt, DanGrayson/Ktheory; nothing relevant in Chinese or in Agda | Tau Ceti: source read in a clone; quillen-k-theory: documentation; the others: descriptions | GitHub code search covers default branches only; Gitee not searched directly |
+| 15 | oeis.org A000927, A055513 | relative class numbers of $\mathbb Q(\zeta_p)$ for 38 primes; remark on two misprints in Washington's table | pages read through an extraction tool; all terms from $p=3$ recomputed in EXP-005 | Washington's book not read |

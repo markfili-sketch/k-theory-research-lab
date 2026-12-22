@@ -60,7 +60,7 @@ Statuses are generated from `research/results.json` (single source; checked in C
 
 Worked example $A=F\times M_2(F)$: $\theta:K_0(A)\cong\mathbb Z^2$ with $\theta[F\times0]=(1,0)$, $\theta[0\times F^2_{\mathrm{col}}]=(0,1)$, $\theta[A]=(1,2)$, compiled in `KTheoryLab/Examples.lean` and recomputed in EXP-004, together with the positive cone `thetaFM2_cone` (image of $V(A)$ is $\mathbb N^2$).
 
-Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods; modular case $p\mid n$ with `--modular`), EXP-003 ($SL_n=E_n$), EXP-004 ($\theta$ on $K_0(F\times M_2(F))$ over $\mathbb F_p$). Survey draft: `papers/k0-foundations/main.tex` (its status table is generated from the registry). Limitation: no proof has had a human referee; all reviews are AI reviews (see `00-conventions.md`).
+Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods; modular case $p\mid n$ with `--modular`), EXP-003 ($SL_n=E_n$), EXP-004 ($\theta$ on $K_0(F\times M_2(F))$ over $\mathbb F_p$), EXP-005 (all of these recomputed with PARI/GP and GAP, and class numbers against OEIS; report `reports/external-checks-2026-12-22.md`, which also compares the Lean work with other public formalizations). Survey draft: `papers/k0-foundations/main.tex` (its status table is generated from the registry). Limitation: no proof has had a human referee; all reviews are AI reviews (see `00-conventions.md`).
 
 ## Reproduce
 
@@ -69,7 +69,8 @@ python3 -m unittest discover -s tests -v
 python3 computations/exp001_idempotents/exp001.py --seed 2026 --trials 200
 python3 computations/exp002_group_algebras/exp002.py
 python3 computations/exp003_sl_elementary/exp003.py
+python3 computations/exp005_external/exp005.py   # needs PARI/GP and GAP
 cd formalization/lean && lake exe cache get && lake build KTheoryLab.AxiomCheck
 ```
 
-Python ≥ 3.10, standard library only. Lean toolchain pinned in `formalization/lean/lean-toolchain`, Mathlib pinned to tag `v4.37.1`.
+Python ≥ 3.10, standard library only; EXP-005 also needs `apt-get install pari-gp gap-core gap-libs` (its tests are skipped without them). Lean toolchain pinned in `formalization/lean/lean-toolchain`, Mathlib pinned to tag `v4.37.1`.

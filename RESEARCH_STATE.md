@@ -144,6 +144,13 @@ The previous list "out of reach of Mathlib" was too pessimistic: all its items a
 * **Review 7** (AI reviewer, own proof of the patching proposition first): faithfulness of the Lean statements and second proof of THM-023; no false statement, 14 findings, applied (`reports/review-7-formalization.md`).
 * `lake build KTheoryLab` success (7627 jobs); no `sorry`/`admit`; `check_axioms.py` → `OK (115 declarations, axioms within ['Classical.choice', 'Quot.sound', 'propext'])`. Python: `Ran 34 tests … OK`.
 
+## External checks (2026-12-22)
+
+Report: `reports/external-checks-2026-12-22.md`.
+* **EXP-005:** PARI/GP 2.15.4, GAP 4.12.1 and Wedderga recompute the examples of EXP-001–004, the class group used in EX-001, and the right-hand side of THM-023; class numbers compared with OEIS A000927. 3146 cases, 0 disagreements. CI job `external` repeats all but the Wedderga check.
+* **Other formalizations:** Tau Ceti (Lean, REF-011) contains most of what is formalized here, and more in EX-001, THM-012, THM-017, THM-019 and Mayer–Vietoris. No statement of THM-022 or THM-023 was found there by text search. Statements compared by reading; Tau Ceti was not compiled.
+* **Failed attempt:** the first script accepted a PARI/GP run that had stopped with an error (exit status 0); found by a negative control, fixed.
+
 ## Next action
 
 The proof and formalization plan is closed. Next phase: research question (a) of the self-critique (certified ordered $K_0$ of finite-dimensional $\mathbb F_q$-algebras, starting with $\mathbb F_p[G]$ for small non-abelian $G$). A human referee remains welcome but is not required to continue.

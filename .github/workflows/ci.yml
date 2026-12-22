@@ -20,6 +20,13 @@ jobs:
       - run: python computations/exp002_group_algebras/exp002.py --modular --max-n 40 --primes 2 3 5 7
       - run: python computations/exp003_sl_elementary/exp003.py --seed 2026 --trials 300
       - run: python computations/exp004_FxM2/exp004.py --primes 2 3 5 7
+  external:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pari-gp gap-core gap-libs
+      - run: python3 -m unittest tests.test_exp005 -v
+      - run: python3 computations/exp005_external/exp005.py
   lean:
     runs-on: ubuntu-latest
     defaults:

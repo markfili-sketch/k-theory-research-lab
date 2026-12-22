@@ -6,7 +6,7 @@
 | Proof | §Proof is complete modulo three cited inputs; §Second proof does not use C1: (C1) Weibel II Theorem 2.9 (Mayer–Vietoris); (C2) $\mathbb Z[\zeta_p]$ is Dedekind in the sense of THM-010 (every nonzero ideal invertible), via $\mathbb Z[\zeta_p]=\mathcal O_{\mathbb Q(\zeta_p)}$ and the equivalence of the two definitions of Dedekind domain; (C3) $\Phi_p$ is irreducible over $\mathbb Q$ (Eisenstein after $x\mapsto x+1$) |
 | Review | AI review: first proof `reports/review-5-THM-023.md`, second proof `reports/review-7-formalization.md`; corrections applied |
 | Formalization | compiled, following the second proof (`formalization/lean/KTheoryLab/MilnorSquare.lean`, `Rim.lean`): `K0.map_rim_bijective`, `K0.rimClassGroup`. C2 and C3 are Mathlib's |
-| Evidence | none (the class group is not computed here) |
+| Evidence | EXP-005: $\mathrm{Cl}(\mathbb Z[\zeta_p])$ by PARI/GP for $p\le31$. It evaluates the right-hand side only; it does not test the isomorphism |
 | Depends on | THM-001, THM-002, THM-010 (LEM-005, LEM-007, LEM-009), LEM-004, C1, C2, C3 |
 | Source | Weibel II, §2 Exercises, Exercise 2.9 "Rim squares", pp. 15–16 (the statement and the hint); II Theorem 2.9 (Mayer–Vietoris), subsection "Mayer–Vietoris sequences", p. 13 (C1). Numbers and pages read through an automated extraction of the author's PDF, re-queried twice, not checked by eye; see `literature/search-log.md`, entry 13 |
 
@@ -82,5 +82,5 @@ So $\pi_*:K_0(R)\cong K_0(\mathbb Z[x]/(\Phi))$, without C1, C2 or C3. Only the 
   - the cyclotomic units reach every element of $\mathbb F_p^\times$.
 
   No claim is made here about composite $n$.
-* **Not computed.** The class number of $\mathbb Q(\zeta_p)$ is not computed here, and no value is claimed. A computation, for example with an exact class group algorithm, would be an experiment, not part of this proof.
+* **Values are not part of the proof.** EXP-005 computes $\mathrm{Cl}(\mathbb Z[\zeta_p])$ with PARI/GP: trivial for $p\le19$ (certified), and, conditionally on GRH, $\mathbb Z/3$, $(\mathbb Z/2)^3$, $\mathbb Z/9$ for $p=23,29,31$. By the theorem these are the groups $\tilde K_0(\mathbb Z[C_p])$.
 * **$\mathbb Z$ versus $\mathbb F_p$.** THM-022 treats $\mathbb F_p[C_n]$, where $K_0$ is free. Here $K_0$ can have torsion: the class group.
