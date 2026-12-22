@@ -5,7 +5,7 @@
 | Kind | deduction (from THM-005, THM-006, THM-008 and CRT); the statement is standard, the write-up is ours |
 | Proof | complete |
 | Review | independent (AI reviewer, same model family; own proofs first): `reports/review-4-THM-002-003-022.md`, accepted with minor corrections, applied |
-| Formalization | none |
+| Formalization | compiled (`formalization/lean/KTheoryLab/CyclicAlgebra.lean`): `K0.cyclicAlgebra` for every field and $n\ge1$, with regular class $(1,\dots,1)$ and cone $\mathbb N^r$; `numFactors_modular`: $X^{p^am}-1$ and $X^m-1$ have the same number of distinct irreducible factors. `K0.cyclicAlgebra_apply` (`Coordinates.lean`): the coordinates are the ranks over the local factors. Not formalized: residue fields and degrees, the count by cyclotomic cosets, the $2^r$ idempotents, non-semisimplicity |
 | Evidence | EXP-002 `--modular`: Frobenius identity, Berlekamp count on the non-squarefree $x^n-1$, cosets mod $m$ cross-checked with distinct-degree factorization, brute-force idempotent count |
 | Depends on | THM-005, THM-006, THM-008 (THM-011b is the special case $a=0$, not used) |
 

@@ -22,13 +22,13 @@ Every objective has a **verification criterion**. An objective is done only when
 |---|---|---|
 | M1 | yes | THM-001…004, EXP-001, Lean core, CI green |
 | M2 | yes, with one recorded gap | THM-005…010, EX-001; independent review of THM-001/004 (`reports/`); Weibel pinpoints checked. THM-010 completed with LEM-002/LEM-005; arXiv/zbMATH not reachable, replaced by publisher and author pages |
-| M3 | yes, extended 2026-12-22 | `KTheoryLab/K0.lean`: V(R), K₀(R), K₀(D) ≃+ ℤ; `Product.lean` (THM-006), `Matrix.lean` (THM-007), `Examples.lean` ($F\times F$, $M_n(D)$, $F\times M_2(F)$); 30 declarations checked, standard axioms only |
+| M3 | yes, extended 2026-12-22 | `KTheoryLab/K0.lean`: V(R), K₀(R), K₀(D) ≃+ ℤ; `Product.lean` (THM-006), `Matrix.lean` (THM-007), `Examples.lean` ($F\times F$, $M_n(D)$, $F\times M_2(F)$); declarations listed in `scripts/check_axioms.py`, standard axioms only. Formalization round 2026-12-22: THM-005 and THM-008 for arbitrary rings, THM-010, EX-001, general THM-011, THM-012, THM-022, THM-023 |
 | M4 | partly | EXP-002 (𝔽_p[C_n], three methods; modular case p ∣ n, THM-022), EXP-001. K̃₀(ℤ[C_p]) ≅ Cl(ℤ[ζ_p]) (Rim, THM-023). Not done: non-cyclic G (next phase) |
 | M5 | yes | THM-012 proved, EXP-003; higher K only cited (THM-013–015) |
 | M6 | yes | Swan, Bott cited with hypotheses; THM-017 deduction |
 | M7 | yes (draft) | comparison note `research/operator/`; survey draft `papers/k0-foundations/main.tex` compiled in CI |
 
-Stated limitations: no human review (all reviews are AI reviews, see `reports/self-critique-2026-12-22.md`); Markiyan's preparation level unconfirmed (issue #9); cited results not reproved. Lean items out of reach of Mathlib (THM-010, general THM-011, THM-012, noncommutative THM-005/008) are listed with the missing step in `RESEARCH_STATE.md`. Next phase: a research question beyond known results (self-critique §3).
+Stated limitations: no human review (all reviews are AI reviews, see `reports/self-critique-2026-12-22.md`); Markiyan's preparation level unconfirmed (issue #9); cited results not reproved. The main statement of every result proved in `research/algebraic/` is compiled in Lean (2026-12-22, formalization round); the parts still missing are listed in `RESEARCH_STATE.md`. Next phase: a research question beyond known results (self-critique §3).
 
 ## Rules of progression
 

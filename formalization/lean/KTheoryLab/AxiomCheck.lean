@@ -6,6 +6,18 @@ import KTheoryLab.Matrix
 import KTheoryLab.Examples
 import KTheoryLab.BaseChange
 import KTheoryLab.Local
+import KTheoryLab.RingIso
+import KTheoryLab.Split
+import KTheoryLab.LocalNC
+import KTheoryLab.Semisimple
+import KTheoryLab.Functor
+import KTheoryLab.CyclicAlgebra
+import KTheoryLab.Coordinates
+import KTheoryLab.K1
+import KTheoryLab.Dedekind
+import KTheoryLab.InvertibleIdeal
+import KTheoryLab.MilnorSquare
+import KTheoryLab.Rim
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
 #print axioms KTheoryLab.grothendieckNatEquivInt
@@ -51,3 +63,73 @@ import KTheoryLab.Local
 #print axioms KTheoryLab.K0.equivIntPID_cls
 #print axioms KTheoryLab.K0.equivIntPID_regular
 #print axioms KTheoryLab.K0.equivInt_Z_regular
+#print axioms KTheoryLab.V.ringEquiv
+#print axioms KTheoryLab.K0.ringEquiv
+#print axioms KTheoryLab.K0.ringEquiv_regular
+#print axioms KTheoryLab.V.piFin
+#print axioms KTheoryLab.grPiNatEquiv
+#print axioms KTheoryLab.exists_complement
+#print axioms KTheoryLab.K0.stable_of_cls_eq
+#print axioms KTheoryLab.K0.equivIntLocalNC
+#print axioms KTheoryLab.K0.equivIntLocalNC_cls
+#print axioms KTheoryLab.K0.equivIntLocalNC_regular
+#print axioms KTheoryLab.K0.semisimple
+#print axioms KTheoryLab.K0.localProduct
+#print axioms KTheoryLab.K0.localProduct_regular
+#print axioms KTheoryLab.K0.localProduct_cone
+#print axioms KTheoryLab.K0.piDivision
+#print axioms KTheoryLab.K0.piDivision_regular
+#print axioms KTheoryLab.K0.map
+#print axioms KTheoryLab.K0.map_cls
+#print axioms KTheoryLab.K0.map_regular
+#print axioms KTheoryLab.K0.map_id
+#print axioms KTheoryLab.K0.map_comp
+#print axioms KTheoryLab.K0.prodEquiv_eq_map
+#print axioms KTheoryLab.K0.map_algebraMap
+#print axioms KTheoryLab.cyclicEquiv
+#print axioms KTheoryLab.K0.quotientPoly
+#print axioms KTheoryLab.K0.cyclicAlgebra
+#print axioms KTheoryLab.K0.cyclicAlgebra_regular
+#print axioms KTheoryLab.K0.cyclicAlgebra_cone
+#print axioms KTheoryLab.numFactors_modular
+#print axioms KTheoryLab.elem_eq_commutator
+#print axioms KTheoryLab.K1.det
+#print axioms KTheoryLab.K1.det_ofUnits
+#print axioms KTheoryLab.K1.equivUnits
+#print axioms KTheoryLab.K1.equivUnits_cls
+#print axioms KTheoryLab.coprimeEquiv
+#print axioms KTheoryLab.picCls_add
+#print axioms KTheoryLab.K0.equivDedekind
+#print axioms KTheoryLab.K0.equivDedekind_ideal
+#print axioms KTheoryLab.K0.equivDedekind_regular
+#print axioms KTheoryLab.K0.equivDedekind_fst
+#print axioms KTheoryLab.invertible_of_mul_eq_span
+#print axioms KTheoryLab.sqrtNegFive_torsion
+#print axioms KTheoryLab.exists_patched
+#print axioms KTheoryLab.free_of_free
+#print axioms KTheoryLab.K0.map_milnor_surjective
+#print axioms KTheoryLab.K0.map_milnor_injective
+#print axioms KTheoryLab.K0.milnorEquiv
+#print axioms KTheoryLab.rimSquare
+#print axioms KTheoryLab.exists_unit_lift
+#print axioms KTheoryLab.K0.map_rim_bijective
+#print axioms KTheoryLab.K0.rim
+#print axioms KTheoryLab.K0.rimClassGroup
+#print axioms KTheoryLab.K0.rimClassGroup_regular
+#print axioms KTheoryLab.V.piFin_apply
+#print axioms KTheoryLab.K0.ringEquiv_eq_map
+#print axioms KTheoryLab.K0.localProduct_apply
+#print axioms KTheoryLab.K0.piDivision_cls
+#print axioms KTheoryLab.K0.semisimpleModel
+#print axioms KTheoryLab.K0.semisimpleModel_apply
+#print axioms KTheoryLab.cyclicEquiv_gen
+#print axioms KTheoryLab.K0.quotientPoly_regular
+#print axioms KTheoryLab.K0.quotientPoly_cone
+#print axioms KTheoryLab.K0.cyclicAlgebra_apply
+#print axioms KTheoryLab.K0.milnorEquiv_apply
+#print axioms KTheoryLab.rimπ_gen
+#print axioms KTheoryLab.K0.rim_apply
+#print axioms KTheoryLab.cycIntEquiv_root
+#print axioms KTheoryLab.stabMat_castLE
+#print axioms KTheoryLab.stabMat_of_row
+#print axioms KTheoryLab.stabMat_of_col

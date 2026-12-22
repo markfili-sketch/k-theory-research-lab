@@ -7,7 +7,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
-\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\Q}{\mathbb Q}
 \newcommand{\Proj}{\mathbf P}\DeclareMathOperator{\rk}{rk}\DeclareMathOperator{\Cl}{Cl}
 \newcommand{\lean}[1]{\texttt{#1}}
 
@@ -41,7 +41,7 @@ Let $D$ be a division ring. Then $\dim_D$ induces an isomorphism $K_0(D)\to\Z$, 
 \begin{proof}
 Every f.g.\ $D$-module has a finite basis (F1) and its cardinality is invariant (F2); so $\dim\colon V(D)\to\N$ is a monoid isomorphism and the claim follows from the universal property. $d(n[D])=n$; conversely $[P]-[Q]=[D^p]-[D^q]=(p-q)[D]$ by F1.
 \end{proof}
-Only F1 and F2 are used. The same argument, with ``free of well-defined rank'' in place of F1--F2, gives $K_0(R)\cong\Z$ for commutative local rings and PIDs (THM-008, THM-009; Lean: \lean{K0.equivIntOfFree}, \lean{K0.equivIntLocal}, \lean{K0.equivIntPID}); THM-002 ($R=\Z$) is a special case. The written proof of THM-008 also covers noncommutative local rings; that case is not formalized.
+Only F1 and F2 are used. The same argument, with ``free of well-defined rank'' in place of F1--F2, gives $K_0(R)\cong\Z$ for local rings and PIDs (THM-008, THM-009; Lean: \lean{K0.equivIntOfFree}, \lean{K0.equivIntLocal}, \lean{K0.equivIntPID}); THM-002 ($R=\Z$) is a special case. THM-008 holds for noncommutative local rings as well; in Lean this is \lean{K0.equivIntLocalNC}, proved by an exchange lemma.
 
 \section{Products, matrices and base change}
 \begin{theorem}[THM-006]\label{thm:prod}
@@ -57,7 +57,7 @@ Lean: \lean{K0.matrixEquiv}, obtained by restricting Mathlib's equivalence \lean
 \begin{proposition}[THM-005 and a regression check]
 For a commutative ring $R$ and an $R$-algebra $A$, $[P]\mapsto[A\otimes_RP]$ defines $K_0(R)\to K_0(A)$ with $[R]\mapsto[A]$. For $A=M_n(R)$ and $s\colon R\to M_n(R)$, $r\mapsto rI_n$, one has $\mu(s_*x)=nx$ for every $x\in K_0(R)$.
 \end{proposition}
-The second statement rests on $M_n(R)\otimes_RP\cong(P^n)^n$ as $M_n(R)$-modules and on extensionality on generators; checking it only on $x=[R]$ would not exclude, for $R=F\times F$, the component swap $(a,b)\mapsto(2b,2a)$. Lean: \lean{K0.baseChange}, \lean{K0.matrixEquiv\_baseChange}. Base change over a noncommutative ring is not formalized (Mathlib's tensor product needs a commutative base).
+The second statement rests on $M_n(R)\otimes_RP\cong(P^n)^n$ as $M_n(R)$-modules and on extensionality on generators; checking it only on $x=[R]$ would not exclude, for $R=F\times F$, the component swap $(a,b)\mapsto(2b,2a)$. Lean: \lean{K0.baseChange}, \lean{K0.matrixEquiv\_baseChange}. For a homomorphism of arbitrary rings the induced map is \lean{K0.map}, with functoriality \lean{K0.map\_comp}; the module $S\otimes_RP$ is built by hand, since Mathlib's tensor product needs a commutative base.
 
 \section{Back to the example: semisimple rings}\label{sec:back}
 \begin{theorem}[THM-011a]
@@ -66,13 +66,13 @@ If $A\cong\prod_{i=1}^rM_{n_i}(D_i)$ with $D_i$ division rings, then $(K_0(A),K_
 \begin{proof}
 Theorems~\ref{thm:prod}, \ref{thm:morita} and~\ref{thm:field}; positivity because every f.g.\ module over a semisimple ring is a finite sum of simples.
 \end{proof}
-Theorem~A is the case $r=2$, $(n_1,n_2)=(1,2)$, $D_1=D_2=F$; in Lean it is obtained by composing \lean{K0.prodEquiv}, \lean{K0.matrixEquiv} and \lean{K0.equivInt}. The general case is not formalized: it needs $K_0$ along ring isomorphisms and finite products indexed by $\mathrm{Fin}\,r$ (Wedderburn--Artin itself is in Mathlib).
+Theorem~A is the case $r=2$, $(n_1,n_2)=(1,2)$, $D_1=D_2=F$; in Lean it is obtained by composing \lean{K0.prodEquiv}, \lean{K0.matrixEquiv} and \lean{K0.equivInt}. The general theorem is \lean{K0.semisimpleModel} for a given decomposition and \lean{K0.semisimple} for every semisimple ring; Wedderburn--Artin is taken from Mathlib.
 
 \section{Dedekind domains and $\Z[C_p]$}
 \begin{theorem}[THM-010]
 For a domain $R$ in which every nonzero ideal is invertible, $K_0(R)\cong\Z\oplus\Cl(R)$ via rank and Steinitz class.
 \end{theorem}
-The proof in the repository is self-contained (factorization, a moving lemma via the Chinese remainder theorem, Steinitz's normal form, and a determinant ideal replacing exterior powers); compare \cite[II Cor.~2.6.3]{REF-001-Weibel-Kbook}. For $R=\Z[\sqrt{-5}]$ and $I=(2,1+\sqrt{-5})$, $I$ is not principal and $I^2=(2)$, so $[I]-[R]$ has order $2$.
+The proof in the repository is self-contained (factorization, a moving lemma via the Chinese remainder theorem, Steinitz's normal form, and a determinant ideal replacing exterior powers); compare \cite[II Cor.~2.6.3]{REF-001-Weibel-Kbook}. For $R=\Z[\sqrt{-5}]$ and $I=(2,1+\sqrt{-5})$, $I$ is not principal and $I^2=(2)$, so $[I]-[R]$ has order $2$. Lean: \lean{K0.equivDedekind}, with $[I]\mapsto(1,[I])$, and \lean{sqrtNegFive\_torsion}. The Lean statement uses Mathlib's definition of Dedekind domain, and the proof takes the moving lemma, and the fact that a stably free invertible module is free, from Mathlib.
 
 \begin{theorem}[THM-023, Rim]
 For $p$ prime, $\Z[C_p]\to\Z[\zeta_p]$ induces $K_0(\Z[C_p])\cong K_0(\Z[\zeta_p])\cong\Z\oplus\Cl(\Z[\zeta_p])$.
@@ -80,7 +80,15 @@ For $p$ prime, $\Z[C_p]\to\Z[\zeta_p]$ induces $K_0(\Z[C_p])\cong K_0(\Z[\zeta_p
 \begin{proof}[Sketch]
 $\Z[C_p]$, $\Z[\zeta_p]$, $\Z$, $\F_p$ form a Milnor square. Its Mayer--Vietoris sequence \cite[II Thm.~2.9]{REF-001-Weibel-Kbook} has boundary map zero, because every element of $GL(\F_p)$ is the image of a diagonal matrix with a cyclotomic unit $(\zeta^i-1)/(\zeta-1)$ times an elementary matrix lifted from $\Z$. The kernel of $K_0(\Z[\zeta_p])\oplus K_0(\Z)\to K_0(\F_p)$ is the graph of the rank. See \cite[II Ex.~2.9]{REF-001-Weibel-Kbook}.
 \end{proof}
-This uses three cited inputs: Mayer--Vietoris for Milnor squares, that $\Z[\zeta_p]$ is Dedekind, and the irreducibility of $\Phi_p$. The class number is not computed here.
+This uses three cited inputs: Mayer--Vietoris for Milnor squares, that $\Z[\zeta_p]$ is Dedekind, and the irreducibility of $\Phi_p$. The first can be avoided.
+
+\begin{proposition}
+Let $R=S\times_kZ$ be a fibre product of commutative rings along surjections onto a field $k$. If $S^\times\to k^\times$ is onto and $K_0(Z)\to K_0(k)$ is injective, then $K_0(R)\to K_0(S)$ is an isomorphism.
+\end{proposition}
+\begin{proof}[Sketch]
+Since transvections and units lift, $GL_n(S)\to GL_n(k)$ is onto. For $Q$ f.g.\ projective over $S$, glue $Q$ and $Z^r$ along $Q\to k\otimes_SQ\cong k^r$; the sum with the module glued from a complement of $Q$ is free by the lifting, so the glued module is projective, and it induces $Q$. Conversely, a class killed by $K_0(R)\to K_0(S)$ is also killed by $K_0(R)\to K_0(Z)$, because $K_0(Z)\to K_0(k)$ is injective; so it is $[P]-[R^m]$ with $S\otimes_RP$ and $Z\otimes_RP$ free of rank $m$ after stabilizing. If these are free of rank $m$, then $P$ is the module glued from them, hence free by the same lifting. Details: \texttt{research/algebraic/THM-023-rim.md}.
+\end{proof}
+Lean: \lean{K0.milnorEquiv} for the proposition; \lean{K0.map\_rim\_bijective} and \lean{K0.rimClassGroup} for THM-023, with $\Z[\zeta_p]=\mathcal O_{\Q(\zeta_p)}$ from Mathlib. The class number is not computed here.
 
 \section{Group algebras over $\F_p$}
 \begin{theorem}[THM-011b, THM-022]
@@ -89,6 +97,8 @@ Let $n=p^am$ with $p\nmid m$, and $x^m-1=f_1\cdots f_r$ over $\F_p$. Then $\F_p[
 \begin{proof}
 $(x^m-1)^{p^a}=x^n-1$ in characteristic $p$; $x^m-1$ is separable; CRT; each factor is local with residue field $\F_{p^{\deg f_i}}$; Theorems~\ref{thm:prod} and THM-008.
 \end{proof}
+Lean: \lean{K0.cyclicAlgebra}, for every field, with $r$ the number of distinct monic irreducible factors of $x^n-1$ and with the ranks over the local factors as coordinates; the degrees and the count by cyclotomic cosets are not formalized.
+
 For $a\ge1$ the ring is not semisimple, yet its ordered $K_0$ with order unit equals that of $\F_p[C_m]$: $K_0$ does not see the nilpotents, only the Cartan matrix does.
 
 \emph{Experiments} (exact arithmetic; commands in the repository). EXP-001: $[R^ke]=\rk(e)[F^n]$ in $K_0(M_n(F))$ for random idempotents (200 trials, all $2\times2$ idempotents over $\F_2,\F_3$). EXP-002: $r$ and $(d_i)$ for $p\nmid n$ by Berlekamp, distinct-degree factorization and cosets (151 cases), and for $p\mid n$ by Berlekamp on the non-squarefree $x^n-1$, cosets, and a brute-force count of the $2^r$ idempotents (46 cases). EXP-004: Theorem~A over $\F_p$. These are evidence, not proofs.
@@ -100,38 +110,38 @@ For a field $F$, $\det$ induces $K_1(F)=GL(F)^{\mathrm{ab}}\cong F^\times$.
 \begin{proof}
 $SL_n(F)=E_n(F)$ by Gaussian elimination, and $e_{ij}(a)=[e_{ik}(a),e_{kj}(1)]$ for distinct $i,j,k$; hence $[GL(F),GL(F)]=SL(F)=\ker\det$.
 \end{proof}
-EXP-003 checks the elimination algorithm and $|\langle e_{12}(1),e_{21}(1)\rangle|=|SL_2(\F_p)|$ for $p\le7$. Mathlib has no $K_1$, so THM-012 is not formalized. For finite fields Quillen computed all $K_n(\F_q)$ \cite{REF-008-Quillen-FiniteFields}.
+EXP-003 checks the elimination algorithm and $|\langle e_{12}(1),e_{21}(1)\rangle|=|SL_2(\F_p)|$ for $p\le7$. Mathlib has no $K_1$; we define $K_1(R)=GL(R)^{\mathrm{ab}}$ for every ring, and THM-012 is \lean{K1.equivUnits}. For finite fields Quillen computed all $K_n(\F_q)$ \cite{REF-008-Quillen-FiniteFields}.
 
 Topological $K^0(X)$ and $K_0$ of a unital C$^*$-algebra are distinct theories. Swan's theorem \cite{REF-007-Swan-VectorBundles} gives $K^0(X)\cong K_0(C(X))$, and for unital C$^*$-algebras the projection picture agrees with algebraic $K_0$ \cite{REF-010-Blackadar-OperatorK,REF-009-RLL-CstarK}. The agreement fails for $K_1$: algebraic $K_1(\mathbb C)=\mathbb C^\times$, while the topological and C$^*$-algebraic $K_1(\mathbb C)$ vanish since $GL_n(\mathbb C)$ is connected. Bott periodicity \cite{REF-006-Atiyah-Ktheory} has no analogue for $K_*(\F_q)$.
 
 \section*{Status of verification}
-Table~\ref{tab:status} is generated from the registry \texttt{research/results.json}; continuous integration fails if it is out of date. One circular step in a correction to THM-008 passed an AI review and was found later by an external reading; it is repaired and re-checked. \emph{Limitations:} no human referee has read any proof; cited inputs (Mayer--Vietoris, Wedderburn--Artin, Swan, Bott, Quillen) are not reproved; page references to Weibel were read through an automated extraction of the author's PDF.
+Table~\ref{tab:status} is generated from the registry \texttt{research/results.json}; continuous integration fails if it is out of date. One circular step in a correction to THM-008 passed an AI review and was found later by an external reading; it is repaired and re-checked. \emph{Limitations:} no human referee has read any proof; cited inputs (Swan, Bott, Quillen; Wedderburn--Artin, taken from Mathlib; the general Mayer--Vietoris sequence, used only in the first proof of THM-023) are not reproved; page references to Weibel were read through an automated extraction of the author's PDF.
 
 % results-tex:begin (generated by scripts/results.py)
 \begin{longtable}{p{0.13\textwidth}p{0.3\textwidth}p{0.2\textwidth}p{0.27\textwidth}}
 \caption{Statuses (generated from the registry).}\label{tab:status}\\
 Id & Proof & Review & Lean (first declarations) \\ \hline
-DEF-001..005, LEM-001 & complete & self-review & \texttt{K0.equivInt} \\
+DEF-001..005, LEM-001 & complete & AI review (review 6) & \texttt{K0.equivInt} \\
 THM-001 & complete & AI review & \texttt{K0.equivInt}, \texttt{K0.equivInt\_cls}, \dots \\
 THM-002 & complete & AI review (review 4) & \texttt{K0.equivInt\_Z\_regular} \\
-THM-003 & complete & AI review (review 4) & \texttt{K0.prodEquivIntInt}, \texttt{K0.prodEquivIntInt\_regular}, \dots \\
+THM-003 & complete & AI review (review 4) & \texttt{K0.piDivision}, \texttt{K0.piDivision\_cls}, \dots \\
 THM-004 & complete & AI review & \texttt{K0.matrixEquivInt\_regular}, \texttt{K0.matrixEquivInt\_column} \\
-THM-005 & complete & AI review (review A) & \texttt{K0.baseChange}, \texttt{K0.baseChange\_cls}, \dots \\
+THM-005 & complete & AI review (review A) & \texttt{K0.map}, \texttt{K0.map\_cls}, \dots \\
 THM-006 & complete & AI review (review A) & \texttt{V.prodEquiv}, \texttt{K0.prodEquiv}, \dots \\
 THM-007 & complete & AI review (review A) & \texttt{V.matrixEquiv}, \texttt{K0.matrixEquiv}, \dots \\
-THM-008 & complete (circular step fixed 2026-12-22) & AI review + targeted re-check (review 3) & \texttt{K0.equivIntLocal}, \texttt{K0.equivIntLocal\_cls}, \dots \\
+THM-008 & complete (circular step fixed 2026-12-22) & AI review + targeted re-check (review 3) & \texttt{K0.equivIntLocalNC}, \texttt{K0.equivIntLocalNC\_cls}, \dots \\
 THM-009 & complete & AI review (review A) & \texttt{K0.equivIntPID}, \texttt{K0.equivIntPID\_cls}, \dots \\
-THM-010 & complete, self-contained & AI review (review B) & -- \\
-EX-001 & (i) $2x=0$, (ii) $x\ne0$ complete; full group cited & AI review (review B) & -- \\
-THM-011 & complete modulo Wedderburn & AI review (review C) & \texttt{thetaFM2}, \texttt{thetaFM2\_fstSummand}, \dots \\
-THM-012 & complete & AI review (review C) & -- \\
+THM-010 & complete, self-contained & AI review (review B) & \texttt{K0.equivDedekind}, \texttt{K0.equivDedekind\_ideal}, \dots \\
+EX-001 & (i) $2x=0$, (ii) $x\ne0$ complete; full group cited & AI review (review B) & \texttt{sqrtNegFive\_torsion} \\
+THM-011 & complete modulo Wedderburn & AI review (review C) & \texttt{K0.semisimple}, \texttt{K0.semisimpleModel}, \dots \\
+THM-012 & complete & AI review (review C) & \texttt{K1.equivUnits}, \texttt{K1.equivUnits\_cls}, \dots \\
 THM-013..015 & cited & - & -- \\
 THM-016, 018 & cited & - & -- \\
 THM-017 & complete (direct proof) & AI review (review C) & -- \\
 THM-019 & complete (direct proof) & AI review (review C) & -- \\
 THM-020, 021 & cited & - & -- \\
-THM-022 & complete & AI review (review 4) & -- \\
-THM-023 & complete modulo three cited inputs (C1 Mayer--Vietoris, C2 Dedekind, C3 Eisenstein) & AI review (review 5) & -- \\
+THM-022 & complete & AI review (review 4) & \texttt{K0.cyclicAlgebra}, \texttt{K0.cyclicAlgebra\_apply}, \dots \\
+THM-023 & complete: §Proof modulo cited Mayer--Vietoris (C1) and C2, C3; §Second proof without C1 & AI review (review 5: first proof; review 7: second proof) & \texttt{K0.rim}, \texttt{K0.map\_rim\_bijective}, \dots \\
 \end{longtable}
 % results-tex:end
 

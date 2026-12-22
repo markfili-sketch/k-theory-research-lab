@@ -1,6 +1,6 @@
 # First examples: $\mathbb Z$, finite products of fields, matrix rings
 
-All three are **known results**. Proofs below are complete. Review: THM-004 **independently reviewed** 2026-12-21 (accepted with minor corrections, applied; `reports/review-THM-001-004.md`); THM-002, THM-003 self-review only. No formalization yet.
+All three are **known results**. Proofs below are complete. Review: THM-004 **independently reviewed** 2026-12-21 (accepted with minor corrections, applied; `reports/review-THM-001-004.md`); THM-002, THM-003 AI review (`reports/review-4-THM-002-003-022.md`). Formalization: compiled in Lean (`K0.equivInt_Z_regular`, `K0.piDivision`, `K0.matrixEquivInt_regular`; see `research/results.json`).
 Conventions: `00-conventions.md`. Sources: REF-001, Weibel Ch. II: Ex. 2.1.2 ($K_0(M_n(F))\cong\mathbb Z$ by length, $[V]\mapsto1$, free modules generate a subgroup of index $n$), p. 6 paragraph on products (at the end of Ex. 2.1.3, which concerns flasque rings; corrected 2026-12-22), §2 unnumbered paragraph (fields, local rings, PIDs). Checked 2026-12-21 on the author's PDF.
 
 ---

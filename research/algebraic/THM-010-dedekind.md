@@ -5,7 +5,7 @@
 | Kind | known result |
 | Proof | complete and self-contained from the definition below (no exterior powers, no tensor products of ideals, no cited structure theory) |
 | Review | independent: `reports/review-2-B.md` (no errors; minor corrections applied below) |
-| Formalization | none |
+| Formalization | compiled (`formalization/lean/KTheoryLab/Dedekind.lean`, `K0.equivDedekind`): the comaximal case of LEM-002, Steinitz decomposition in $K_0$ by induction on the rank; LEM-008/009 and "invertible and stably free ⇒ free" (in place of LEM-010) are Mathlib's. Mathlib's definition (noetherian, integrally closed, dimension $\le1$, fields included) is used, not the one of this file; their equivalence is not proved here |
 | Source | Weibel II Cor. 2.6.3 (more general: 1-dim. noetherian, $K_0\cong H_0\oplus\mathrm{Pic}$) |
 | Outside inputs | linear algebra over the field $K$ (dimension, determinants, Leibniz formula, $\det(gh)=\det g\det h$); CRT for pairwise coprime ideals; localization at $S=R\setminus0$ ($K\otimes_RM\cong S^{-1}M$, exact, additive); the maximal condition for ideals of a noetherian ring (ACC + dependent choice); the universal property of the Grothendieck group (DEF-004) |
 

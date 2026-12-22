@@ -5,7 +5,7 @@
 | Kind | known result (11a: Wedderburn–Artin is cited); 11b is a deduction from 11a/THM-003 |
 | Proof | complete (Wedderburn–Artin is needed only to apply 11a to an arbitrary semisimple ring, not in the proof) |
 | Review | independent: `reports/review-2-C.md` (correct; minor corrections applied) |
-| Formalization | none |
+| Formalization | compiled: 11a in general (`KTheoryLab/Semisimple.lean`, `K0.semisimple`, and for a given decomposition `K0.semisimpleModel` in `Coordinates.lean`; Wedderburn–Artin from Mathlib); 11b as $K_0(F[C_n])\cong\mathbb Z^r$, $r$ the number of distinct irreducible factors of $X^n-1$ (`KTheoryLab/CyclicAlgebra.lean`, `K0.cyclicAlgebra`). The field factors, their degrees and the count by cyclotomic cosets are not formalized |
 | Evidence | EXP-002 (three independent computations agree on 151 cases) |
 | Depends on | THM-001, THM-003, THM-006, THM-007, THM-008 |
 

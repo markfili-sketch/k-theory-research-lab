@@ -6,3 +6,15 @@ import KTheoryLab.Matrix
 import KTheoryLab.Examples
 import KTheoryLab.BaseChange
 import KTheoryLab.Local
+import KTheoryLab.RingIso
+import KTheoryLab.Split
+import KTheoryLab.LocalNC
+import KTheoryLab.Semisimple
+import KTheoryLab.Functor
+import KTheoryLab.CyclicAlgebra
+import KTheoryLab.Coordinates
+import KTheoryLab.K1
+import KTheoryLab.Dedekind
+import KTheoryLab.InvertibleIdeal
+import KTheoryLab.MilnorSquare
+import KTheoryLab.Rim

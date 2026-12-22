@@ -26,7 +26,7 @@ Conventions: `00-conventions.md`. All results are **known results**. Status per 
 
 *Delicate point.* $S$ is regarded as an $(S,R)$-bimodule via $\varphi$; with left modules, $S\otimes_RP$ uses the right $R$-action on $S$.
 
-**Formalization (2026-12-22).** `formalization/lean/KTheoryLab/BaseChange.lean`: for a commutative ring $R$ and an $R$-algebra $A$, `K0.baseChange : K_0(R) →+ K_0(A)`, $[P]\mapsto[A\otimes_RP]$, with $[R]\mapsto[A]$. Not formalized: a noncommutative base ring (Mathlib's tensor product needs a commutative base), and the composition law $(\psi\circ\varphi)_*=\psi_*\circ\varphi_*$.
+**Formalization (2026-12-22).** `formalization/lean/KTheoryLab/BaseChange.lean`: for a commutative ring $R$ and an $R$-algebra $A$, `K0.baseChange : K_0(R) →+ K_0(A)`, $[P]\mapsto[A\otimes_RP]$, with $[R]\mapsto[A]$. `Functor.lean` treats a homomorphism $\varphi:R\to S$ of arbitrary rings: $S\otimes_RP$ is built as a quotient of $S\otimes_{\mathbb Z}P$ and used through its universal property. `K0.map` is the induced map, with `K0.map_id`, `K0.map_comp` (functoriality) and `K0.map_algebraMap` (agreement with `K0.baseChange`).
 
 ## THM-006 — Finite products
 
@@ -38,7 +38,7 @@ Conventions: `00-conventions.md`. All results are **known results**. Status per 
 
 THM-003 is the special case of fields.
 
-**Formalization (2026-12-22).** `formalization/lean/KTheoryLab/Product.lean`, `K0.prodEquiv`: the isomorphism for arbitrary rings $R_1,R_2$ via $P\mapsto(e_1P,e_2P)$ with the central idempotents, and the three values $[R_1\times R_2]\mapsto([R_1],[R_2])$, $[R_1\times0]\mapsto([R_1],0)$, $[0\times R_2]\mapsto(0,[R_2])$. The identification $e_1P\cong R_1\otimes_{R_1\times R_2}P$ used in the statement above is not formalized.
+**Formalization (2026-12-22).** `formalization/lean/KTheoryLab/Product.lean`, `K0.prodEquiv`: the isomorphism for arbitrary rings $R_1,R_2$ via $P\mapsto(e_1P,e_2P)$ with the central idempotents, and the three values $[R_1\times R_2]\mapsto([R_1],[R_2])$, $[R_1\times0]\mapsto([R_1],0)$, $[0\times R_2]\mapsto(0,[R_2])$. `Functor.lean`, `K0.prodEquiv_eq_map`: this isomorphism is the pair of maps induced by the two projections, i.e. $e_iP\cong R_i\otimes_{R_1\times R_2}P$.
 
 ## THM-007 — Matrix rings (Morita invariance, special case)
 
@@ -73,6 +73,8 @@ are mutually inverse equivalences. They induce $K_0(R)\cong K_0(S)$ with $[R]\ma
 
 Kaplansky (REF-004) removes "finitely generated": every projective module over a local ring is free. Not needed here.
 
+**Formalization (2026-12-22).** `formalization/lean/KTheoryLab/LocalNC.lean`, `K0.equivIntLocalNC`, for every local ring, commutative or not. The Lean proof is different from the one above: an exchange lemma (if $R\oplus N\cong A\oplus B$, one of the two summands contains a copy of $R$ as a direct summand) and cancellation of $R$ give that a summand of $R^n$ is free of well-defined rank, by induction on $n$. `Local.lean` has the commutative case through Mathlib.
+
 ## THM-009 — Principal ideal domains
 
 **Statement.** If $R$ is a PID, $K_0(R)\cong\mathbb Z$ via rank.
@@ -99,3 +101,5 @@ Let $I=(2,1+\sqrt{-5})$. Everything below is verified by hand (deduction, comple
 Hence (LEM-002, `THM-010-dedekind.md`) $K_0(\mathbb Z[\sqrt{-5}])\supseteq\mathbb Z\oplus\mathbb Z/2$ (equality iff $\mathrm{Cl}\cong\mathbb Z/2$, a classical computation, not reproved here). First example in this repository of a ring whose $K_0$ is **not** detected by rank.
 
 *Three different claims, kept apart:* (i) $2x=0$ (comaximal LEM-002, any commutative ring); (ii) $x\neq0$ (determinant ideal, any domain); (iii) the full group $K_0(\mathbb Z[\sqrt{-5}])\cong\mathbb Z\oplus\mathbb Z/2$, which needs THM-010 **and** $\mathrm{Cl}(\mathbb Z[\sqrt{-5}])\cong\mathbb Z/2$ (classical, not reproved here). Only (i) and (ii) are proved in this repository.
+
+**Formalization (2026-12-22).** `formalization/lean/KTheoryLab/InvertibleIdeal.lean`, `sqrtNegFive_torsion`: $[I]-[R]$ with $I=(2,1+\sqrt{-5})$ has order exactly $2$. The Lean proof uses $J=(3,1-\sqrt{-5})\cong I$, coprime to $I$, with $IJ=(1-\sqrt{-5})$, so $I\oplus J\cong R\oplus R$ without using that $R$ is Dedekind.
