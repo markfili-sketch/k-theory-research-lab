@@ -308,6 +308,16 @@
    ],
    "lean_note": "compiled by the second proof; $\\mathbb Z[\\zeta_p]=\\mathcal O$ and its Dedekind property from Mathlib",
    "file": "research/algebraic/THM-023-rim.md"
+  },
+  {
+   "id": "THM-024",
+   "statement": "two nonzero configurations of forwarded copies can reach a common one iff they agree in $\\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-024-forwarding.md"
   }
  ]
 }

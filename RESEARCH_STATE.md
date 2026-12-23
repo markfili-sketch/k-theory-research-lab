@@ -30,6 +30,7 @@ Generated from `research/results.json` (the only place where statuses are edited
 | THM-020, 021 | C*-algebra bridges | known result | cited | - | - | [THM-019-021-Cstar-K0.md](research/operator/THM-019-021-Cstar-K0.md) |
 | THM-022 | $K_0(\mathbb F_p[C_n])\cong\mathbb Z^{r(m)}$, $n=p^am$ (modular case) | deduction | complete | AI review (review 4) | compiled: ordered $K_0$, coordinates the ranks over the local factors, $r$ the number of distinct irreducible factors of $X^n-1$, equal for $n=p^am$ and $m$; residue degrees, coset count, $2^r$ idempotents and non-semisimplicity not formalized (`K0.cyclicAlgebra`, `K0.cyclicAlgebra_apply`, …) | [THM-022-modular-cyclic-group-algebras.md](research/algebraic/THM-022-modular-cyclic-group-algebras.md) |
 | THM-023 | Rim: $K_0(\mathbb Z[C_p])\cong K_0(\mathbb Z[\zeta_p])\cong\mathbb Z\oplus\mathrm{Cl}(\mathbb Z[\zeta_p])$ | known result | complete: §Proof modulo cited Mayer–Vietoris (C1) and C2, C3; §Second proof without C1 | AI review (review 5: first proof; review 7: second proof) | compiled by the second proof; $\mathbb Z[\zeta_p]=\mathcal O$ and its Dedekind property from Mathlib (`K0.rim`, `K0.map_rim_bijective`, …) | [THM-023-rim.md](research/algebraic/THM-023-rim.md) |
+| THM-024 | two nonzero configurations of forwarded copies can reach a common one iff they agree in $\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ | known result | complete | self-review | none | [THM-024-forwarding.md](research/algebraic/THM-024-forwarding.md) |
 <!-- results:end -->
 
 ## Verification performed (actual outputs, 2026-12-21)
@@ -150,6 +151,13 @@ Report: `reports/external-checks-2026-12-22.md`.
 * **EXP-005:** PARI/GP 2.15.4, GAP 4.12.1 and Wedderga recompute the examples of EXP-001–004, the class group used in EX-001, and the right-hand side of THM-023; class numbers compared with OEIS A000927. 3146 cases, 0 disagreements. CI job `external` repeats all but the Wedderga check.
 * **Other formalizations:** Tau Ceti (Lean, REF-011) contains most of what is formalized here, and more in EX-001, THM-012, THM-017, THM-019 and Mayer–Vietoris. No statement of THM-022 or THM-023 was found there by text search. Statements compared by reading; Tau Ceti was not compiled.
 * **Failed attempt:** the first script accepted a PARI/GP run that had stopped with an error (exit status 0); found by a negative control, fixed.
+
+## Meaning of $K_0$ for a network (2026-12-23)
+
+* **THM-024** (self-review): in a strongly connected network that is not a cycle, two nonzero starts can be forwarded to a common situation iff they have the same class in $K_0$. It separates $A=\begin{pmatrix}3&2\\2&1\end{pmatrix}$ from $B=\begin{pmatrix}4&1\\1&0\end{pmatrix}$, which have the same spectrum: one copy and three copies at a node can meet in $A$, never in $B$.
+* **EXP-006:** search and $K_0$ agree on 182 pairs of starts, 0 disagreements.
+* **Negative part:** if two copies count as one (people informed instead of copies), the group is trivial. No link with the spread of beliefs is claimed.
+* **Gaps:** no independent review, not in Lean; Franks 1984 not read in full.
 
 ## Next action
 

@@ -38,3 +38,11 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 |---|---|---|---|---|
 | 14 | GitHub search: `k-theory lean`, `algebraic k-theory formalization`, `K-theory language:Lean`, `GrothendieckAddGroup Projective language:Lean`, `k-theory agda`, `K理论`; web search in English and Chinese | REF-011 (Tau Ceti), quillen-k-theory, KMilnorWitt, DanGrayson/Ktheory; nothing relevant in Chinese or in Agda | Tau Ceti: source read in a clone; quillen-k-theory: documentation; the others: descriptions | GitHub code search covers default branches only; Gitee not searched directly |
 | 15 | oeis.org A000927, A055513 | relative class numbers of $\mathbb Q(\zeta_p)$ for 38 primes; remark on two misprints in Washington's table | pages read through an extraction tool; all terms from $p=3$ recomputed in EXP-005 | Washington's book not read |
+
+## 2026-12-23 — meaning of $K_0$ for forwarded messages (THM-024)
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 16 | `Franks "Flow equivalence of subshifts of finite type" 1984` → cambridge.org; arXiv 1510.00326 | REF-012, REF-014 (Theorem 2.20 states Franks' theorem) | Franks: metadata and start of the abstract; arXiv: text through an extraction tool, last 10% not read | Franks' own proof and wording not read |
+| 17 | `Ara Moreno Pardo "Nonstable K-theory for graph algebras" confluence lemma` | REF-013: Lemma 4.3 (common successor), Remark 6.7 ($M_E\setminus\{0\}$ is a group) | text through an extraction tool | - |
+| 18 | `abelian sandpile chip-firing graph monoid Leavitt path algebra K_0` | arXiv 2409.00289, 2112.09218, 2412.05814 relate sandpile monoids and Leavitt path algebras | 2409.00289 through an extraction tool, the others as search listings | no text found that reads the group as forwarded messages; one search proves nothing about novelty |
