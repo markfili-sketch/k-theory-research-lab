@@ -33,6 +33,10 @@ Generated from `research/results.json` (the only place where statuses are edited
 | THM-024 | two nonzero configurations of forwarded copies can reach a common one iff they agree in $\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ | known result | complete | self-review | none | [THM-024-forwarding.md](research/algebraic/THM-024-forwarding.md) |
 <!-- results:end -->
 
+## Simulator (2026-12-26)
+
+`simulator/` shows THM-001, THM-003/004/006/007 and THM-024 as interactive pictures, in Rust, for public presentations. It adds no mathematical result and changes no status. Its search for meetings agrees with $K_0$ on every pair of starts it offers and gives the same counts as EXP-006.
+
 ## Verification performed (actual outputs, 2026-12-21)
 
 **Python 3.13.18**, standard library: `python3 -m unittest discover -s tests` → `Ran 10 tests … OK`.

@@ -27,6 +27,7 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 | `assets/logo/` | lab logo (wordmark and mark, light/dark SVG); the mark is the lattice $\mathbb{N}\times\mathbb{N}$ with the diagonals $(a,b)\sim(a+c,b+c)$ of the Grothendieck completion |
 | `literature/` | `references.bib` (verified entries only) and `search-log.md` |
 | `computations/` | reproducible experiments (exact arithmetic) |
+| `simulator/` | interactive pictures of $K_0$ for a general audience (Rust, runs in the browser) |
 | `tests/` | unit tests for the computations |
 | `formalization/lean/` | Lean 4 + Mathlib formalization |
 
@@ -74,6 +75,7 @@ python3 computations/exp002_group_algebras/exp002.py
 python3 computations/exp003_sl_elementary/exp003.py
 python3 computations/exp006_forwarding/exp006.py
 python3 computations/exp005_external/exp005.py   # needs PARI/GP and GAP
+(cd simulator && cargo run)   # writes simulator/dist/k0-simulator.html
 cd formalization/lean && lake exe cache get && lake build KTheoryLab.AxiomCheck
 ```
 

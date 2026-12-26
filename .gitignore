@@ -8,3 +8,5 @@ formalization/lean/.lake/
 *.log
 *.out
 *.synctex.gz
+simulator/target/
+simulator/dist/
