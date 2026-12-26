@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="k0" viewBox="-20 -12 760 346" role="img" aria-label="One real network stands out, at every prime. Each row is a network, each column a prime. The number says how many generators K₀ needs there" style="background:var(--k-bg)">
+<style>.k0{--k-bg:#fff;--k-ink:#1b1f3b;--k-soft:#555a78;--k-line:#d5d8e6;--k-one:#009096;--k-two:#c2571a;font-family:Inter,system-ui,sans-serif;font-size:14px}@media(prefers-color-scheme:dark){.k0{--k-bg:#14162b;--k-ink:#eceef7;--k-soft:#aeb3cd;--k-line:#3b4068;--k-one:#12a5a8;--k-two:#e0783a}}.k0 text{fill:var(--k-soft)}.k0 .b{fill:var(--k-ink);font-weight:600}.k0 .one{fill:var(--k-one)}.k0 .two{fill:var(--k-two)}.k0 .grid{stroke:var(--k-line);stroke-width:1}.k0 .ref{stroke:var(--k-soft);stroke-width:1.5;stroke-dasharray:6 4}.k0 .line{fill:none;stroke:var(--k-one);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.k0 .dot{fill:var(--k-one);stroke:var(--k-bg);stroke-width:2}.k0 .hit{fill:transparent}.k0 .ring{fill:var(--k-bg);stroke:var(--k-line);stroke-width:1}.k0 .mark{stroke:var(--k-two);stroke-width:3}.k0 .in{fill:var(--k-bg);font-weight:600}</style>
+<text x="0.0" y="18.0" text-anchor="start" class="b">One real network stands out, at every prime</text>
+<text x="0.0" y="40.0" text-anchor="start">Each row is a network, each column a prime. The number says how many generators K₀ needs there</text>
+<text x="190.0" y="78.0" text-anchor="middle">2</text>
+<text x="211.4" y="78.0" text-anchor="middle">3</text>
+<text x="232.8" y="78.0" text-anchor="middle">5</text>
+<text x="254.2" y="78.0" text-anchor="middle">7</text>
+<text x="275.6" y="78.0" text-anchor="middle">11</text>
+<text x="297.0" y="78.0" text-anchor="middle">13</text>
+<text x="318.4" y="78.0" text-anchor="middle">17</text>
+<text x="339.8" y="78.0" text-anchor="middle">19</text>
+<text x="361.2" y="78.0" text-anchor="middle">23</text>
+<text x="382.6" y="78.0" text-anchor="middle">29</text>
+<text x="404.0" y="78.0" text-anchor="middle">31</text>
+<text x="425.4" y="78.0" text-anchor="middle">37</text>
+<text x="446.8" y="78.0" text-anchor="middle">41</text>
+<text x="468.2" y="78.0" text-anchor="middle">43</text>
+<text x="489.6" y="78.0" text-anchor="middle">47</text>
+<text x="511.0" y="78.0" text-anchor="middle">53</text>
+<text x="532.4" y="78.0" text-anchor="middle">59</text>
+<text x="553.8" y="78.0" text-anchor="middle">61</text>
+<text x="575.2" y="78.0" text-anchor="middle">67</text>
+<text x="596.6" y="78.0" text-anchor="middle">71</text>
+<text x="618.0" y="78.0" text-anchor="middle">73</text>
+<text x="639.4" y="78.0" text-anchor="middle">79</text>
+<text x="660.8" y="78.0" text-anchor="middle">83</text>
+<text x="682.2" y="78.0" text-anchor="middle">89</text>
+<text x="703.6" y="78.0" text-anchor="middle">97</text>
+<text x="0.0" y="111.0" text-anchor="start" class="b">Emails in an institute</text>
+<text x="0.0" y="129.0" text-anchor="start">803 nodes</text>
+<circle class="one" cx="190.0" cy="114.0" r="9.0"><title>Emails in an institute, p = 2: 3</title></circle>
+<text x="190.0" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="211.4" cy="114.0" r="9.0"><title>Emails in an institute, p = 3: 3</title></circle>
+<text x="211.4" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="232.8" cy="114.0" r="9.0"><title>Emails in an institute, p = 5: 3</title></circle>
+<text x="232.8" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="254.2" cy="114.0" r="9.0"><title>Emails in an institute, p = 7: 3</title></circle>
+<text x="254.2" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="275.6" cy="114.0" r="9.0"><title>Emails in an institute, p = 11: 3</title></circle>
+<text x="275.6" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="297.0" cy="114.0" r="9.0"><title>Emails in an institute, p = 13: 3</title></circle>
+<text x="297.0" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="318.4" cy="114.0" r="9.0"><title>Emails in an institute, p = 17: 3</title></circle>
+<text x="318.4" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="339.8" cy="114.0" r="9.0"><title>Emails in an institute, p = 19: 3</title></circle>
+<text x="339.8" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="361.2" cy="114.0" r="9.0"><title>Emails in an institute, p = 23: 3</title></circle>
+<text x="361.2" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="382.6" cy="114.0" r="9.0"><title>Emails in an institute, p = 29: 3</title></circle>
+<text x="382.6" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="404.0" cy="114.0" r="9.0"><title>Emails in an institute, p = 31: 3</title></circle>
+<text x="404.0" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="425.4" cy="114.0" r="9.0"><title>Emails in an institute, p = 37: 3</title></circle>
+<text x="425.4" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="446.8" cy="114.0" r="9.0"><title>Emails in an institute, p = 41: 3</title></circle>
+<text x="446.8" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="468.2" cy="114.0" r="9.0"><title>Emails in an institute, p = 43: 3</title></circle>
+<text x="468.2" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="489.6" cy="114.0" r="9.0"><title>Emails in an institute, p = 47: 3</title></circle>
+<text x="489.6" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="511.0" cy="114.0" r="9.0"><title>Emails in an institute, p = 53: 3</title></circle>
+<text x="511.0" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="532.4" cy="114.0" r="9.0"><title>Emails in an institute, p = 59: 3</title></circle>
+<text x="532.4" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="553.8" cy="114.0" r="9.0"><title>Emails in an institute, p = 61: 3</title></circle>
+<text x="553.8" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="575.2" cy="114.0" r="9.0"><title>Emails in an institute, p = 67: 3</title></circle>
+<text x="575.2" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="596.6" cy="114.0" r="9.0"><title>Emails in an institute, p = 71: 3</title></circle>
+<text x="596.6" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="618.0" cy="114.0" r="9.0"><title>Emails in an institute, p = 73: 3</title></circle>
+<text x="618.0" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="639.4" cy="114.0" r="9.0"><title>Emails in an institute, p = 79: 3</title></circle>
+<text x="639.4" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="660.8" cy="114.0" r="9.0"><title>Emails in an institute, p = 83: 3</title></circle>
+<text x="660.8" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="682.2" cy="114.0" r="9.0"><title>Emails in an institute, p = 89: 3</title></circle>
+<text x="682.2" y="119.0" text-anchor="middle" class="in">3</text>
+<circle class="one" cx="703.6" cy="114.0" r="9.0"><title>Emails in an institute, p = 97: 3</title></circle>
+<text x="703.6" y="119.0" text-anchor="middle" class="in">3</text>
+<text x="0.0" y="167.0" text-anchor="start" class="b">Votes on Wikipedia</text>
+<text x="0.0" y="185.0" text-anchor="start">1,300 nodes</text>
+<circle class="one" cx="190.0" cy="170.0" r="9.0"><title>Votes on Wikipedia, p = 2: 1</title></circle>
+<text x="190.0" y="175.0" text-anchor="middle" class="in">1</text>
+<circle class="ring" cx="211.4" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 3: 0</title></circle>
+<circle class="one" cx="232.8" cy="170.0" r="9.0"><title>Votes on Wikipedia, p = 5: 1</title></circle>
+<text x="232.8" y="175.0" text-anchor="middle" class="in">1</text>
+<circle class="ring" cx="254.2" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 7: 0</title></circle>
+<circle class="ring" cx="275.6" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 11: 0</title></circle>
+<circle class="ring" cx="297.0" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 13: 0</title></circle>
+<circle class="ring" cx="318.4" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 17: 0</title></circle>
+<circle class="ring" cx="339.8" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 19: 0</title></circle>
+<circle class="ring" cx="361.2" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 23: 0</title></circle>
+<circle class="ring" cx="382.6" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 29: 0</title></circle>
+<circle class="ring" cx="404.0" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 31: 0</title></circle>
+<circle class="ring" cx="425.4" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 37: 0</title></circle>
+<circle class="ring" cx="446.8" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 41: 0</title></circle>
+<circle class="one" cx="468.2" cy="170.0" r="9.0"><title>Votes on Wikipedia, p = 43: 1</title></circle>
+<text x="468.2" y="175.0" text-anchor="middle" class="in">1</text>
+<circle class="ring" cx="489.6" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 47: 0</title></circle>
+<circle class="ring" cx="511.0" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 53: 0</title></circle>
+<circle class="ring" cx="532.4" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 59: 0</title></circle>
+<circle class="ring" cx="553.8" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 61: 0</title></circle>
+<circle class="ring" cx="575.2" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 67: 0</title></circle>
+<circle class="one" cx="596.6" cy="170.0" r="9.0"><title>Votes on Wikipedia, p = 71: 1</title></circle>
+<text x="596.6" y="175.0" text-anchor="middle" class="in">1</text>
+<circle class="ring" cx="618.0" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 73: 0</title></circle>
+<circle class="ring" cx="639.4" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 79: 0</title></circle>
+<circle class="ring" cx="660.8" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 83: 0</title></circle>
+<circle class="ring" cx="682.2" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 89: 0</title></circle>
+<circle class="ring" cx="703.6" cy="170.0" r="5.0"><title>Votes on Wikipedia, p = 97: 0</title></circle>
+<text x="0.0" y="223.0" text-anchor="start" class="b">File sharing, 8 August</text>
+<text x="0.0" y="241.0" text-anchor="start">2,068 nodes</text>
+<circle class="one" cx="190.0" cy="226.0" r="9.0"><title>File sharing, 8 August, p = 2: 1</title></circle>
+<text x="190.0" y="231.0" text-anchor="middle" class="in">1</text>
+<circle class="ring" cx="211.4" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 3: 0</title></circle>
+<circle class="ring" cx="232.8" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 5: 0</title></circle>
+<circle class="ring" cx="254.2" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 7: 0</title></circle>
+<circle class="ring" cx="275.6" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 11: 0</title></circle>
+<circle class="ring" cx="297.0" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 13: 0</title></circle>
+<circle class="ring" cx="318.4" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 17: 0</title></circle>
+<circle class="ring" cx="339.8" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 19: 0</title></circle>
+<circle class="ring" cx="361.2" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 23: 0</title></circle>
+<circle class="ring" cx="382.6" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 29: 0</title></circle>
+<circle class="ring" cx="404.0" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 31: 0</title></circle>
+<circle class="ring" cx="425.4" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 37: 0</title></circle>
+<circle class="one" cx="446.8" cy="226.0" r="9.0"><title>File sharing, 8 August, p = 41: 1</title></circle>
+<text x="446.8" y="231.0" text-anchor="middle" class="in">1</text>
+<circle class="ring" cx="468.2" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 43: 0</title></circle>
+<circle class="ring" cx="489.6" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 47: 0</title></circle>
+<circle class="ring" cx="511.0" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 53: 0</title></circle>
+<circle class="ring" cx="532.4" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 59: 0</title></circle>
+<circle class="ring" cx="553.8" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 61: 0</title></circle>
+<circle class="ring" cx="575.2" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 67: 0</title></circle>
+<circle class="ring" cx="596.6" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 71: 0</title></circle>
+<circle class="ring" cx="618.0" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 73: 0</title></circle>
+<circle class="ring" cx="639.4" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 79: 0</title></circle>
+<circle class="ring" cx="660.8" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 83: 0</title></circle>
+<circle class="ring" cx="682.2" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 89: 0</title></circle>
+<circle class="ring" cx="703.6" cy="226.0" r="5.0"><title>File sharing, 8 August, p = 97: 0</title></circle>
+<text x="0.0" y="279.0" text-anchor="start" class="b">File sharing, 4 August</text>
+<text x="0.0" y="297.0" text-anchor="start">4,317 nodes</text>
+<circle class="one" cx="190.0" cy="282.0" r="9.0"><title>File sharing, 4 August, p = 2: 2</title></circle>
+<text x="190.0" y="287.0" text-anchor="middle" class="in">2</text>
+<circle class="ring" cx="211.4" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 3: 0</title></circle>
+<circle class="one" cx="232.8" cy="282.0" r="9.0"><title>File sharing, 4 August, p = 5: 1</title></circle>
+<text x="232.8" y="287.0" text-anchor="middle" class="in">1</text>
+<circle class="one" cx="254.2" cy="282.0" r="9.0"><title>File sharing, 4 August, p = 7: 1</title></circle>
+<text x="254.2" y="287.0" text-anchor="middle" class="in">1</text>
+<circle class="ring" cx="275.6" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 11: 0</title></circle>
+<circle class="ring" cx="297.0" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 13: 0</title></circle>
+<circle class="ring" cx="318.4" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 17: 0</title></circle>
+<circle class="ring" cx="339.8" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 19: 0</title></circle>
+<circle class="one" cx="361.2" cy="282.0" r="9.0"><title>File sharing, 4 August, p = 23: 1</title></circle>
+<text x="361.2" y="287.0" text-anchor="middle" class="in">1</text>
+<circle class="ring" cx="382.6" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 29: 0</title></circle>
+<circle class="ring" cx="404.0" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 31: 0</title></circle>
+<circle class="ring" cx="425.4" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 37: 0</title></circle>
+<circle class="ring" cx="446.8" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 41: 0</title></circle>
+<circle class="ring" cx="468.2" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 43: 0</title></circle>
+<circle class="ring" cx="489.6" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 47: 0</title></circle>
+<circle class="ring" cx="511.0" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 53: 0</title></circle>
+<circle class="ring" cx="532.4" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 59: 0</title></circle>
+<circle class="ring" cx="553.8" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 61: 0</title></circle>
+<circle class="ring" cx="575.2" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 67: 0</title></circle>
+<circle class="ring" cx="596.6" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 71: 0</title></circle>
+<circle class="ring" cx="618.0" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 73: 0</title></circle>
+<circle class="ring" cx="639.4" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 79: 0</title></circle>
+<circle class="ring" cx="660.8" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 83: 0</title></circle>
+<circle class="ring" cx="682.2" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 89: 0</title></circle>
+<circle class="ring" cx="703.6" cy="282.0" r="5.0"><title>File sharing, 4 August, p = 97: 0</title></circle>
+</svg>

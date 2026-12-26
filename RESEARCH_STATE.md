@@ -174,6 +174,15 @@ Report: `reports/university-questions-2026-12-26.md`. Exams and exercise sheets 
 * **EXP-007:** projective ideals of $\mathbb Z/n$, $n\le400$; semisimple rings of order $\le99$ against OEIS A038538, and of order 81 and 1008; $K_2(\mathbb F_p)$ from Matsumoto's presentation, 46 primes; tangent idempotents at 361 rational points. 0 failures.
 * **Gaps:** self-review only, nothing in Lean; Matsumoto's theorem and the hairy ball theorem are used without a checked pinpoint. No written exam on algebraic K-theory alone was found.
 
+## Laboratory in Rust (2026-12-26)
+
+`lab/`: five simulations, protocol committed before the runs (`lab/PROTOCOL.md`), results and charts in `lab/README.md`. No new theorem; no status changes.
+* **EXP-008:** random networks follow the Cohen–Lenstra law when dense. Prediction missed at edge probability 0.1 with 60 nodes (up to 7.0 standard errors); a follow-up with 120 nodes agrees with the law. Very sparse networks do not follow it.
+* **EXP-009:** prediction **wrong**. For email-Eu-core, $K\cong\mathbb Z^3\oplus$ finite, by three explicit relations caused by self-addressed emails; without them, and in randomized copies, it looks random. The other three networks are compatible with chance.
+* **EXP-010:** 13.2% of the spectra of $2\times2$ networks with entries up to 40 contain at least two groups.
+* **EXP-011:** $K_0(\mathbb F_2[C_\ell])\cong\mathbb Z^2$ for 37.39% of the primes below $10^7$; Artin's constant is 37.40%.
+* **EXP-012:** mean number of semisimple rings of order at most $10^7$: 2.4938, limit 2.4996.
+
 ## Next action
 
 The proof and formalization plan is closed. Next phase: research question (a) of the self-critique (certified ordered $K_0$ of finite-dimensional $\mathbb F_q$-algebras, starting with $\mathbb F_p[G]$ for small non-abelian $G$). A human referee remains welcome but is not required to continue.

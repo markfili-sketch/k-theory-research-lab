@@ -27,6 +27,7 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 | `assets/logo/` | lab logo (wordmark and mark, light/dark SVG); the mark is the lattice $\mathbb{N}\times\mathbb{N}$ with the diagonals $(a,b)\sim(a+c,b+c)$ of the Grothendieck completion |
 | `literature/` | `references.bib` (verified entries only) and `search-log.md` |
 | `computations/` | reproducible experiments (exact arithmetic) |
+| `lab/` | simulations in Rust with charts: random and real networks, spectra, group algebras, semisimple rings (EXP-008 to EXP-012) |
 | `simulator/` | interactive pictures of $K_0$ for a general audience (Rust, runs in the browser) |
 | `tests/` | unit tests for the computations |
 | `formalization/lean/` | Lean 4 + Mathlib formalization |
@@ -68,7 +69,7 @@ Statuses are generated from `research/results.json` (single source; checked in C
 
 Worked example $A=F\times M_2(F)$: $\theta:K_0(A)\cong\mathbb Z^2$ with $\theta[F\times0]=(1,0)$, $\theta[0\times F^2_{\mathrm{col}}]=(0,1)$, $\theta[A]=(1,2)$, compiled in `KTheoryLab/Examples.lean` and recomputed in EXP-004, together with the positive cone `thetaFM2_cone` (image of $V(A)$ is $\mathbb N^2$).
 
-Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods; modular case $p\mid n$ with `--modular`), EXP-003 ($SL_n=E_n$), EXP-004 ($\theta$ on $K_0(F\times M_2(F))$ over $\mathbb F_p$), EXP-005 (all of these recomputed with PARI/GP and GAP, and class numbers against OEIS; report `reports/external-checks-2026-12-22.md`, which also compares the Lean work with other public formalizations), EXP-006 (forwarded copies and $K_0$ for two networks with the same spectrum, THM-024), EXP-007 (answers to university exam questions). Exam papers and exercise sheets compared with these results: `reports/university-questions-2026-12-26.md`. Survey draft: `papers/k0-foundations/main.tex` (its status table is generated from the registry). Limitation: no proof has had a human referee; all reviews are AI reviews (see `00-conventions.md`).
+Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods; modular case $p\mid n$ with `--modular`), EXP-003 ($SL_n=E_n$), EXP-004 ($\theta$ on $K_0(F\times M_2(F))$ over $\mathbb F_p$), EXP-005 (all of these recomputed with PARI/GP and GAP, and class numbers against OEIS; report `reports/external-checks-2026-12-22.md`, which also compares the Lean work with other public formalizations), EXP-006 (forwarded copies and $K_0$ for two networks with the same spectrum, THM-024), EXP-007 (answers to university exam questions), EXP-008 to EXP-012 (Rust simulations with charts, `lab/README.md`). Exam papers and exercise sheets compared with these results: `reports/university-questions-2026-12-26.md`. Survey draft: `papers/k0-foundations/main.tex` (its status table is generated from the registry). Limitation: no proof has had a human referee; all reviews are AI reviews (see `00-conventions.md`).
 
 ## Reproduce
 
@@ -80,6 +81,7 @@ python3 computations/exp003_sl_elementary/exp003.py
 python3 computations/exp006_forwarding/exp006.py
 python3 computations/exp007_university/exp007.py
 python3 computations/exp005_external/exp005.py   # needs PARI/GP and GAP
+(cd lab && ./get-data.sh && cargo run --release)   # results and charts of EXP-008 to EXP-012
 (cd simulator && cargo run)   # writes simulator/dist/k0-simulator.html
 cd formalization/lean && lake exe cache get && lake build KTheoryLab.AxiomCheck
 ```

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="k0" viewBox="-20 -12 760 396" role="img" aria-label="Fino a 40 legami per coppia, il 13% degli spettri nasconde almeno due gruppi diversi. Tutte le reti con due nodi, divise per spettro. K₀ separa ciò che lo spettro unisce" style="background:var(--k-bg)">
+<style>.k0{--k-bg:#fff;--k-ink:#1b1f3b;--k-soft:#555a78;--k-line:#d5d8e6;--k-one:#009096;--k-two:#c2571a;font-family:Inter,system-ui,sans-serif;font-size:14px}@media(prefers-color-scheme:dark){.k0{--k-bg:#14162b;--k-ink:#eceef7;--k-soft:#aeb3cd;--k-line:#3b4068;--k-one:#12a5a8;--k-two:#e0783a}}.k0 text{fill:var(--k-soft)}.k0 .b{fill:var(--k-ink);font-weight:600}.k0 .one{fill:var(--k-one)}.k0 .two{fill:var(--k-two)}.k0 .grid{stroke:var(--k-line);stroke-width:1}.k0 .ref{stroke:var(--k-soft);stroke-width:1.5;stroke-dasharray:6 4}.k0 .line{fill:none;stroke:var(--k-one);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.k0 .dot{fill:var(--k-one);stroke:var(--k-bg);stroke-width:2}.k0 .hit{fill:transparent}.k0 .ring{fill:var(--k-bg);stroke:var(--k-line);stroke-width:1}.k0 .mark{stroke:var(--k-two);stroke-width:3}</style>
+<text x="0.0" y="18.0" text-anchor="start" class="b">Fino a 40 legami per coppia, il 13% degli spettri nasconde almeno due gruppi diversi</text>
+<text x="0.0" y="40.0" text-anchor="start">Tutte le reti con due nodi, divise per spettro. K₀ separa ciò che lo spettro unisce</text>
+<line class="grid" x1="52.0" y1="324.0" x2="696.0" y2="324.0"/>
+<text x="42.0" y="329.0" text-anchor="end">0%</text>
+<line class="grid" x1="52.0" y1="264.0" x2="696.0" y2="264.0"/>
+<text x="42.0" y="269.0" text-anchor="end">5%</text>
+<line class="grid" x1="52.0" y1="204.0" x2="696.0" y2="204.0"/>
+<text x="42.0" y="209.0" text-anchor="end">10%</text>
+<line class="grid" x1="52.0" y1="144.0" x2="696.0" y2="144.0"/>
+<text x="42.0" y="149.0" text-anchor="end">15%</text>
+<line class="grid" x1="52.0" y1="84.0" x2="696.0" y2="84.0"/>
+<text x="42.0" y="89.0" text-anchor="end">20%</text>
+<text x="52.0" y="346.0" text-anchor="middle">0</text>
+<text x="213.0" y="346.0" text-anchor="middle">10</text>
+<text x="374.0" y="346.0" text-anchor="middle">20</text>
+<text x="535.0" y="346.0" text-anchor="middle">30</text>
+<text x="696.0" y="346.0" text-anchor="middle">40</text>
+<text x="374.0" y="370.0" text-anchor="middle">massimo numero di legami tra due nodi</text>
+<path class="line" d="M68.1 324.0L84.2 324.0L100.3 300.0L116.4 267.4L132.5 243.6L148.6 239.8L164.7 229.2L180.8 225.7L196.9 210.6L213.0 203.5L229.1 206.2L245.2 202.2L261.3 192.3L277.4 198.4L293.5 192.9L309.6 184.4L325.7 187.7L341.8 189.5L357.9 187.4L374.0 189.0L390.1 182.5L406.2 181.8L422.3 183.1L438.4 181.6L454.5 177.6L470.6 179.9L486.7 176.7L502.8 173.8L518.9 176.1L535.0 175.8L551.1 175.8L567.2 174.5L583.3 172.4L599.4 171.6L615.5 171.0L631.6 167.4L647.7 168.1L663.8 170.9L679.9 169.2L696.0 166.1"/>
+<circle class="hit" cx="68.1" cy="324.0" r="8.0"><title>1: 0,0%</title></circle>
+<circle class="hit" cx="84.2" cy="324.0" r="8.0"><title>2: 0,0%</title></circle>
+<circle class="hit" cx="100.3" cy="300.0" r="8.0"><title>3: 2,0%</title></circle>
+<circle class="hit" cx="116.4" cy="267.4" r="8.0"><title>4: 4,7%</title></circle>
+<circle class="hit" cx="132.5" cy="243.6" r="8.0"><title>5: 6,7%</title></circle>
+<circle class="hit" cx="148.6" cy="239.8" r="8.0"><title>6: 7,0%</title></circle>
+<circle class="hit" cx="164.7" cy="229.2" r="8.0"><title>7: 7,9%</title></circle>
+<circle class="hit" cx="180.8" cy="225.7" r="8.0"><title>8: 8,2%</title></circle>
+<circle class="hit" cx="196.9" cy="210.6" r="8.0"><title>9: 9,4%</title></circle>
+<circle class="hit" cx="213.0" cy="203.5" r="8.0"><title>10: 10,0%</title></circle>
+<circle class="hit" cx="229.1" cy="206.2" r="8.0"><title>11: 9,8%</title></circle>
+<circle class="hit" cx="245.2" cy="202.2" r="8.0"><title>12: 10,1%</title></circle>
+<circle class="hit" cx="261.3" cy="192.3" r="8.0"><title>13: 11,0%</title></circle>
+<circle class="hit" cx="277.4" cy="198.4" r="8.0"><title>14: 10,5%</title></circle>
+<circle class="hit" cx="293.5" cy="192.9" r="8.0"><title>15: 10,9%</title></circle>
+<circle class="hit" cx="309.6" cy="184.4" r="8.0"><title>16: 11,6%</title></circle>
+<circle class="hit" cx="325.7" cy="187.7" r="8.0"><title>17: 11,4%</title></circle>
+<circle class="hit" cx="341.8" cy="189.5" r="8.0"><title>18: 11,2%</title></circle>
+<circle class="hit" cx="357.9" cy="187.4" r="8.0"><title>19: 11,4%</title></circle>
+<circle class="hit" cx="374.0" cy="189.0" r="8.0"><title>20: 11,3%</title></circle>
+<circle class="hit" cx="390.1" cy="182.5" r="8.0"><title>21: 11,8%</title></circle>
+<circle class="hit" cx="406.2" cy="181.8" r="8.0"><title>22: 11,9%</title></circle>
+<circle class="hit" cx="422.3" cy="183.1" r="8.0"><title>23: 11,7%</title></circle>
+<circle class="hit" cx="438.4" cy="181.6" r="8.0"><title>24: 11,9%</title></circle>
+<circle class="hit" cx="454.5" cy="177.6" r="8.0"><title>25: 12,2%</title></circle>
+<circle class="hit" cx="470.6" cy="179.9" r="8.0"><title>26: 12,0%</title></circle>
+<circle class="hit" cx="486.7" cy="176.7" r="8.0"><title>27: 12,3%</title></circle>
+<circle class="hit" cx="502.8" cy="173.8" r="8.0"><title>28: 12,5%</title></circle>
+<circle class="hit" cx="518.9" cy="176.1" r="8.0"><title>29: 12,3%</title></circle>
+<circle class="hit" cx="535.0" cy="175.8" r="8.0"><title>30: 12,4%</title></circle>
+<circle class="hit" cx="551.1" cy="175.8" r="8.0"><title>31: 12,4%</title></circle>
+<circle class="hit" cx="567.2" cy="174.5" r="8.0"><title>32: 12,5%</title></circle>
+<circle class="hit" cx="583.3" cy="172.4" r="8.0"><title>33: 12,6%</title></circle>
+<circle class="hit" cx="599.4" cy="171.6" r="8.0"><title>34: 12,7%</title></circle>
+<circle class="hit" cx="615.5" cy="171.0" r="8.0"><title>35: 12,8%</title></circle>
+<circle class="hit" cx="631.6" cy="167.4" r="8.0"><title>36: 13,1%</title></circle>
+<circle class="hit" cx="647.7" cy="168.1" r="8.0"><title>37: 13,0%</title></circle>
+<circle class="hit" cx="663.8" cy="170.9" r="8.0"><title>38: 12,8%</title></circle>
+<circle class="hit" cx="679.9" cy="169.2" r="8.0"><title>39: 12,9%</title></circle>
+<circle class="hit" cx="696.0" cy="166.1" r="8.0"><title>40: 13,2%</title></circle>
+<circle class="dot" cx="696.0" cy="166.1" r="5.0"><title>13,2%</title></circle>
+<text x="696.0" y="192.1" text-anchor="end" class="b">13,2%</text>
+</svg>

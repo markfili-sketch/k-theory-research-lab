@@ -53,3 +53,10 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 |---|---|---|---|---|
 | 19 | web search in English, German and Russian: algebraic K-theory exercise sheet; K-theory exam; qualifying exam with projective modules; `Übungsblatt algebraische K-Theorie`; `К-теория экзамен группа Гротендика`; Cambridge Part III K-theory paper | documents listed with links in `reports/university-questions-2026-12-26.md` | text through an extraction tool | selection, not a survey; no licence seen in the documents, so nothing is copied |
 | 20 | oeis.org A038538 | number of semisimple rings with $n$ elements, terms 1 to 99 | page through an extraction tool; all 99 terms recomputed in EXP-007 | - |
+
+## 2026-12-26 — random cokernels and public networks (EXP-008, EXP-009)
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 21 | `Wood "Random integral matrices and the Cohen-Lenstra measure" cokernel` → arXiv 1504.04391 | REF-015, Theorem 1.2 and Corollary 3.4: limit law of the cokernel of random integral matrices with independent balanced entries | text through an extraction tool | proof not read |
+| 22 | snap.stanford.edu: email-Eu-core, wiki-Vote, p2p-Gnutella04, p2p-Gnutella08 | edge lists; description of email-Eu-core (an edge means at least one email sent) | files downloaded, checksums in `lab/get-data.sh` | no licence seen on the pages, so the files are not stored here |

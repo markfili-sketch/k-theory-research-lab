@@ -10,3 +10,5 @@ formalization/lean/.lake/
 *.synctex.gz
 simulator/target/
 simulator/dist/
+lab/target/
+lab/data/

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="k0" viewBox="-20 -12 760 376" role="img" aria-label="Le reti casuali dense seguono una sola legge, quelle molto rade no. Quota di reti per numero di generatori della parte 2 di K₀ (60 nodi, 20.000 reti per tipo)" style="background:var(--k-bg)">
+<style>.k0{--k-bg:#fff;--k-ink:#1b1f3b;--k-soft:#555a78;--k-line:#d5d8e6;--k-one:#009096;--k-two:#c2571a;font-family:Inter,system-ui,sans-serif;font-size:14px}@media(prefers-color-scheme:dark){.k0{--k-bg:#14162b;--k-ink:#eceef7;--k-soft:#aeb3cd;--k-line:#3b4068;--k-one:#12a5a8;--k-two:#e0783a}}.k0 text{fill:var(--k-soft)}.k0 .b{fill:var(--k-ink);font-weight:600}.k0 .one{fill:var(--k-one)}.k0 .two{fill:var(--k-two)}.k0 .grid{stroke:var(--k-line);stroke-width:1}.k0 .ref{stroke:var(--k-soft);stroke-width:1.5;stroke-dasharray:6 4}.k0 .line{fill:none;stroke:var(--k-one);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.k0 .dot{fill:var(--k-one);stroke:var(--k-bg);stroke-width:2}.k0 .hit{fill:transparent}.k0 .ring{fill:var(--k-bg);stroke:var(--k-line);stroke-width:1}.k0 .mark{stroke:var(--k-two);stroke-width:3}</style>
+<text x="0.0" y="18.0" text-anchor="start" class="b">Le reti casuali dense seguono una sola legge, quelle molto rade no</text>
+<text x="0.0" y="40.0" text-anchor="start">Quota di reti per numero di generatori della parte 2 di K₀ (60 nodi, 20.000 reti per tipo)</text>
+<path class="one" d="M0.0 74.0v-8.0q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v8.0z"><title></title></path>
+<text x="22.0" y="73.0" text-anchor="start">simulate</text>
+<line class="mark" x1="118.0" y1="68.0" x2="140.0" y2="68.0"/>
+<text x="148.0" y="73.0" text-anchor="start">legge di Cohen–Lenstra</text>
+<text x="0.0" y="104.0" text-anchor="start" class="b">arco con probabilità 1/2</text>
+<line class="grid" x1="0.0" y1="304.0" x2="226.7" y2="304.0"/>
+<path class="one" d="M16.3 304.0v-60.9q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v60.9z"><title>0: 28,4% simulate, 28,9% legge</title></path>
+<line class="mark" x1="11.3" y1="238.0" x2="45.3" y2="238.0"/>
+<text x="28.3" y="229.0" text-anchor="middle" class="b">28,4%</text>
+<text x="28.3" y="325.0" text-anchor="middle">0</text>
+<path class="one" d="M73.0 304.0v-128.9q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v128.9z"><title>1: 58,2% simulate, 57,8% legge</title></path>
+<line class="mark" x1="68.0" y1="172.0" x2="102.0" y2="172.0"/>
+<text x="85.0" y="162.1" text-anchor="middle" class="b">58,2%</text>
+<text x="85.0" y="325.0" text-anchor="middle">1</text>
+<path class="one" d="M129.7 304.0v-25.4q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v25.4z"><title>2: 12,9% simulate, 12,8% legge</title></path>
+<line class="mark" x1="124.7" y1="274.7" x2="158.7" y2="274.7"/>
+<text x="141.7" y="265.6" text-anchor="middle" class="b">12,9%</text>
+<text x="141.7" y="325.0" text-anchor="middle">2</text>
+<path class="one" d="M186.3 304.0v0.0q0 -1.3 1.3 -1.3h21.4q1.3 0 1.3 1.3v0.0z"><title>3: 0,6% simulate, 0,5% legge</title></path>
+<line class="mark" x1="181.3" y1="302.8" x2="215.3" y2="302.8"/>
+<text x="198.3" y="293.7" text-anchor="middle" class="b">0,6%</text>
+<text x="198.3" y="325.0" text-anchor="middle">3</text>
+<text x="246.7" y="104.0" text-anchor="start" class="b">arco con probabilità 1/10</text>
+<line class="grid" x1="246.7" y1="304.0" x2="473.3" y2="304.0"/>
+<path class="one" d="M263.0 304.0v-60.0q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v60.0z"><title>0: 28,0% simulate, 28,9% legge</title></path>
+<line class="mark" x1="258.0" y1="238.0" x2="292.0" y2="238.0"/>
+<text x="275.0" y="229.0" text-anchor="middle" class="b">28,0%</text>
+<text x="275.0" y="325.0" text-anchor="middle">0</text>
+<path class="one" d="M319.7 304.0v-129.0q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v129.0z"><title>1: 58,2% simulate, 57,8% legge</title></path>
+<line class="mark" x1="314.7" y1="172.0" x2="348.7" y2="172.0"/>
+<text x="331.7" y="162.0" text-anchor="middle" class="b">58,2%</text>
+<text x="331.7" y="325.0" text-anchor="middle">1</text>
+<path class="one" d="M376.3 304.0v-26.3q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v26.3z"><title>2: 13,2% simulate, 12,8% legge</title></path>
+<line class="mark" x1="371.3" y1="274.7" x2="405.3" y2="274.7"/>
+<text x="388.3" y="264.7" text-anchor="middle" class="b">13,2%</text>
+<text x="388.3" y="325.0" text-anchor="middle">2</text>
+<path class="one" d="M433.0 304.0v0.0q0 -1.2 1.2 -1.2h21.6q1.2 0 1.2 1.2v0.0z"><title>3: 0,5% simulate, 0,5% legge</title></path>
+<line class="mark" x1="428.0" y1="302.8" x2="462.0" y2="302.8"/>
+<text x="445.0" y="293.8" text-anchor="middle" class="b">0,5%</text>
+<text x="445.0" y="325.0" text-anchor="middle">3</text>
+<text x="493.3" y="104.0" text-anchor="start" class="b">2 archi per nodo in media</text>
+<line class="grid" x1="493.3" y1="304.0" x2="720.0" y2="304.0"/>
+<path class="one" d="M509.7 304.0v-18.9q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v18.9z"><title>0: 10,0% simulate, 28,9% legge</title></path>
+<line class="mark" x1="504.7" y1="238.0" x2="538.7" y2="238.0"/>
+<text x="521.7" y="229.0" text-anchor="middle" class="b">10,0%</text>
+<text x="521.7" y="325.0" text-anchor="middle">0</text>
+<path class="one" d="M566.3 304.0v-92.4q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v92.4z"><title>1: 42,2% simulate, 57,8% legge</title></path>
+<line class="mark" x1="561.3" y1="172.0" x2="595.3" y2="172.0"/>
+<text x="578.3" y="163.0" text-anchor="middle" class="b">42,2%</text>
+<text x="578.3" y="325.0" text-anchor="middle">1</text>
+<path class="one" d="M623.0 304.0v-74.5q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v74.5z"><title>2: 34,3% simulate, 12,8% legge</title></path>
+<line class="mark" x1="618.0" y1="274.7" x2="652.0" y2="274.7"/>
+<text x="635.0" y="216.5" text-anchor="middle" class="b">34,3%</text>
+<text x="635.0" y="325.0" text-anchor="middle">2</text>
+<path class="one" d="M679.7 304.0v-21.9q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v21.9z"><title>3: 11,3% simulate, 0,5% legge</title></path>
+<line class="mark" x1="674.7" y1="302.8" x2="708.7" y2="302.8"/>
+<text x="691.7" y="269.1" text-anchor="middle" class="b">11,3%</text>
+<text x="691.7" y="325.0" text-anchor="middle">3</text>
+<text x="360.0" y="350.0" text-anchor="middle">generatori necessari</text>
+</svg>

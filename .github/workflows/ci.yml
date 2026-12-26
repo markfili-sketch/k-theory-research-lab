@@ -45,6 +45,20 @@ jobs:
         with:
           name: k0-simulator
           path: simulator/dist/k0-simulator.html
+  lab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --release --all-targets -- -D warnings
+      - run: cargo test --release
+      - run: cargo run --release
+      - name: The stored results and charts are the ones computed now
+        run: git diff --exit-code -- results charts
   lean:
     runs-on: ubuntu-latest
     defaults:

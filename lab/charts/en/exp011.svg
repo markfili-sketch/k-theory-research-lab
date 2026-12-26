@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="k0" viewBox="-20 -12 760 396" role="img" aria-label="K₀ is as small as possible for 37.4% of the primes. Share of primes ℓ up to the given bound with K₀(𝔽₂[ℤ/ℓ]) ≅ ℤ²" style="background:var(--k-bg)">
+<style>.k0{--k-bg:#fff;--k-ink:#1b1f3b;--k-soft:#555a78;--k-line:#d5d8e6;--k-one:#009096;--k-two:#c2571a;font-family:Inter,system-ui,sans-serif;font-size:14px}@media(prefers-color-scheme:dark){.k0{--k-bg:#14162b;--k-ink:#eceef7;--k-soft:#aeb3cd;--k-line:#3b4068;--k-one:#12a5a8;--k-two:#e0783a}}.k0 text{fill:var(--k-soft)}.k0 .b{fill:var(--k-ink);font-weight:600}.k0 .one{fill:var(--k-one)}.k0 .two{fill:var(--k-two)}.k0 .grid{stroke:var(--k-line);stroke-width:1}.k0 .ref{stroke:var(--k-soft);stroke-width:1.5;stroke-dasharray:6 4}.k0 .line{fill:none;stroke:var(--k-one);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.k0 .dot{fill:var(--k-one);stroke:var(--k-bg);stroke-width:2}.k0 .hit{fill:transparent}.k0 .ring{fill:var(--k-bg);stroke:var(--k-line);stroke-width:1}.k0 .mark{stroke:var(--k-two);stroke-width:3}</style>
+<text x="0.0" y="18.0" text-anchor="start" class="b">K₀ is as small as possible for 37.4% of the primes</text>
+<text x="0.0" y="40.0" text-anchor="start">Share of primes ℓ up to the given bound with K₀(𝔽₂[ℤ/ℓ]) ≅ ℤ²</text>
+<line class="grid" x1="52.0" y1="324.0" x2="696.0" y2="324.0"/>
+<text x="42.0" y="329.0" text-anchor="end">30%</text>
+<line class="grid" x1="52.0" y1="276.0" x2="696.0" y2="276.0"/>
+<text x="42.0" y="281.0" text-anchor="end">35%</text>
+<line class="grid" x1="52.0" y1="228.0" x2="696.0" y2="228.0"/>
+<text x="42.0" y="233.0" text-anchor="end">40%</text>
+<line class="grid" x1="52.0" y1="180.0" x2="696.0" y2="180.0"/>
+<text x="42.0" y="185.0" text-anchor="end">45%</text>
+<line class="grid" x1="52.0" y1="132.0" x2="696.0" y2="132.0"/>
+<text x="42.0" y="137.0" text-anchor="end">50%</text>
+<line class="grid" x1="52.0" y1="84.0" x2="696.0" y2="84.0"/>
+<text x="42.0" y="89.0" text-anchor="end">55%</text>
+<text x="52.0" y="346.0" text-anchor="middle">100</text>
+<text x="180.8" y="346.0" text-anchor="middle">1,000</text>
+<text x="309.6" y="346.0" text-anchor="middle">10,000</text>
+<text x="438.4" y="346.0" text-anchor="middle">100,000</text>
+<text x="567.2" y="346.0" text-anchor="middle">1,000,000</text>
+<text x="716.0" y="346.0" text-anchor="end">10,000,000</text>
+<text x="374.0" y="370.0" text-anchor="middle">primes up to</text>
+<line class="ref" x1="52.0" y1="253.0" x2="696.0" y2="253.0"/>
+<text x="58.0" y="273.0" text-anchor="start">Artin's constant 37.40%</text>
+<path class="line" d="M52.0 132.0L66.7 164.0L78.3 158.7L90.8 142.7L103.3 168.9L117.1 213.2L129.5 213.0L142.0 223.9L155.0 212.7L168.3 215.5L180.8 226.9L195.5 237.1L207.1 243.4L219.6 240.1L232.1 239.5L245.9 243.8L258.3 237.8L270.8 245.5L283.8 248.2L297.1 242.7L309.6 244.6L324.3 248.1L335.9 251.9L348.4 255.3L360.9 254.9L374.7 255.0L387.1 253.3L399.6 252.3L412.6 253.6L425.9 253.3L438.4 251.4L453.1 251.9L464.7 253.5L477.2 254.0L489.7 253.5L503.5 254.2L515.9 253.6L528.4 253.1L541.4 252.8L554.7 252.8L567.2 253.2L581.9 252.3L593.5 252.0L606.0 252.7L618.5 252.5L632.3 252.7L644.7 252.7L657.2 252.4L670.2 252.7L683.5 252.9L696.0 253.0"/>
+<circle class="hit" cx="52.0" cy="132.0" r="8.0"><title>100: 50.00%</title></circle>
+<circle class="hit" cx="66.7" cy="164.0" r="8.0"><title>130: 46.67%</title></circle>
+<circle class="hit" cx="78.3" cy="158.7" r="8.0"><title>160: 47.22%</title></circle>
+<circle class="hit" cx="90.8" cy="142.7" r="8.0"><title>200: 48.89%</title></circle>
+<circle class="hit" cx="103.3" cy="168.9" r="8.0"><title>250: 46.15%</title></circle>
+<circle class="hit" cx="117.1" cy="213.2" r="8.0"><title>320: 41.54%</title></circle>
+<circle class="hit" cx="129.5" cy="213.0" r="8.0"><title>400: 41.56%</title></circle>
+<circle class="hit" cx="142.0" cy="223.9" r="8.0"><title>500: 40.43%</title></circle>
+<circle class="hit" cx="155.0" cy="212.7" r="8.0"><title>630: 41.59%</title></circle>
+<circle class="hit" cx="168.3" cy="215.5" r="8.0"><title>800: 41.30%</title></circle>
+<circle class="hit" cx="180.8" cy="226.9" r="8.0"><title>1,000: 40.12%</title></circle>
+<circle class="hit" cx="195.5" cy="237.1" r="8.0"><title>1,300: 39.05%</title></circle>
+<circle class="hit" cx="207.1" cy="243.4" r="8.0"><title>1,600: 38.40%</title></circle>
+<circle class="hit" cx="219.6" cy="240.1" r="8.0"><title>2,000: 38.74%</title></circle>
+<circle class="hit" cx="232.1" cy="239.5" r="8.0"><title>2,500: 38.80%</title></circle>
+<circle class="hit" cx="245.9" cy="243.8" r="8.0"><title>3,200: 38.36%</title></circle>
+<circle class="hit" cx="258.3" cy="237.8" r="8.0"><title>4,000: 38.98%</title></circle>
+<circle class="hit" cx="270.8" cy="245.5" r="8.0"><title>5,000: 38.17%</title></circle>
+<circle class="hit" cx="283.8" cy="248.2" r="8.0"><title>6,300: 37.90%</title></circle>
+<circle class="hit" cx="297.1" cy="242.7" r="8.0"><title>8,000: 38.47%</title></circle>
+<circle class="hit" cx="309.6" cy="244.6" r="8.0"><title>10,000: 38.27%</title></circle>
+<circle class="hit" cx="324.3" cy="248.1" r="8.0"><title>13,000: 37.90%</title></circle>
+<circle class="hit" cx="335.9" cy="251.9" r="8.0"><title>16,000: 37.51%</title></circle>
+<circle class="hit" cx="348.4" cy="255.3" r="8.0"><title>20,000: 37.15%</title></circle>
+<circle class="hit" cx="360.9" cy="254.9" r="8.0"><title>25,000: 37.20%</title></circle>
+<circle class="hit" cx="374.7" cy="255.0" r="8.0"><title>32,000: 37.19%</title></circle>
+<circle class="hit" cx="387.1" cy="253.3" r="8.0"><title>40,000: 37.36%</title></circle>
+<circle class="hit" cx="399.6" cy="252.3" r="8.0"><title>50,000: 37.47%</title></circle>
+<circle class="hit" cx="412.6" cy="253.6" r="8.0"><title>63,000: 37.33%</title></circle>
+<circle class="hit" cx="425.9" cy="253.3" r="8.0"><title>80,000: 37.37%</title></circle>
+<circle class="hit" cx="438.4" cy="251.4" r="8.0"><title>100,000: 37.57%</title></circle>
+<circle class="hit" cx="453.1" cy="251.9" r="8.0"><title>130,000: 37.51%</title></circle>
+<circle class="hit" cx="464.7" cy="253.5" r="8.0"><title>160,000: 37.35%</title></circle>
+<circle class="hit" cx="477.2" cy="254.0" r="8.0"><title>200,000: 37.30%</title></circle>
+<circle class="hit" cx="489.7" cy="253.5" r="8.0"><title>250,000: 37.34%</title></circle>
+<circle class="hit" cx="503.5" cy="254.2" r="8.0"><title>320,000: 37.27%</title></circle>
+<circle class="hit" cx="515.9" cy="253.6" r="8.0"><title>400,000: 37.34%</title></circle>
+<circle class="hit" cx="528.4" cy="253.1" r="8.0"><title>500,000: 37.38%</title></circle>
+<circle class="hit" cx="541.4" cy="252.8" r="8.0"><title>630,000: 37.41%</title></circle>
+<circle class="hit" cx="554.7" cy="252.8" r="8.0"><title>800,000: 37.41%</title></circle>
+<circle class="hit" cx="567.2" cy="253.2" r="8.0"><title>1,000,000: 37.38%</title></circle>
+<circle class="hit" cx="581.9" cy="252.3" r="8.0"><title>1,300,000: 37.47%</title></circle>
+<circle class="hit" cx="593.5" cy="252.0" r="8.0"><title>1,600,000: 37.50%</title></circle>
+<circle class="hit" cx="606.0" cy="252.7" r="8.0"><title>2,000,000: 37.43%</title></circle>
+<circle class="hit" cx="618.5" cy="252.5" r="8.0"><title>2,500,000: 37.45%</title></circle>
+<circle class="hit" cx="632.3" cy="252.7" r="8.0"><title>3,200,000: 37.42%</title></circle>
+<circle class="hit" cx="644.7" cy="252.7" r="8.0"><title>4,000,000: 37.43%</title></circle>
+<circle class="hit" cx="657.2" cy="252.4" r="8.0"><title>5,000,000: 37.46%</title></circle>
+<circle class="hit" cx="670.2" cy="252.7" r="8.0"><title>6,300,000: 37.43%</title></circle>
+<circle class="hit" cx="683.5" cy="252.9" r="8.0"><title>8,000,000: 37.41%</title></circle>
+<circle class="hit" cx="696.0" cy="253.0" r="8.0"><title>10,000,000: 37.39%</title></circle>
+<circle class="dot" cx="696.0" cy="253.0" r="5.0"><title>37.39%</title></circle>
+<text x="696.0" y="279.0" text-anchor="end" class="b">37.39%</text>
+</svg>
