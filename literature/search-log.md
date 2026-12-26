@@ -61,9 +61,16 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 | 21 | `Wood "Random integral matrices and the Cohen-Lenstra measure" cokernel` → arXiv 1504.04391 | REF-015, Theorem 1.2 and Corollary 3.4: limit law of the cokernel of random integral matrices with independent balanced entries | text through an extraction tool | proof not read |
 | 22 | snap.stanford.edu: email-Eu-core, wiki-Vote, p2p-Gnutella04, p2p-Gnutella08 | edge lists; description of email-Eu-core (an edge means at least one email sent) | files downloaded, checksums in `lab/get-data.sh` | no licence seen on the pages, so the files are not stored here |
 
+## 2026-12-26 — which parts of higher K-theory already exist in Lean (THM-029, THM-030)
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 23 | Weibel, Ch. III PDF, search for dual numbers, nilpotent and radical ideals | III Lemma 2.4 ($K_1(R,I)=1+I$, $R$ commutative, $I$ radical), Ex. 2.7 (splitting) | first 100000 characters of the text through an extraction tool | rest of the chapter not searched |
+| 24 | clones of TauCetiProject/TauCeti (6b49947, 2026-12-25) and kangxyz/quillen-k-theory (c561118, 2026-10-29); text search in Mathlib v4.37.1; GitHub code search `StableRange`, `HasStableRange`, `DualNumber K1` | Tau Ceti: $K_1$, Bass stable range and stability, Steinberg group, $K_2$, Matsumoto, $K_2(\mathbb Z)$, $K_2(\mathbb Q)$. quillen-k-theory: Q-, S- and plus constructions, $K_2$ of finite fields. google-deepmind/formal-papers: stable range. Closest to THM-029: Tau Ceti computes $K_1(k[\varepsilon])/K_1(k)\cong k$ for a field $k$ (`Pullback/Cokernel.lean`) | sources searched and partly read, nothing compiled | THM-029 for a general commutative ring and THM-030 were not found; a text search does not prove absence |
+
 ## 2026-12-26 — sources of THM-024, unweighted and weighted
 
 | # | Query / URL | Found | Access | Limits |
 |---|---|---|---|---|
-| 23 | arXiv math/0412243 (REF-013), read again | Lemma 4.3: confluence for the graph monoid of a row-finite graph. Remark 6.7, third case: for a finite cofinal graph in which every simple loop has an exit, $M_E\setminus\{0\}$ is a group | text through an extraction tool | Remark 6.7 is a sketch that cites another paper, not read; THM-024 has its own proof |
-| 24 | arXiv 2112.09218 (REF-016) | Definition 2.7 and Lemma 3.1: confluence for monoids of weighted graphs; the proof refers to REF-013 for the unweighted case | text through an extraction tool | proof not read in full |
+| 25 | arXiv math/0412243 (REF-013), read again | Lemma 4.3: confluence for the graph monoid of a row-finite graph. Remark 6.7, third case: for a finite cofinal graph in which every simple loop has an exit, $M_E\setminus\{0\}$ is a group | text through an extraction tool | Remark 6.7 is a sketch that cites another paper, not read; THM-024 has its own proof |
+| 26 | arXiv 2112.09218 (REF-016) | Definition 2.7 and Lemma 3.1: confluence for monoids of weighted graphs; the proof refers to REF-013 for the unweighted case | text through an extraction tool | proof not read in full |

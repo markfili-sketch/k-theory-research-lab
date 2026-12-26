@@ -358,6 +358,26 @@
    "lean": [],
    "lean_note": "none",
    "file": "research/algebraic/THM-025-028-from-university-questions.md"
+  },
+  {
+   "id": "THM-029",
+   "statement": "$K_1(S[\\varepsilon])\\cong K_1(S)\\oplus S$ for a commutative ring $S$, $\\varepsilon^2=0$",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": ["K1.dualEquiv", "K1.map_cls", "K1.map_id", "K1.map_comp", "K1.det_map", "K1.cls_unip", "K1.dualEquiv_fst", "K1.dualEquiv_ofUnits"],
+   "lean_note": "compiled, with functoriality of $K_1$ for arbitrary rings",
+   "file": "research/algebraic/THM-029-030-finite-generation.md"
+  },
+  {
+   "id": "THM-030",
+   "statement": "$K_1$ of three finitely generated non-reduced rings: infinite rank, infinite torsion, unbounded denominators (with LEM-011)",
+   "kind": "deduction",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": ["bass_rank", "bass_torsion", "bass_denominators", "fg_prod_divisible_iff", "divisible_mem_range", "addGroup_fg_of_K1_dual", "dual_finiteType", "dual_not_isReduced", "K1.tangent_injective"],
+   "lean_note": "compiled; \"not reduced\" is in Lean, \"hence not regular\" is on paper",
+   "file": "research/algebraic/THM-029-030-finite-generation.md"
   }
  ]
 }

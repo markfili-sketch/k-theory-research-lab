@@ -1,6 +1,6 @@
 # Research state
 
-_Last updated: 2026-12-26: university questions (THM-025 to THM-028, not in Lean)._
+_Last updated: 2026-12-26: $K_1$ of the dual numbers and finite generation (THM-029, THM-030, in Lean)._
 
 ## Results
 
@@ -35,6 +35,8 @@ Generated from `research/results.json` (the only place where statuses are edited
 | THM-026 | $K_0$ commutes with filtered colimits; a ring with $K_0\cong\mathbb Q$; a nonzero commutative ring has $\mathbb Z[R]$ as a direct summand of $K_0$, so never $\mathbb Q$ or $\mathbb Z/n$ | known result | complete; a ring with $K_0\cong\mathbb Z/n$ is cited | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
 | THM-027 | tangent bundle of $S^2$: stably free and not free over $C(S^2;\mathbb R)$; as a complex line bundle not stably free, complexified free | known result | complete modulo Swan and the hairy ball theorem | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
 | THM-028 | the centre of $E(R)$ is trivial; $K_2(\mathbb F_q)=0$ | known result | complete modulo Matsumoto | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-029 | $K_1(S[\varepsilon])\cong K_1(S)\oplus S$ for a commutative ring $S$, $\varepsilon^2=0$ | known result | complete | self-review | compiled, with functoriality of $K_1$ for arbitrary rings (`K1.dualEquiv`, `K1.map_cls`, …) | [THM-029-030-finite-generation.md](research/algebraic/THM-029-030-finite-generation.md) |
+| THM-030 | $K_1$ of three finitely generated non-reduced rings: infinite rank, infinite torsion, unbounded denominators (with LEM-011) | deduction | complete | self-review | compiled; "not reduced" is in Lean, "hence not regular" is on paper (`bass_rank`, `bass_torsion`, …) | [THM-029-030-finite-generation.md](research/algebraic/THM-029-030-finite-generation.md) |
 <!-- results:end -->
 
 ## Simulator (2026-12-26)
@@ -186,3 +188,15 @@ Report: `reports/university-questions-2026-12-26.md`. Exams and exercise sheets 
 ## Next action
 
 The proof and formalization plan is closed. Next phase: research question (a) of the self-critique (certified ordered $K_0$ of finite-dimensional $\mathbb F_q$-algebras, starting with $\mathbb F_p[G]$ for small non-abelian $G$). A human referee remains welcome but is not required to continue.
+
+## Higher K-theory in Lean, first step (2026-12-26)
+
+Background: Bass's conjecture ($K_n(R)$ finitely generated for $R$ regular and finitely generated over $\mathbb Z$). It is open; this repository does not claim or test any case of it.
+
+* **What already exists elsewhere** (search log 24): Bass stability, Steinberg groups, $K_2$, Matsumoto's theorem, $K_2(\mathbb Z)$ and $K_2(\mathbb Q)$ in Tau Ceti; Quillen's constructions and $K_2(\mathbb F_q)=0$ in quillen-k-theory. They are not redone here.
+* **THM-029** (Lean: `DualNumbers.lean`): $K_1(S[\varepsilon])\cong K_1(S)\oplus S$ for every commutative $S$; $K_1$ is now functorial for arbitrary rings (`K1.map`).
+* **THM-030** (Lean: `FiniteGeneration.lean`): three finitely generated non-reduced rings where $K_1$ has infinite rank, infinite torsion or unbounded denominators. So "regular" cannot be dropped from the conjecture, already for $K_1$.
+* **LEM-011** (Lean): finite $\oplus$ (torsion-free divisible) is finitely generated iff the divisible part is $0$, and reductions modulo $m$ do not see that part.
+* **Verification:** locally, Lean 4.37.1 and Mathlib v4.37.1 built from source: `lake build KTheoryLab.FiniteGeneration` success (3768 jobs); the 17 new declarations use only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`. The whole library and the full list (132 declarations) are checked in CI.
+* **Gaps:** self-review only. "Regular implies reduced" is used on paper. The statements are known or direct consequences of known ones.
+* **Next action:** the relative version $K_1(R,I)\cong 1+I$ for $R$ commutative and $I$ nilpotent (Weibel III Lemma 2.4), of which THM-029 is the case $I=\varepsilon S$; or $K_n(\mathbb F_q)$ for $n\ge3$, which was not found in Lean and is a much larger project.

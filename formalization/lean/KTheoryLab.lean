@@ -18,3 +18,5 @@ import KTheoryLab.Dedekind
 import KTheoryLab.InvertibleIdeal
 import KTheoryLab.MilnorSquare
 import KTheoryLab.Rim
+import KTheoryLab.DualNumbers
+import KTheoryLab.FiniteGeneration
