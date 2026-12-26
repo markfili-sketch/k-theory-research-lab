@@ -60,3 +60,10 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 |---|---|---|---|---|
 | 21 | `Wood "Random integral matrices and the Cohen-Lenstra measure" cokernel` → arXiv 1504.04391 | REF-015, Theorem 1.2 and Corollary 3.4: limit law of the cokernel of random integral matrices with independent balanced entries | text through an extraction tool | proof not read |
 | 22 | snap.stanford.edu: email-Eu-core, wiki-Vote, p2p-Gnutella04, p2p-Gnutella08 | edge lists; description of email-Eu-core (an edge means at least one email sent) | files downloaded, checksums in `lab/get-data.sh` | no licence seen on the pages, so the files are not stored here |
+
+## 2026-12-26 — sources of THM-024, unweighted and weighted
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 23 | arXiv math/0412243 (REF-013), read again | Lemma 4.3: confluence for the graph monoid of a row-finite graph. Remark 6.7, third case: for a finite cofinal graph in which every simple loop has an exit, $M_E\setminus\{0\}$ is a group | text through an extraction tool | Remark 6.7 is a sketch that cites another paper, not read; THM-024 has its own proof |
+| 24 | arXiv 2112.09218 (REF-016) | Definition 2.7 and Lemma 3.1: confluence for monoids of weighted graphs; the proof refers to REF-013 for the unweighted case | text through an extraction tool | proof not read in full |
