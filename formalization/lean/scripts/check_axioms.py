@@ -127,6 +127,23 @@ EXPECTED = {
     "KTheoryLab.stabMat_castLE",
     "KTheoryLab.stabMat_of_row",
     "KTheoryLab.stabMat_of_col",
+    "KTheoryLab.K1.map_cls",
+    "KTheoryLab.K1.map_id",
+    "KTheoryLab.K1.map_comp",
+    "KTheoryLab.K1.det_map",
+    "KTheoryLab.K1.cls_unip",
+    "KTheoryLab.K1.dualEquiv",
+    "KTheoryLab.K1.dualEquiv_fst",
+    "KTheoryLab.K1.dualEquiv_ofUnits",
+    "KTheoryLab.addGroup_fg_of_K1_dual",
+    "KTheoryLab.dual_finiteType",
+    "KTheoryLab.dual_not_isReduced",
+    "KTheoryLab.K1.tangent_injective",
+    "KTheoryLab.bass_rank",
+    "KTheoryLab.bass_torsion",
+    "KTheoryLab.bass_denominators",
+    "KTheoryLab.fg_prod_divisible_iff",
+    "KTheoryLab.divisible_mem_range",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PATTERN = re.compile(

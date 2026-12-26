@@ -60,3 +60,10 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 |---|---|---|---|---|
 | 21 | `Wood "Random integral matrices and the Cohen-Lenstra measure" cokernel` → arXiv 1504.04391 | REF-015, Theorem 1.2 and Corollary 3.4: limit law of the cokernel of random integral matrices with independent balanced entries | text through an extraction tool | proof not read |
 | 22 | snap.stanford.edu: email-Eu-core, wiki-Vote, p2p-Gnutella04, p2p-Gnutella08 | edge lists; description of email-Eu-core (an edge means at least one email sent) | files downloaded, checksums in `lab/get-data.sh` | no licence seen on the pages, so the files are not stored here |
+
+## 2026-12-26 — which parts of higher K-theory already exist in Lean (THM-029, THM-030)
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 23 | Weibel, Ch. III PDF, search for dual numbers, nilpotent and radical ideals | III Lemma 2.4 ($K_1(R,I)=1+I$, $R$ commutative, $I$ radical), Ex. 2.7 (splitting) | first 100000 characters of the text through an extraction tool | rest of the chapter not searched |
+| 24 | clones of TauCetiProject/TauCeti (6b49947, 2026-12-25) and kangxyz/quillen-k-theory (c561118, 2026-10-29); text search in Mathlib v4.37.1; GitHub code search `StableRange`, `HasStableRange`, `DualNumber K1` | Tau Ceti: $K_1$, Bass stable range and stability, Steinberg group, $K_2$, Matsumoto, $K_2(\mathbb Z)$, $K_2(\mathbb Q)$. quillen-k-theory: Q-, S- and plus constructions, $K_2$ of finite fields. google-deepmind/formal-papers: stable range. Closest to THM-029: Tau Ceti computes $K_1(k[\varepsilon])/K_1(k)\cong k$ for a field $k$ (`Pullback/Cokernel.lean`) | sources searched and partly read, nothing compiled | THM-029 for a general commutative ring and THM-030 were not found; a text search does not prove absence |

@@ -18,6 +18,9 @@ import KTheoryLab.Dedekind
 import KTheoryLab.InvertibleIdeal
 import KTheoryLab.MilnorSquare
 import KTheoryLab.Rim
+import KTheoryLab.DualNumbers
+import KTheoryLab.FiniteGeneration
+
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
 #print axioms KTheoryLab.grothendieckNatEquivInt
@@ -133,3 +136,20 @@ import KTheoryLab.Rim
 #print axioms KTheoryLab.stabMat_castLE
 #print axioms KTheoryLab.stabMat_of_row
 #print axioms KTheoryLab.stabMat_of_col
+#print axioms KTheoryLab.K1.map_cls
+#print axioms KTheoryLab.K1.map_id
+#print axioms KTheoryLab.K1.map_comp
+#print axioms KTheoryLab.K1.det_map
+#print axioms KTheoryLab.K1.cls_unip
+#print axioms KTheoryLab.K1.dualEquiv
+#print axioms KTheoryLab.K1.dualEquiv_fst
+#print axioms KTheoryLab.K1.dualEquiv_ofUnits
+#print axioms KTheoryLab.addGroup_fg_of_K1_dual
+#print axioms KTheoryLab.dual_finiteType
+#print axioms KTheoryLab.dual_not_isReduced
+#print axioms KTheoryLab.K1.tangent_injective
+#print axioms KTheoryLab.bass_rank
+#print axioms KTheoryLab.bass_torsion
+#print axioms KTheoryLab.bass_denominators
+#print axioms KTheoryLab.fg_prod_divisible_iff
+#print axioms KTheoryLab.divisible_mem_range
