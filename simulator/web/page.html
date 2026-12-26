@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K₀ simulator</title>
+<meta name="description" content="Three interactive pictures of K₀: how subtraction arises, what a matrix ring is built from, when two chains of copies can meet.">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#12152b);--side:light-dark(#1b1f3b,#0b0d1e);--ink:light-dark(#1b1f3b,#eef0fa);
@@ -66,7 +67,7 @@ svg text.c0{fill:var(--c0)}svg text.c1{fill:var(--c1)}svg text.c2{fill:var(--c2)
 </style>
 </head>
 <body>
-<header><b>K₀ simulator</b><nav id="scenes"></nav><button id="lang" type="button"></button></header>
+<header><b id="name">K₀ simulator</b><nav id="scenes"></nav><button id="lang" type="button"></button></header>
 <svg id="stage" role="group"></svg>
 <main id="panel"><p>Loading…</p></main>
 <script id="wasm" type="application/octet-stream">{{WASM}}</script>
@@ -74,11 +75,15 @@ svg text.c0{fill:var(--c0)}svg text.c1{fill:var(--c1)}svg text.c2{fill:var(--c2)
 // Thin shell: every number, picture and text comes from the Rust program.
 const $ = id => document.getElementById(id), stage = $('stage'), panel = $('panel');
 const names = {it: ['Sottrazione', 'Mattoni', 'Copie'], en: ['Subtraction', 'Bricks', 'Copies']};
+const title = {it: 'Simulatore K₀', en: 'K₀ simulator'};
 const bytes = Uint8Array.from(atob($('wasm').textContent.trim()), c => c.charCodeAt(0));
 const rust = (await WebAssembly.instantiate(bytes)).instance.exports;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let lang = navigator.language?.startsWith('it') ? 'it' : 'en', scene = 1, last = 0, running = false;
 try { lang = localStorage.getItem('k0-lang') || lang } catch {}
+// A link ending in ?lang=it or ?lang=en decides the language.
+const asked = new URLSearchParams(location.search).get('lang');
+if (asked in names) lang = asked;
 
 const read = length => new TextDecoder().decode(new Uint8Array(rust.memory.buffer, rust.buffer(), length));
 const send = action => {
@@ -117,6 +122,7 @@ const act = action => {
   if (name === 'lang') {
     lang = value;
     document.documentElement.lang = lang;
+    document.title = $('name').textContent = title[lang];
     try { localStorage.setItem('k0-lang', lang) } catch {}
   }
   send(action);

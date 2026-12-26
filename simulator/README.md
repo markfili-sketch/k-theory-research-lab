@@ -19,6 +19,8 @@ cargo test
 
 The result is one HTML file that works offline by double click. No crates are used.
 
+Adding `?lang=it` or `?lang=en` to the address sets the language. The page is also at <https://k0lab.com/demo/k-theory/>.
+
 Keys: `1` `2` `3` choose the picture, space presses the main button.
 
 ## Structure
