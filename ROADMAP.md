@@ -28,7 +28,7 @@ Every objective has a **verification criterion**. An objective is done only when
 | M6 | yes | Swan, Bott cited with hypotheses; THM-017 deduction |
 | M7 | yes (draft) | comparison note `research/operator/`; survey draft `papers/k0-foundations/main.tex` compiled in CI |
 
-Stated limitations: no human review (all reviews are AI reviews, see `reports/self-critique-2026-12-22.md`); Markiyan's preparation level unconfirmed (issue #9); cited results not reproved. The main statement of every result proved in `research/algebraic/` is compiled in Lean (2026-12-22, formalization round); the parts still missing are listed in `RESEARCH_STATE.md`. Next phase: a research question beyond known results (self-critique §3).
+Stated limitations: no human review (all reviews are AI reviews, see `reports/self-critique-2026-12-22.md`); Markiyan's preparation level unconfirmed (issue #9); cited results not reproved. The main statement of every result proved in `research/algebraic/` up to THM-023 is compiled in Lean (2026-12-22, formalization round), THM-024 to THM-028 are not; the parts still missing are listed in `RESEARCH_STATE.md`. Next phase: a research question beyond known results (self-critique §3).
 
 ## Rules of progression
 

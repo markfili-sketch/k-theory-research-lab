@@ -1,6 +1,6 @@
 # Research state
 
-_Last updated: 2026-12-22: formalization round (main statement of every result proved in `research/algebraic/` compiled in Lean, reviews 6 and 7)._
+_Last updated: 2026-12-26: university questions (THM-025 to THM-028, not in Lean)._
 
 ## Results
 
@@ -31,6 +31,10 @@ Generated from `research/results.json` (the only place where statuses are edited
 | THM-022 | $K_0(\mathbb F_p[C_n])\cong\mathbb Z^{r(m)}$, $n=p^am$ (modular case) | deduction | complete | AI review (review 4) | compiled: ordered $K_0$, coordinates the ranks over the local factors, $r$ the number of distinct irreducible factors of $X^n-1$, equal for $n=p^am$ and $m$; residue degrees, coset count, $2^r$ idempotents and non-semisimplicity not formalized (`K0.cyclicAlgebra`, `K0.cyclicAlgebra_apply`, …) | [THM-022-modular-cyclic-group-algebras.md](research/algebraic/THM-022-modular-cyclic-group-algebras.md) |
 | THM-023 | Rim: $K_0(\mathbb Z[C_p])\cong K_0(\mathbb Z[\zeta_p])\cong\mathbb Z\oplus\mathrm{Cl}(\mathbb Z[\zeta_p])$ | known result | complete: §Proof modulo cited Mayer–Vietoris (C1) and C2, C3; §Second proof without C1 | AI review (review 5: first proof; review 7: second proof) | compiled by the second proof; $\mathbb Z[\zeta_p]=\mathcal O$ and its Dedekind property from Mathlib (`K0.rim`, `K0.map_rim_bijective`, …) | [THM-023-rim.md](research/algebraic/THM-023-rim.md) |
 | THM-024 | two nonzero configurations of forwarded copies can reach a common one iff they agree in $\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ | known result | complete | self-review | none | [THM-024-forwarding.md](research/algebraic/THM-024-forwarding.md) |
+| THM-025 | $K_0(\mathrm{End}_K(V))=0$ for $\dim_KV=\aleph_0$; $V(R)\cong\mathbb N\cup\{\infty\}$ | known result | complete | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-026 | $K_0$ commutes with filtered colimits; a ring with $K_0\cong\mathbb Q$; a nonzero commutative ring has $\mathbb Z[R]$ as a direct summand of $K_0$, so never $\mathbb Q$ or $\mathbb Z/n$ | known result | complete; a ring with $K_0\cong\mathbb Z/n$ is cited | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-027 | tangent bundle of $S^2$: stably free and not free over $C(S^2;\mathbb R)$; as a complex line bundle not stably free, complexified free | known result | complete modulo Swan and the hairy ball theorem | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-028 | the centre of $E(R)$ is trivial; $K_2(\mathbb F_q)=0$ | known result | complete modulo Matsumoto | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
 <!-- results:end -->
 
 ## Simulator (2026-12-26)
@@ -162,6 +166,13 @@ Report: `reports/external-checks-2026-12-22.md`.
 * **EXP-006:** search and $K_0$ agree on 182 pairs of starts, 0 disagreements.
 * **Negative part:** if two copies count as one (people informed instead of copies), the group is trivial. No link with the spread of beliefs is claimed.
 * **Gaps:** no independent review, not in Lean; Franks 1984 not read in full.
+
+## University questions (2026-12-26)
+
+Report: `reports/university-questions-2026-12-26.md`. Exams and exercise sheets are linked and described in our own words; none shows a licence that allows copying.
+* Of 24 questions selected, 14 were already answered here, 8 led to THM-025 to THM-028 and EXP-007, 2 blocks (topological) are outside the present scope.
+* **EXP-007:** projective ideals of $\mathbb Z/n$, $n\le400$; semisimple rings of order $\le99$ against OEIS A038538, and of order 81 and 1008; $K_2(\mathbb F_p)$ from Matsumoto's presentation, 46 primes; tangent idempotents at 361 rational points. 0 failures.
+* **Gaps:** self-review only, nothing in Lean; Matsumoto's theorem and the hairy ball theorem are used without a checked pinpoint. No written exam on algebraic K-theory alone was found.
 
 ## Next action
 

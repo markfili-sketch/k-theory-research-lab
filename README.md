@@ -22,7 +22,7 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 | `AGENTS.md` | roles, inputs, outputs and verification criteria |
 | `research/algebraic/` | conventions, definitions and proofs (Markdown + LaTeX) |
 | `research/topological/`, `research/operator/` | topological and C*-algebra K-theory (cited bridges) |
-| `reports/` | independent reviews |
+| `reports/` | independent reviews, external checks, university exam questions |
 | `papers/` | survey draft (LaTeX, compiled in CI) |
 | `assets/logo/` | lab logo (wordmark and mark, light/dark SVG); the mark is the lattice $\mathbb{N}\times\mathbb{N}$ with the diagonals $(a,b)\sim(a+c,b+c)$ of the Grothendieck completion |
 | `literature/` | `references.bib` (verified entries only) and `search-log.md` |
@@ -60,11 +60,15 @@ Statuses are generated from `research/results.json` (single source; checked in C
 | THM-022 | $K_0(\mathbb F_p[C_n])\cong\mathbb Z^{r(m)}$, $n=p^am$ (modular case) | deduction | complete | AI review (review 4) | compiled: ordered $K_0$, coordinates the ranks over the local factors, $r$ the number of distinct irreducible factors of $X^n-1$, equal for $n=p^am$ and $m$; residue degrees, coset count, $2^r$ idempotents and non-semisimplicity not formalized (`K0.cyclicAlgebra`, `K0.cyclicAlgebra_apply`, …) | [THM-022-modular-cyclic-group-algebras.md](research/algebraic/THM-022-modular-cyclic-group-algebras.md) |
 | THM-023 | Rim: $K_0(\mathbb Z[C_p])\cong K_0(\mathbb Z[\zeta_p])\cong\mathbb Z\oplus\mathrm{Cl}(\mathbb Z[\zeta_p])$ | known result | complete: §Proof modulo cited Mayer–Vietoris (C1) and C2, C3; §Second proof without C1 | AI review (review 5: first proof; review 7: second proof) | compiled by the second proof; $\mathbb Z[\zeta_p]=\mathcal O$ and its Dedekind property from Mathlib (`K0.rim`, `K0.map_rim_bijective`, …) | [THM-023-rim.md](research/algebraic/THM-023-rim.md) |
 | THM-024 | two nonzero configurations of forwarded copies can reach a common one iff they agree in $\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ | known result | complete | self-review | none | [THM-024-forwarding.md](research/algebraic/THM-024-forwarding.md) |
+| THM-025 | $K_0(\mathrm{End}_K(V))=0$ for $\dim_KV=\aleph_0$; $V(R)\cong\mathbb N\cup\{\infty\}$ | known result | complete | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-026 | $K_0$ commutes with filtered colimits; a ring with $K_0\cong\mathbb Q$; a nonzero commutative ring has $\mathbb Z[R]$ as a direct summand of $K_0$, so never $\mathbb Q$ or $\mathbb Z/n$ | known result | complete; a ring with $K_0\cong\mathbb Z/n$ is cited | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-027 | tangent bundle of $S^2$: stably free and not free over $C(S^2;\mathbb R)$; as a complex line bundle not stably free, complexified free | known result | complete modulo Swan and the hairy ball theorem | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-028 | the centre of $E(R)$ is trivial; $K_2(\mathbb F_q)=0$ | known result | complete modulo Matsumoto | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
 <!-- results:end -->
 
 Worked example $A=F\times M_2(F)$: $\theta:K_0(A)\cong\mathbb Z^2$ with $\theta[F\times0]=(1,0)$, $\theta[0\times F^2_{\mathrm{col}}]=(0,1)$, $\theta[A]=(1,2)$, compiled in `KTheoryLab/Examples.lean` and recomputed in EXP-004, together with the positive cone `thetaFM2_cone` (image of $V(A)$ is $\mathbb N^2$).
 
-Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods; modular case $p\mid n$ with `--modular`), EXP-003 ($SL_n=E_n$), EXP-004 ($\theta$ on $K_0(F\times M_2(F))$ over $\mathbb F_p$), EXP-005 (all of these recomputed with PARI/GP and GAP, and class numbers against OEIS; report `reports/external-checks-2026-12-22.md`, which also compares the Lean work with other public formalizations), EXP-006 (forwarded copies and $K_0$ for two networks with the same spectrum, THM-024). Survey draft: `papers/k0-foundations/main.tex` (its status table is generated from the registry). Limitation: no proof has had a human referee; all reviews are AI reviews (see `00-conventions.md`).
+Experiments: EXP-001 (idempotents over $M_n(F)$), EXP-002 ($K_0(\mathbb F_p[C_n])$ by three methods; modular case $p\mid n$ with `--modular`), EXP-003 ($SL_n=E_n$), EXP-004 ($\theta$ on $K_0(F\times M_2(F))$ over $\mathbb F_p$), EXP-005 (all of these recomputed with PARI/GP and GAP, and class numbers against OEIS; report `reports/external-checks-2026-12-22.md`, which also compares the Lean work with other public formalizations), EXP-006 (forwarded copies and $K_0$ for two networks with the same spectrum, THM-024), EXP-007 (answers to university exam questions). Exam papers and exercise sheets compared with these results: `reports/university-questions-2026-12-26.md`. Survey draft: `papers/k0-foundations/main.tex` (its status table is generated from the registry). Limitation: no proof has had a human referee; all reviews are AI reviews (see `00-conventions.md`).
 
 ## Reproduce
 
@@ -74,6 +78,7 @@ python3 computations/exp001_idempotents/exp001.py --seed 2026 --trials 200
 python3 computations/exp002_group_algebras/exp002.py
 python3 computations/exp003_sl_elementary/exp003.py
 python3 computations/exp006_forwarding/exp006.py
+python3 computations/exp007_university/exp007.py
 python3 computations/exp005_external/exp005.py   # needs PARI/GP and GAP
 (cd simulator && cargo run)   # writes simulator/dist/k0-simulator.html
 cd formalization/lean && lake exe cache get && lake build KTheoryLab.AxiomCheck

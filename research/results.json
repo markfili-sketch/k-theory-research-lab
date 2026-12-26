@@ -318,6 +318,46 @@
    "lean": [],
    "lean_note": "none",
    "file": "research/algebraic/THM-024-forwarding.md"
+  },
+  {
+   "id": "THM-025",
+   "statement": "$K_0(\\mathrm{End}_K(V))=0$ for $\\dim_KV=\\aleph_0$; $V(R)\\cong\\mathbb N\\cup\\{\\infty\\}$",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-025-028-from-university-questions.md"
+  },
+  {
+   "id": "THM-026",
+   "statement": "$K_0$ commutes with filtered colimits; a ring with $K_0\\cong\\mathbb Q$; a nonzero commutative ring has $\\mathbb Z[R]$ as a direct summand of $K_0$, so never $\\mathbb Q$ or $\\mathbb Z/n$",
+   "kind": "known result",
+   "proof": "complete; a ring with $K_0\\cong\\mathbb Z/n$ is cited",
+   "review": "self-review",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-025-028-from-university-questions.md"
+  },
+  {
+   "id": "THM-027",
+   "statement": "tangent bundle of $S^2$: stably free and not free over $C(S^2;\\mathbb R)$; as a complex line bundle not stably free, complexified free",
+   "kind": "known result",
+   "proof": "complete modulo Swan and the hairy ball theorem",
+   "review": "self-review",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-025-028-from-university-questions.md"
+  },
+  {
+   "id": "THM-028",
+   "statement": "the centre of $E(R)$ is trivial; $K_2(\\mathbb F_q)=0$",
+   "kind": "known result",
+   "proof": "complete modulo Matsumoto",
+   "review": "self-review",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-025-028-from-university-questions.md"
   }
  ]
 }

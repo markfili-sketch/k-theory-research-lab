@@ -21,6 +21,7 @@ jobs:
       - run: python computations/exp003_sl_elementary/exp003.py --seed 2026 --trials 300
       - run: python computations/exp004_FxM2/exp004.py --primes 2 3 5 7
       - run: python computations/exp006_forwarding/exp006.py
+      - run: python computations/exp007_university/exp007.py
   external:
     runs-on: ubuntu-latest
     steps:
