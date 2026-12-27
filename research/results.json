@@ -378,6 +378,26 @@
    "lean": ["bass_rank", "bass_torsion", "bass_denominators", "fg_prod_divisible_iff", "divisible_mem_range", "addGroup_fg_of_K1_dual", "dual_finiteType", "dual_not_isReduced", "K1.tangent_injective"],
    "lean_note": "compiled; \"not reduced\" is in Lean, \"hence not regular\" is on paper",
    "file": "research/algebraic/THM-029-030-finite-generation.md"
+  },
+  {
+   "id": "THM-031",
+   "statement": "$1\\to 1+I\\to K_1(R)\\to K_1(R/I)\\to1$ exact, $R$ commutative, $I$ in the Jacobson radical",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": ["K1.map_mk_surjective", "K1.kerEquiv", "K1.kerEquiv_apply"],
+   "lean_note": "compiled",
+   "file": "research/algebraic/THM-031-032-nilpotent-ideals.md"
+  },
+  {
+   "id": "THM-032",
+   "statement": "$I$ nilpotent, $R$ commutative: $K_1(R)$ is finitely generated iff $K_1(R/I)$ and the additive group of $I$ are",
+   "kind": "deduction",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": ["K1.fg_iff_of_isNilpotent", "K1.fg_iff_nilradical", "principalUnits_fg_iff"],
+   "lean_note": "compiled",
+   "file": "research/algebraic/THM-031-032-nilpotent-ideals.md"
   }
  ]
 }

@@ -20,6 +20,7 @@ import KTheoryLab.MilnorSquare
 import KTheoryLab.Rim
 import KTheoryLab.DualNumbers
 import KTheoryLab.FiniteGeneration
+import KTheoryLab.Nilpotent
 
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
@@ -153,3 +154,9 @@ import KTheoryLab.FiniteGeneration
 #print axioms KTheoryLab.bass_denominators
 #print axioms KTheoryLab.fg_prod_divisible_iff
 #print axioms KTheoryLab.divisible_mem_range
+#print axioms KTheoryLab.K1.map_mk_surjective
+#print axioms KTheoryLab.K1.kerEquiv
+#print axioms KTheoryLab.K1.kerEquiv_apply
+#print axioms KTheoryLab.principalUnits_fg_iff
+#print axioms KTheoryLab.K1.fg_iff_of_isNilpotent
+#print axioms KTheoryLab.K1.fg_iff_nilradical

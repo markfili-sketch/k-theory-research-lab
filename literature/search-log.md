@@ -74,3 +74,9 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 |---|---|---|---|---|
 | 25 | arXiv math/0412243 (REF-013), read again | Lemma 4.3: confluence for the graph monoid of a row-finite graph. Remark 6.7, third case: for a finite cofinal graph in which every simple loop has an exit, $M_E\setminus\{0\}$ is a group | text through an extraction tool | Remark 6.7 is a sketch that cites another paper, not read; THM-024 has its own proof |
 | 26 | arXiv 2112.09218 (REF-016) | Definition 2.7 and Lemma 3.1: confluence for monoids of weighted graphs; the proof refers to REF-013 for the unweighted case | text through an extraction tool | proof not read in full |
+
+## 2026-12-27 — nilpotent ideals (THM-031, THM-032), and a correction
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 27 | Tau Ceti (d89d081, 2026-12-27): text search for `jacobson`, `IsNilpotent`, `principalUnitGroup`, `FG` near $K_1$; Mathlib v4.37.1: `nilradical` with `FG` | **Correction of entry 24:** `GeneralLinearGroup/Stable/Ideal/Units.lean` and `Determinant.lean` prove that $1+I\to K_1(R,I)$ is onto, $SK_1(R,I)=1$ and $K_1(R,I)\to K_1(R)$ is injective for $I$ in the Jacobson radical. They were already there at the commit searched in entry 24 and were missed. THM-029 is an easy consequence, so it is not a new formal result in substance | sources read in a clone, not compiled | no statement on finite generation of $K_1$ (THM-030, THM-032) found; a text search does not prove absence |

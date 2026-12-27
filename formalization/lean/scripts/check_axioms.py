@@ -144,6 +144,12 @@ EXPECTED = {
     "KTheoryLab.bass_denominators",
     "KTheoryLab.fg_prod_divisible_iff",
     "KTheoryLab.divisible_mem_range",
+    "KTheoryLab.K1.map_mk_surjective",
+    "KTheoryLab.K1.kerEquiv",
+    "KTheoryLab.K1.kerEquiv_apply",
+    "KTheoryLab.principalUnits_fg_iff",
+    "KTheoryLab.K1.fg_iff_of_isNilpotent",
+    "KTheoryLab.K1.fg_iff_nilradical",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PATTERN = re.compile(

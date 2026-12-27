@@ -20,3 +20,4 @@ import KTheoryLab.MilnorSquare
 import KTheoryLab.Rim
 import KTheoryLab.DualNumbers
 import KTheoryLab.FiniteGeneration
+import KTheoryLab.Nilpotent

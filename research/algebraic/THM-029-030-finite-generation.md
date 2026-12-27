@@ -10,7 +10,7 @@
 
 Conventions: `00-conventions.md`, DEF-006 ($K_1(R)=GL(R)^{\mathrm{ab}}$). Rings have $1$; $S$ is commutative, $S[\varepsilon]=S[x]/(x^2)$. $K_1$ is written multiplicatively, $S$ additively.
 
-**Sources.** Weibel III Lemma 2.4 ($K_1(R,I)=1+I$ for $R$ commutative and $I$ a radical ideal) and Ex. 2.7 (splitting of $K_1$ for a split quotient) contain THM-029; the proof below is direct and uses neither. Search log entry 23.
+**Sources.** Weibel III Lemma 2.4 ($K_1(R,I)=1+I$ for $R$ commutative and $I$ a radical ideal) and Ex. 2.7 (splitting of $K_1$ for a split quotient) contain THM-029; the proof below is direct and uses neither. Search log entry 23. In Lean, Tau Ceti already has the relative statement $K_1(R,I)\cong1+I$ for $I$ in the Jacobson radical, from which THM-029 follows by the splitting (search log entry 27, a correction of entry 24).
 
 **Formalization.** `KTheoryLab/DualNumbers.lean` (functoriality of $K_1$, THM-029) and `KTheoryLab/FiniteGeneration.lean` (LEM-011, THM-030). In Lean, "torsion-free" is Mathlib's `HasUniqueDiv`: multiplication by every $m\ge1$ is injective, the same thing for abelian groups.
 
