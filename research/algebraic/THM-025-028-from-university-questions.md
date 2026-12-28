@@ -4,10 +4,10 @@ University sheets and exams on K-theory (`reports/university-questions-2026-12-2
 
 | Id | Statement | Kind | Proof | Review |
 |---|---|---|---|---|
-| THM-025 | $K_0(\mathrm{End}_K(V))=0$ for $\dim_KV=\aleph_0$; $V(R)\cong\mathbb N\cup\{\infty\}$ | known result | complete | self-review |
-| THM-026 | $K_0$ commutes with filtered colimits; which groups are $K_0$ of a commutative ring | known result | complete; existence of a ring with $K_0\cong\mathbb Z/n$ cited | self-review |
-| THM-027 | the tangent bundle of $S^2$: real, complex and complexified | known result | complete modulo Swan and the hairy ball theorem | self-review |
-| THM-028 | the centre of $E(R)$ is trivial; $K_2(\mathbb F_q)=0$ | known result | complete modulo Matsumoto | self-review |
+| THM-025 | $K_0(\mathrm{End}_K(V))=0$ for $\dim_KV=\aleph_0$; $V(R)\cong\mathbb N\cup\{\infty\}$ | known result | complete | AI review (review 8) |
+| THM-026 | $K_0$ commutes with filtered colimits; a ring with $K_0\cong\mathbb Q$; a nonzero commutative ring has $\mathbb Z[R]$ as a direct summand of $K_0$ | known result | complete; existence of a ring with $K_0\cong\mathbb Z/n$ cited | AI review (review 8) |
+| THM-027 | the tangent bundle of $S^2$: real, complex and complexified | known result | complete modulo Swan, the hairy ball theorem and homotopy invariance of vector bundles | AI review (review 8) |
+| THM-028 | the centre of $E(R)$ is trivial; $K_2(\mathbb F_q)=0$ | known result | complete modulo Matsumoto | AI review (review 8) |
 
 Conventions: `00-conventions.md` (left modules, $R^n$ = row vectors). Formalization: none.
 
@@ -42,7 +42,7 @@ Hence no commutative ring has $K_0\cong\mathbb Q$ (a homomorphism $\mathbb Q\to\
 
 ## THM-027 — The tangent bundle of $S^2$
 
-Write $x\in S^2\subset\mathbb R^3$ as a row vector, $C_{\mathbb R}=C(S^2;\mathbb R)$, $C_{\mathbb C}=C(S^2;\mathbb C)$, $T_x=\{v\in\mathbb R^3:v\cdot x=0\}$. **Cited inputs:** Swan's equivalence (THM-016; Swan's paper treats real bundles too, not checked here against its text) and the hairy ball theorem (no nowhere zero section of $T$), standard, no pinpoint recorded.
+Write $x\in S^2\subset\mathbb R^3$ as a row vector, $C_{\mathbb R}=C(S^2;\mathbb R)$, $C_{\mathbb C}=C(S^2;\mathbb C)$, $T_x=\{v\in\mathbb R^3:v\cdot x=0\}$. **Cited inputs:** Swan's equivalence (THM-016; Swan's Theorem 2 covers real, complex and quaternionic bundles, and his Example 1 is the tangent bundle of $S^n$, search log entry 34), the hairy ball theorem (no nowhere zero section of $T$), and, for statement 3, that pullbacks of a vector bundle along homotopic maps from a compact Hausdorff space are isomorphic. The last two are standard, with no pinpoint recorded.
 
 **Statement.**
 1. $\Gamma(T)$ is a stably free $C_{\mathbb R}$-module that is not free.

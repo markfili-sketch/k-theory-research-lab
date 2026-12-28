@@ -4,8 +4,8 @@
 
 | Id | Statement | Kind | Proof | Review |
 |---|---|---|---|---|
-| THM-033 | $R$ reduced commutative, f.g. as a ring: $R^\times$ is a f.g. group | known result | complete | self-review |
-| THM-034 | $R$ commutative, f.g. as a ring: $R^\times$ is f.g. iff $(\mathrm{nil}(R),+)$ is; $K_1(R)$ is f.g. iff $SK_1(R)$ and $(\mathrm{nil}(R),+)$ are | deduction | complete | self-review |
+| THM-033 | $R$ reduced commutative, f.g. as a ring: $R^\times$ is a f.g. group | known result | complete | AI review (review 8) |
+| THM-034 | $R$ commutative, f.g. as a ring: $R^\times$ is f.g. iff $(\mathrm{nil}(R),+)$ is; $K_1(R)$ is f.g. iff $SK_1(R)$ and $(\mathrm{nil}(R),+)$ are | deduction | complete | AI review (review 8) |
 
 "f.g. as a ring" means finitely generated as a $\mathbb Z$-algebra; "f.g. group" means finitely generated abelian group.
 

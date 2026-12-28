@@ -12,8 +12,8 @@ The proof is by induction on the generators. The property `UnitsFG A` (every dom
 and algebraic over `A` has finitely generated units) holds for the image of `ℤ` by Dirichlet's unit
 theorem and passes from `A` to `A[X]`: finitely many valuations detect the units that are algebraic
 over `A` (`exists_valuations`, `isAlgebraic_of_isIntegralElem`), and these embed in the units of a
-domain algebraic over `A` (`exists_specialization`). The proof on paper is in
-`research/algebraic/THM-033-034-units.md`.
+domain algebraic over `A` (`exists_specialization`, `eq_one_of_isAlgebraic`). The proof on
+paper is in `research/algebraic/THM-033-034-units.md`.
 -/
 import KTheoryLab.Nilpotent
 import Mathlib.FieldTheory.FinTrdeg
@@ -380,6 +380,19 @@ theorem exists_specialization (A B : Type u) [CommRing A] [IsDomain A] [CommRing
   · exact ⟨fun c => (isAlgebraic_algebraMap_iff (A := L) (S := φ.range)
       Subtype.val_injective).1 (Algebra.IsAlgebraic.isAlgebraic (R := A) (c : L))⟩
 
+/-- The second half of Lemma C: a homomorphism to a ring that contains `A` identifies no element
+algebraic over `A` with `1`, except `1`. -/
+theorem eq_one_of_isAlgebraic {A B C : Type*} [CommRing A] [IsDomain A] [CommRing B]
+    [IsDomain B] [CommRing C] [Algebra A B] [Algebra A C] [FaithfulSMul A C] (φ : B →ₐ[A] C) {b : B}
+    (hb : IsAlgebraic A b) (h : φ b = 1) : b = 1 := by
+  by_contra h1
+  have h0 : b - 1 ≠ 0 := sub_ne_zero.2 h1
+  obtain ⟨a, ha, c, hc⟩ :=
+    (hb.sub isAlgebraic_one).exists_ne_zero_dvd (mem_nonZeroDivisors_of_ne_zero h0)
+  apply ha
+  apply FaithfulSMul.algebraMap_injective A C
+  rw [map_zero, ← φ.commutes, hc, map_mul, map_sub, h, map_one, sub_self, zero_mul]
+
 /-- Every domain that contains `A` and is of finite type and algebraic over `A` has a finitely
 generated group of units. -/
 def UnitsFG (A : Type u) [CommRing A] : Prop :=
@@ -473,15 +486,7 @@ theorem UnitsFG.polynomial {A : Type u} [CommRing A] [IsDomain A] (hA : UnitsFG 
     have h3 : IsAlgebraic A (u : B) := by
       have := (IsFractionRing.isAlgebraic_iff A k K).2 (isAlgebraic_of_isIntegralElem x _ h1 h2)
       exact (isAlgebraic_algebraMap_iff (IsFractionRing.injective B K)).1 this
-    have h4 : (u : B) - 1 = 0 := by
-      by_contra h0
-      obtain ⟨a, ha, c, hc⟩ :=
-        (h3.sub isAlgebraic_one).exists_ne_zero_dvd (mem_nonZeroDivisors_of_ne_zero h0)
-      apply ha
-      apply FaithfulSMul.algebraMap_injective A C
-      have h5 : φ (u : B) = 1 := congrArg Units.val hu'
-      rw [map_zero, ← φ.commutes, hc, map_mul, map_sub, h5, map_one, sub_self, zero_mul]
-    exact Units.ext (sub_eq_zero.1 h4)
+    exact Units.ext (eq_one_of_isAlgebraic φ h3 (congrArg Units.val hu'))
 
 theorem isAlgebraic_adjoin_singleton {A B : Type*} [CommRing A] [IsDomain A] [CommRing B]
     [Algebra A B] {y : B} (hy : IsAlgebraic A y) :

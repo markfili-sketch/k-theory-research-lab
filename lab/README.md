@@ -9,7 +9,7 @@ cargo test --release
 cargo run --release      # about half a minute; writes results/ and charts/
 ```
 
-The random numbers are seeded, so every run gives the same files. CI repeats everything except EXP-009, which needs the download, and compares the output with the stored files. Charts exist in English (`charts/en`) and Italian (`charts/it`).
+The random numbers are seeded, so every run gives the same files. CI repeats everything except EXP-009, which needs the download, and compares the output with the stored files. The code of EXP-009 is tested in CI on a small invented graph (`tests-data/small-email.txt`) with the same kind of relations as the real one. Charts exist in English (`charts/en`) and Italian (`charts/it`).
 
 ## EXP-008 — Random networks
 

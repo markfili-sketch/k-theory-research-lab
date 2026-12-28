@@ -307,4 +307,54 @@ theorem K0.equivDedekind_fst (x : K0 R) : (K0.equivDedekind R x).1 = K0.rank R x
 
 end Dedekind
 
+section Definition
+
+open FractionalIdeal
+
+/-- The two definitions of a Dedekind domain agree: Mathlib's (noetherian, integrally closed,
+dimension at most one) and the one of THM-010 on paper, that every nonzero ideal `I` has an
+`R`-submodule `J` of the fraction field with `I J = R`. Fields satisfy both conditions; the
+paper excludes them. -/
+theorem isDedekindDomain_iff_invertible (R : Type u) [CommRing R] [IsDomain R] :
+    IsDedekindDomain R ↔ ∀ I : Ideal R, I ≠ ⊥ → ∃ J : Submodule R (FractionRing R),
+      IsLocalization.coeSubmodule (FractionRing R) I * J = 1 := by
+  rw [isDedekindDomain_iff_mul_inv_cancel (K := FractionRing R)]
+  constructor
+  · intro h I hI
+    refine ⟨((I : FractionalIdeal R⁰ (FractionRing R))⁻¹ : FractionalIdeal R⁰ (FractionRing R)), ?_⟩
+    have h1 := h I (coeIdeal_ne_zero.2 hI)
+    change ((I : FractionalIdeal R⁰ (FractionRing R)) : Submodule R (FractionRing R)) * _ = 1
+    rw [← FractionalIdeal.coe_mul, h1, FractionalIdeal.coe_one]
+  · intro h I hI
+    obtain ⟨a, A, ha, rfl⟩ := exists_eq_spanSingleton_mul I
+    have hA : A ≠ ⊥ := by
+      rintro rfl
+      exact hI (by simp)
+    obtain ⟨J, hJ⟩ := h A hA
+    obtain ⟨b, hb, hb0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hA
+    have hfrac : IsFractional R⁰ J := by
+      refine ⟨b, mem_nonZeroDivisors_of_ne_zero hb0, fun y hy => ?_⟩
+      have h2 : algebraMap R (FractionRing R) b * y ∈ (1 : Submodule R (FractionRing R)) := by
+        rw [← hJ]
+        exact Submodule.mul_mem_mul (Submodule.mem_map_of_mem hb) hy
+      rw [Algebra.smul_def]
+      exact Submodule.mem_one.1 h2
+    rw [mul_inv_cancel_iff]
+    have ha' : algebraMap R (FractionRing R) a ≠ 0 :=
+      (map_ne_zero_iff _ (IsFractionRing.injective R (FractionRing R))).2 ha
+    obtain ⟨J', hJ'⟩ : ∃ J' : FractionalIdeal R⁰ (FractionRing R),
+        (J' : Submodule R (FractionRing R)) = J := ⟨⟨J, hfrac⟩, rfl⟩
+    have hAJ : (A : FractionalIdeal R⁰ (FractionRing R)) * J' = 1 := by
+      apply coeToSubmodule_injective
+      change (((A : FractionalIdeal R⁰ (FractionRing R)) * J' :
+        FractionalIdeal R⁰ (FractionRing R)) : Submodule R (FractionRing R)) =
+        ((1 : FractionalIdeal R⁰ (FractionRing R)) : Submodule R (FractionRing R))
+      rw [FractionalIdeal.coe_mul, FractionalIdeal.coe_one, hJ']
+      exact hJ
+    refine ⟨spanSingleton R⁰ (algebraMap R (FractionRing R) a) * J', ?_⟩
+    rw [mul_mul_mul_comm, hAJ, spanSingleton_mul_spanSingleton, inv_mul_cancel₀ ha',
+      spanSingleton_one, one_mul]
+
+end Definition
+
 end KTheoryLab

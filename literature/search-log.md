@@ -100,3 +100,11 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 |---|---|---|---|---|
 | 31 | Weibel, K-book PDF: Ch. III (fundamental theorem, finiteness of $SK_1$), Ch. I §3 (units–Pic, cusp) | III Thm. 3.6 ($K_1(R[t,t^{-1}])$); III Ex. 1.3.6 (Bass–Milnor–Serre: $SK_1=0$ for integrally closed subrings of number fields); III Variant 2.5.1 (smooth affine curves over finite fields); I Thm. 3.10 (units–Pic); I Ex. 3.10.1 ($\mathrm{Pic}$ of the cusp over a field $k$ is $k$) | through an extraction tool, first 100000 characters of each file | paraphrase for Ch. III |
 | 32 | two web searches: finite generation of $K_1$ / $SK_1$ for finitely generated commutative rings, non-regular counterexamples, Bass conjecture | nothing that states the criterion of THM-034/035 | result lists only | a web search does not prove absence |
+
+## 2026-12-28 — primary pages for Swan and Rim (stabilization)
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 33 | Weibel, K-book, Ch. III, looked for the number of Matsumoto's theorem | not found in the part that could be read | through an extraction tool, part of the file | THM-028 keeps the citation without a theorem number |
+| 34 | Swan 1962 (REF-007), article PDF on ams.org | p. 264: real, complex or quaternionic bundles, rank may vary; Theorem 1, p. 267; Theorem 2 with Corollaries 5, 6, pp. 268–269 ($X$ compact Hausdorff); Example 1, pp. 269–270: tangent bundle of $S^n$ | through an extraction tool | proofs not checked |
+| 35 | Rim 1959, *Modules over finite groups*, Ann. of Math. 69, 700–712: journal page, open copies, papers that quote it (Rim 1961, Trans. AMS; Swan 1959, Bull. AMS) | no open copy; the two papers cite it, but not for the isomorphism of THM-023 with a theorem number | not accessible | **the primary page is still not checked.** Weibel II Ex. 2.9 remains the source of the statement; the second proof of THM-023 and its Lean version do not depend on Rim's text |

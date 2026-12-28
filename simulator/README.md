@@ -6,7 +6,7 @@ Three interactive pictures of $K_0$ for a general audience, written in Rust and 
 |---|---|---|
 | Subtraction | pairs $(a,b)$ slide along the diagonals $(a,b)\sim(a+c,b+c)$ and become the integers: $K_0(F)\cong\mathbb Z$ | THM-001 |
 | Bricks | $M_n(F)$ cut into $n$ columns: the ring has class $n$, the simple module has class $1$; products get one coordinate per factor; negative coordinates are elements of $K_0$ that are not modules | THM-003, 004, 006, 007 |
-| Copies | two starts in one network reach a common situation iff their classes agree; the answer differs for two networks with equal spectrum | THM-024, EXP-006 |
+| Copies | in each of the two networks shown, two starts reach a common situation iff their classes agree; the answer differs for two networks with equal spectrum | THM-024, EXP-006 |
 
 ## Build
 

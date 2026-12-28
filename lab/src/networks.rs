@@ -358,4 +358,25 @@ mod tests {
         s.add([4, -1, 0], &smith2([[-3, -1], [-1, 1]]));
         assert_eq!((s.networks, s.split), (2, 1));
     }
+
+    /// EXP-009 on a small invented graph, with no download. By hand, with `e` the class of a node:
+    /// 697, 716, 763 give e5 = 0; 567 gives e843 = 0; 843 and 620 give e290 = 0; then 290 gives
+    /// e567 = 0 and 5 gives e697 + e716 + e763 + e620 = 0. So the group is Z^3.
+    /// Without loops all nodes but 5 have the class g of 290 or that of 5; e290 = e5 + e567 gives
+    /// e5 = 0, and then 5 gives 2g = 0. So the group is Z/2.
+    #[test]
+    fn exp009_on_a_small_graph_with_loops() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests-data");
+        let network = read_network(&dir, "small-email").unwrap();
+        assert_eq!(network.ids, [5, 290, 567, 620, 697, 716, 763, 843]);
+        assert_eq!(network.edges.len(), 18);
+        assert!(EMAIL_RELATIONS.iter().all(|r| network.is_relation(r)));
+        assert!(!network.is_relation(&[(567, 1), (620, -1)]));
+        assert!(!network.is_relation(&[(1, 1)]));
+        assert_eq!(real_networks(&[network]), [vec![3; 25]]);
+        let network = read_network(&dir, "small-email").unwrap();
+        let bare = network.without_loops();
+        assert_eq!(bare.len(), 13);
+        assert_eq!([2, 3, 5, 7, 97].map(|p| corank(network.nodes, &bare, p)), [1, 0, 0, 0, 0]);
+    }
 }

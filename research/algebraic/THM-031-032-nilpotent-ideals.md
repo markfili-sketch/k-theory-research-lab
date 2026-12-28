@@ -4,8 +4,8 @@
 
 | Id | Statement | Kind | Proof | Review |
 |---|---|---|---|---|
-| THM-031 | $1\to 1+I\to K_1(R)\to K_1(R/I)\to 1$ is exact for $I$ in the Jacobson radical | known result | complete | self-review |
-| THM-032 | $I$ nilpotent: $K_1(R)$ is f.g. iff $K_1(R/I)$ and $(I,+)$ are | deduction | complete | self-review |
+| THM-031 | $1\to 1+I\to K_1(R)\to K_1(R/I)\to 1$ is exact for $I$ in the Jacobson radical | known result | complete | AI review (review 8) |
+| THM-032 | $I$ nilpotent: $K_1(R)$ is f.g. iff $K_1(R/I)$ and $(I,+)$ are | deduction | complete | AI review (review 8) |
 
 Conventions: `00-conventions.md`, DEF-006. $R$ is commutative with $1$, $J(R)$ its Jacobson radical, "f.g." means finitely generated as an abelian group. For $I\subseteq J(R)$ the set $1+I$ is a group of units.
 

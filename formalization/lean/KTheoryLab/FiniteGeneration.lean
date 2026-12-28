@@ -3,12 +3,14 @@ K-Theory Research Lab — THM-030, LEM-011: three ways in which `K₁` fails to 
 and the criterion for a finite group plus a divisible one.
 
 Bass's conjecture says that `Kₙ(R)` is finitely generated when `R` is a *regular* ring, finitely
-generated over `ℤ`. Here `S[ε]` is finitely generated over `ℤ` and not reduced (so not regular),
+generated over `ℤ`. Here `S[ε]` is finitely generated over `ℤ` and not reduced, so not regular
+(`dual_not_isRegularRing` in `KTheoryLab.Regular`),
 and by THM-029 `K₁(S[ε])` contains the additive group of `S` as a direct factor:
 
 * `S = ℤ[X]`: a direct sum of infinitely many copies of `ℤ` (infinite rank);
 * `S = (ℤ/p)[X]`: a direct sum of infinitely many copies of `ℤ/p` (infinite torsion);
-* `S = ℤ[1/2]`: a copy of `ℤ[1/2]`, rank one, torsion-free, unbounded denominators.
+* `S = ℤ[1/2]`: a copy of `ℤ[1/2]`, in which every element is divisible by every power of `2`
+  (`zHalf_two_divisible`). That it has rank one and no torsion is a remark, not stated in Lean.
 
 `fg_prod_divisible_iff` (LEM-011): for `F` finite and `D` torsion-free and divisible, `F × D` is
 finitely generated iff `D` is zero, while `F × D` and `F` have the same quotient by every `m ≥ 1`
@@ -184,8 +186,15 @@ theorem zHalf_not_fg : ¬ AddGroup.FG ZHalf := by
     rw [nsmul_eq_mul, Nat.cast_ofNat, ← mul_assoc, h2, one_mul]⟩) h
   exact not_subsingleton ZHalf hD
 
+/-- Every element of `ℤ[1/2]` is divisible by every power of `2`. -/
+theorem zHalf_two_divisible (n : ℕ) (x : ZHalf) : ∃ y : ZHalf, 2 ^ n • y = x := by
+  obtain ⟨z, hz⟩ := (IsLocalization.Away.algebraMap_isUnit (S := ZHalf) (2 : ℤ)).exists_right_inv
+  have h2 : (2 : ZHalf) * z = 1 := by simpa using hz
+  refine ⟨z ^ n * x, ?_⟩
+  rw [nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat, ← mul_assoc, ← mul_pow, h2, one_pow, one_mul]
+
 /-- **THM-030 (c).** Unbounded denominators: `K₁(ℤ[1/2][ε])` contains a copy of the additive group
-`ℤ[1/2]`, whose elements are all divisible by every power of `2`, and is not finitely generated. -/
+`ℤ[1/2]` and is not finitely generated. See `zHalf_two_divisible` for the denominators. -/
 theorem bass_denominators :
     Algebra.FiniteType ℤ ZHalf[ε] ∧ ¬ IsReduced ZHalf[ε] ∧ ¬ Group.FG (K1 ZHalf[ε]) ∧
       ∃ f : ZHalf →+ Additive (K1 ZHalf[ε]), Function.Injective f := by

@@ -4,7 +4,7 @@
 |---|---|
 | Kind | known result: the confluence lemma for graph monoids together with the fact that here the nonzero part of the monoid is a group (REF-013, Lemma 4.3 and Remark 6.7; see §Where the result comes from); the reading in terms of forwarded copies and the comparison of $A$ and $B$ are ours, with no claim of novelty |
 | Proof | complete, elementary |
-| Review | self-review |
+| Review | AI review (review 8) |
 | Formalization | none |
 | Evidence | EXP-006: search and $K_0$ agree on all 182 pairs of starts tried |
 | Depends on | nothing else in this repository |
@@ -21,7 +21,7 @@ have the same characteristic polynomial $x^2-4x-1$, hence the same entropy, the 
 
 ## Conventions
 
-$E$ is a finite directed graph with nodes $1,\dots,n$ and $M_{ij}$ edges $i\to j$. Assume $E$ is strongly connected and is not a single cycle. A *configuration* is $x\in\mathbb N^n$: $x_i$ copies wait at node $i$. *Forwarding* a copy at $i$ (allowed if $x_i\ge1$) removes it and puts $M_{ij}$ copies at each $j$: $x\mapsto x-e_i+r_i$, with $r_i$ the $i$-th row of $M$. Write $x\to y$ if $y$ is obtained from $x$ by finitely many forwardings. Put
+$E$ is a finite directed graph with nodes $1,\dots,n$ and $M_{ij}$ edges $i\to j$. Assume $E$ has at least one edge, is strongly connected and is not a single cycle. A *configuration* is $x\in\mathbb N^n$: $x_i$ copies wait at node $i$. *Forwarding* a copy at $i$ (allowed if $x_i\ge1$) removes it and puts $M_{ij}$ copies at each $j$: $x\mapsto x-e_i+r_i$, with $r_i$ the $i$-th row of $M$. Write $x\to y$ if $y$ is obtained from $x$ by finitely many forwardings. Put
 $$K(E)=\mathbb Z^n/\langle e_i-r_i\rangle=\mathrm{coker}(I-M^{T}).$$
 As a group it is isomorphic to $\mathrm{coker}(I-M)$ (same Smith form). It is $K_0$ of the Leavitt path algebra of $E$ (REF-013, Theorem 3.5, cited, not used in the proof).
 
@@ -37,9 +37,9 @@ For nonzero configurations $x,y$: there is a configuration $z$ with $x\to z$ and
 
 *If.*
 1. *Diamond.* If $x$ goes to $x'$ by forwarding at $i$ and to $x''$ by forwarding at $j\ne i$, then $x'$ can still forward at $j$, $x''$ at $i$, and the results coincide; if $i=j$ then $x'=x''$. Hence, by induction on the numbers of steps, two configurations reachable from one configuration have a common successor. So "$x$ and $y$ have a common successor" is an equivalence relation $\sim$, and it is compatible with addition. Let $S$ be the set of classes of nonzero configurations. It is closed under addition, since every node has an outgoing edge and so a nonzero configuration never becomes $0$.
-2. *From any node one can get any node and something more.* Given $i,j$: follow a closed path from $i$ through every node and ending at $j$, always forwarding the copy that travels. Some node on it has at least two outgoing edges, because $E$ is strongly connected and not a cycle; there an extra copy is left behind. So $e_i\to e_j+c$ with $c\ne0$. Repeating with a copy taken from $c$, for every nonzero $a$ and every $b$ there is $c\ne0$ with $a\to b+c$.
+2. *From any node one can get any node and something more.* Some node $v$ has at least two outgoing edges, because $E$ is strongly connected, has an edge and is not a cycle. Given $i,j$, forward the travelling copy along a path from $i$ to $v$, then along one edge out of $v$, then along a path to $j$. Forwarding at $v$ leaves an extra copy behind, and copies never disappear. So $e_i\to e_j+c$ with $c\ne0$. Repeating with a copy taken from $c$, for every nonzero $a$ and every $b$ there is $c\ne0$ with $a\to b+c$.
 3. *$S$ is a group.* By step 2, for all $a,b\in S$ the equation $a=b+c$ has a solution in $S$. A nonempty commutative semigroup with this property is a group.
-4. *$S\cong K(E)$.* The homomorphism $\mathbb Z^n\to S$, $e_i\mapsto[e_i]$, kills $e_i-r_i$ and so factors through $\psi:K(E)\to S$. By "only if", $\varphi:S\to K(E)$, $[x]\mapsto[x]$, is well defined. On nonzero configurations $\psi\varphi=\mathrm{id}$, so $\varphi$ is injective, which is the claim. ∎
+4. *$S\cong K(E)$.* The homomorphism $\mathbb Z^n\to S$, $e_i\mapsto[e_i]$, kills $e_i-r_i$ and so factors through $\psi:K(E)\to S$. By "only if", $\varphi:S\to K(E)$, $[x]\mapsto[x]$, is well defined. On nonzero configurations $\psi\varphi=\mathrm{id}$, so $\varphi$ is injective, which is the claim. Also $\varphi\psi=\mathrm{id}$, since $\varphi\psi[e_i]=[e_i]$; so $\varphi$ is an isomorphism and every class contains a nonzero configuration. ∎
 
 ## Where the result comes from
 

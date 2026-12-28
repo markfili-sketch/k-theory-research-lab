@@ -15,7 +15,7 @@ For $X$ compact Hausdorff, $\mathrm{Vect}_{\mathbb C}(X)$ is the commutative mon
 
 ## THM-016 — Swan's theorem (cited)
 
-**Hypotheses.** $X$ compact Hausdorff; $C(X)$ the ring of continuous $\mathbb C$-valued functions. **Statement.** $E\mapsto\Gamma(X,E)$ (continuous sections) is an equivalence between complex vector bundles on $X$ and f.g. projective $C(X)$-modules. Source: R. G. Swan, *Vector bundles and projective modules*, Trans. AMS 105 (1962) 264–277 (REF-007; metadata verified on ams.org, theorem statement not read from the paper in this session).
+**Hypotheses.** $X$ compact Hausdorff; $C(X)$ the ring of continuous $\mathbb C$-valued functions. **Statement.** $E\mapsto\Gamma(X,E)$ (continuous sections) is an equivalence between complex vector bundles on $X$ and f.g. projective $C(X)$-modules. Source: R. G. Swan, *Vector bundles and projective modules*, Trans. AMS 105 (1962) 264–277 (REF-007), Theorem 2 with Corollaries 5 and 6, pp. 268–269: for $X$ compact Hausdorff a $C(X)$-module is a module of sections iff it is f.g. projective; full faithfulness is Theorem 1, p. 267 (for $X$ normal). Swan allows real, complex and quaternionic scalars and bundles of variable rank (p. 264). Read through an extraction tool, search log entry 34.
 
 **Deduction.** An equivalence preserving $\oplus$ induces a monoid isomorphism $\mathrm{Vect}_{\mathbb C}(X)\cong V(C(X))$, hence $K^0_{\mathrm{top}}(X)\cong K_0(C(X))$ (algebraic $K_0$ of the ring $C(X)$).
 

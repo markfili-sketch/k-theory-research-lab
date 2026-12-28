@@ -1,0 +1,21 @@
+# Invented graph, not real data: the six nodes and links that give the relations of EXP-009,
+# made strongly connected, plus the pair 1 -> 5 outside the component. Used by cargo test.
+1 5
+5 567
+5 620
+5 697
+5 716
+5 763
+290 5
+290 567
+567 567
+567 843
+620 290
+620 620
+697 5
+697 697
+716 5
+716 716
+763 5
+763 763
+843 290

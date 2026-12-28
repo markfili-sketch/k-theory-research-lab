@@ -2,7 +2,7 @@
 
 | Id | Statement | Kind | Proof | Review |
 |---|---|---|---|---|
-| THM-037 | $T=\mathbb F_p[x,t^2,t^3,y,y^{-1}]$ is a finitely generated domain and neither $K_1(T)$ nor $SK_1(T)$ is finitely generated | deduction | complete modulo two cited theorems | self-review |
+| THM-037 | $T=\mathbb F_p[x,t^2,t^3,y,y^{-1}]$ is a finitely generated domain and neither $K_1(T)$ nor $SK_1(T)$ is finitely generated | deduction | complete modulo two cited theorems | AI review (review 8) |
 
 **Why.** By THM-034 and THM-035, for $R$ commutative and finitely generated over $\mathbb Z$, $K_1(R)$ is finitely generated iff the additive group of the nilradical and $SK_1(R_{\mathrm{red}})$ are. All the failures of THM-030 come from the nilradical. This example shows that the condition on $SK_1$ can fail as well.
 

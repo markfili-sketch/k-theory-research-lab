@@ -170,6 +170,15 @@ EXPECTED = {
     "KTheoryLab.K1.fg_polynomial_zmod",
     "KTheoryLab.K1.fg_zHalf",
     "KTheoryLab.K1.fg_dual_int",
+    "KTheoryLab.K1.dualEquiv_snd",
+    "KTheoryLab.K1.dualEquiv_symm_apply",
+    "KTheoryLab.dlog_mul_fst",
+    "KTheoryLab.isDomain_of_isRegularLocalRing",
+    "KTheoryLab.isReduced_of_isRegularRing",
+    "KTheoryLab.dual_not_isRegularRing",
+    "KTheoryLab.eq_one_of_isAlgebraic",
+    "KTheoryLab.isDedekindDomain_iff_invertible",
+    "KTheoryLab.zHalf_two_divisible",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PATTERN = re.compile(

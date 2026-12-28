@@ -18,7 +18,7 @@ TOOLS = all(shutil.which(t) for t in ("gp", "gap"))
 def options(*args):
     return X.parser().parse_args(["--max-n", "12", "--max-n-meataxe", "8", "--max-disc", "200",
                                   "--max-cyclotomic", "7", "--max-certify", "7", "--max-sl2", "5",
-                                  "--trials", "10", *args])
+                                  "--trials", "10", "--max-rim", "7", "--rim-samples", "2", *args])
 
 
 class TestOwnSide(unittest.TestCase):

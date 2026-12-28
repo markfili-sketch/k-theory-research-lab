@@ -166,6 +166,7 @@
     "K0.equivDedekind",
     "K0.equivDedekind_ideal",
     "K0.equivDedekind_regular",
+    "isDedekindDomain_iff_invertible",
     "K0.equivDedekind_fst",
     "picCls_add",
     "coprimeEquiv"
@@ -311,12 +312,12 @@
   },
   {
    "id": "THM-024",
-   "statement": "two nonzero configurations of forwarded copies can reach a common one iff they agree in $\\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ",
+   "statement": "in a strongly connected network with an edge that is not a single cycle, two nonzero configurations of forwarded copies can reach a common one iff they agree in $\\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ",
    "kind": "known result",
    "proof": "complete",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": [],
-   "lean_note": "none",
+   "lean_note": "none (out of scope, see ROADMAP)",
    "file": "research/algebraic/THM-024-forwarding.md"
   },
   {
@@ -324,9 +325,9 @@
    "statement": "$K_0(\\mathrm{End}_K(V))=0$ for $\\dim_KV=\\aleph_0$; $V(R)\\cong\\mathbb N\\cup\\{\\infty\\}$",
    "kind": "known result",
    "proof": "complete",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": [],
-   "lean_note": "none",
+   "lean_note": "none (out of scope, see ROADMAP)",
    "file": "research/algebraic/THM-025-028-from-university-questions.md"
   },
   {
@@ -334,19 +335,19 @@
    "statement": "$K_0$ commutes with filtered colimits; a ring with $K_0\\cong\\mathbb Q$; a nonzero commutative ring has $\\mathbb Z[R]$ as a direct summand of $K_0$, so never $\\mathbb Q$ or $\\mathbb Z/n$",
    "kind": "known result",
    "proof": "complete; a ring with $K_0\\cong\\mathbb Z/n$ is cited",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": [],
-   "lean_note": "none",
+   "lean_note": "none (out of scope, see ROADMAP)",
    "file": "research/algebraic/THM-025-028-from-university-questions.md"
   },
   {
    "id": "THM-027",
    "statement": "tangent bundle of $S^2$: stably free and not free over $C(S^2;\\mathbb R)$; as a complex line bundle not stably free, complexified free",
    "kind": "known result",
-   "proof": "complete modulo Swan and the hairy ball theorem",
-   "review": "self-review",
+   "proof": "complete modulo Swan, the hairy ball theorem and homotopy invariance of vector bundles",
+   "review": "AI review (review 8)",
    "lean": [],
-   "lean_note": "none",
+   "lean_note": "none (out of scope, see ROADMAP)",
    "file": "research/algebraic/THM-025-028-from-university-questions.md"
   },
   {
@@ -354,9 +355,9 @@
    "statement": "the centre of $E(R)$ is trivial; $K_2(\\mathbb F_q)=0$",
    "kind": "known result",
    "proof": "complete modulo Matsumoto",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": [],
-   "lean_note": "none",
+   "lean_note": "none (out of scope, see ROADMAP)",
    "file": "research/algebraic/THM-025-028-from-university-questions.md"
   },
   {
@@ -364,8 +365,8 @@
    "statement": "$K_1(S[\\varepsilon])\\cong K_1(S)\\oplus S$ for a commutative ring $S$, $\\varepsilon^2=0$",
    "kind": "known result",
    "proof": "complete",
-   "review": "self-review",
-   "lean": ["K1.dualEquiv", "K1.map_cls", "K1.map_id", "K1.map_comp", "K1.det_map", "K1.cls_unip", "K1.dualEquiv_fst", "K1.dualEquiv_ofUnits"],
+   "review": "AI review (review 8)",
+   "lean": ["K1.dualEquiv", "K1.map_cls", "K1.map_id", "K1.map_comp", "K1.det_map", "K1.cls_unip", "K1.dualEquiv_fst", "K1.dualEquiv_ofUnits", "K1.dualEquiv_snd", "K1.dualEquiv_symm_apply", "dlog_mul_fst"],
    "lean_note": "compiled, with functoriality of $K_1$ for arbitrary rings",
    "file": "research/algebraic/THM-029-030-finite-generation.md"
   },
@@ -374,9 +375,9 @@
    "statement": "$K_1$ of three finitely generated non-reduced rings: infinite rank, infinite torsion, unbounded denominators (with LEM-011)",
    "kind": "deduction",
    "proof": "complete",
-   "review": "self-review",
-   "lean": ["bass_rank", "bass_torsion", "bass_denominators", "fg_prod_divisible_iff", "divisible_mem_range", "addGroup_fg_of_K1_dual", "dual_finiteType", "dual_not_isReduced", "K1.tangent_injective"],
-   "lean_note": "compiled; \"not reduced\" is in Lean, \"hence not regular\" is on paper",
+   "review": "AI review (review 8)",
+   "lean": ["bass_rank", "bass_torsion", "bass_denominators", "fg_prod_divisible_iff", "divisible_mem_range", "addGroup_fg_of_K1_dual", "dual_finiteType", "dual_not_isReduced", "K1.tangent_injective", "isDomain_of_isRegularLocalRing", "isReduced_of_isRegularRing", "dual_not_isRegularRing", "zHalf_two_divisible"],
+   "lean_note": "compiled, including \"not reduced, hence not regular\"",
    "file": "research/algebraic/THM-029-030-finite-generation.md"
   },
   {
@@ -384,7 +385,7 @@
    "statement": "$1\\to 1+I\\to K_1(R)\\to K_1(R/I)\\to1$ exact, $R$ commutative, $I$ in the Jacobson radical",
    "kind": "known result",
    "proof": "complete",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": ["K1.map_mk_surjective", "K1.kerEquiv", "K1.kerEquiv_apply"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-031-032-nilpotent-ideals.md"
@@ -394,7 +395,7 @@
    "statement": "$I$ nilpotent, $R$ commutative: $K_1(R)$ is finitely generated iff $K_1(R/I)$ and the additive group of $I$ are",
    "kind": "deduction",
    "proof": "complete",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": ["K1.fg_iff_of_isNilpotent", "K1.fg_iff_nilradical", "principalUnits_fg_iff"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-031-032-nilpotent-ideals.md"
@@ -404,8 +405,8 @@
    "statement": "$R$ reduced commutative, finitely generated over $\\mathbb Z$: $R^\\times$ is finitely generated (Roquette)",
    "kind": "known result",
    "proof": "complete",
-   "review": "self-review",
-   "lean": ["units_fg_of_isReduced", "units_fg_of_isDomain", "exists_valuations", "isAlgebraic_of_isIntegralElem", "exists_specialization", "UnitsFG.polynomial"],
+   "review": "AI review (review 8)",
+   "lean": ["units_fg_of_isReduced", "units_fg_of_isDomain", "exists_valuations", "isAlgebraic_of_isIntegralElem", "exists_specialization", "eq_one_of_isAlgebraic", "UnitsFG.polynomial"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-033-034-units.md"
   },
@@ -414,7 +415,7 @@
    "statement": "$R$ commutative, finitely generated over $\\mathbb Z$: $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are",
    "kind": "deduction",
    "proof": "complete",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": ["K1.fg_iff_SK1_nilradical", "units_fg_iff_nilradical"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-033-034-units.md"
@@ -424,7 +425,7 @@
    "statement": "$SK_1(R)\\cong SK_1(R/I)$ for $I$ in the Jacobson radical; for $R$ finitely generated over $\\mathbb Z$, $K_1(R)$ is finitely generated iff $SK_1(R_{\\mathrm{red}})$ and $(\\mathrm{nil}(R),+)$ are",
    "kind": "deduction",
    "proof": "complete",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": ["SK1.equivOfLeJacobson", "SK1.equivOfLeJacobson_apply", "K1.fg_iff_SK1_reduced"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-035-036-SK1.md"
@@ -434,7 +435,7 @@
    "statement": "$SK_1=1$ for Euclidean domains and their localizations; then $K_1(R)$ is finitely generated iff $(\\mathrm{nil}(R),+)$ is, when $R_{\\mathrm{red}}$ is of this kind",
    "kind": "known result",
    "proof": "complete",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": ["SK1.eq_bot_of_euclideanDomain", "SK1.eq_bot_of_isLocalization", "K1.fg_iff_of_reduced_euclidean", "columnReducible_of_euclideanDomain", "ColumnReducible.of_isLocalization", "K1.dual_fg_iff", "K1.fg_polynomial_zmod", "K1.fg_zHalf", "K1.fg_dual_int"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-035-036-SK1.md"
@@ -444,7 +445,7 @@
    "statement": "$T=\\mathbb F_p[x,t^2,t^3,y,y^{-1}]$ is a finitely generated domain and $SK_1(T)$, $K_1(T)$ are not finitely generated",
    "kind": "deduction",
    "proof": "complete modulo the units–Pic sequence and the fundamental theorem for $K_1$",
-   "review": "self-review",
+   "review": "AI review (review 8)",
    "lean": [],
    "lean_note": "none",
    "file": "research/algebraic/THM-037-reduced-not-enough.md"

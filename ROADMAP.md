@@ -28,7 +28,35 @@ Every objective has a **verification criterion**. An objective is done only when
 | M6 | yes | Swan, Bott cited with hypotheses; THM-017 deduction |
 | M7 | yes (draft) | comparison note `research/operator/`; survey draft `papers/k0-foundations/main.tex` compiled in CI |
 
-Stated limitations: no human review (all reviews are AI reviews, see `reports/self-critique-2026-12-22.md`); Markiyan's preparation level unconfirmed (issue #9); cited results not reproved. The main statement of every result proved in `research/algebraic/` up to THM-023 is compiled in Lean (2026-12-22, formalization round), THM-024 to THM-028 are not, THM-029 to THM-036 are (2026-12-28), THM-037 is not; the parts still missing are listed in `RESEARCH_STATE.md`. Next phase: a research question beyond known results (self-critique §3).
+Stated limitations: no human review (all reviews are AI reviews, see `reports/self-critique-2026-12-22.md`); Markiyan's preparation level unconfirmed (issue #9); cited results not reproved. The main statement of every result proved in `research/algebraic/` up to THM-023 is compiled in Lean (2026-12-22, formalization round), THM-029 to THM-036 are too (2026-12-28); THM-024 to THM-028 and THM-037 are out of scope for Lean, as decided below; the parts still missing are listed in `RESEARCH_STATE.md`. Next phase: a research question beyond known results (self-critique §3).
+
+## Scope of the Lean formalization (decided 2026-12-28)
+
+"Out of scope" means: no Lean version is planned, the registry says `none`, and the result rests on its written proof and an AI review. It can be reopened if a later result needs the statement.
+
+| Results | Decision | Reason |
+|---|---|---|
+| THM-001 to THM-012, THM-022, THM-023, EX-001 | in Lean | parts still missing are listed in `RESEARCH_STATE.md` |
+| THM-029 to THM-036, LEM-011 | in Lean | complete, including "not reduced, hence not regular" |
+| THM-024 (forwarded copies) | out | no other theorem here depends on it; the algebra (confluence, graph monoids) is known, and EXP-006 and EXP-009 test it on computed cases |
+| THM-025, THM-026 | out | textbook statements used as exercises; no other result uses them |
+| THM-027 | out | needs Swan's theorem and the hairy ball theorem, which are cited here and not in the Mathlib version used |
+| THM-028 | out | the first part is an exercise; the second needs Matsumoto's theorem, already formalized in Tau Ceti |
+| THM-037 | out | needs the fundamental theorem for $K_1(R[t,t^{-1}])$ and the units–Pic sequence, both cited |
+| THM-013 to THM-016, THM-018, THM-020, THM-021 | out | cited theorems, not proved here |
+| THM-017, THM-019 | out | already formalized in Tau Ceti in greater generality; repeating them would add nothing |
+
+## Self-assessment for issue #9 (open: waiting for Markiyan's answers)
+
+The pace of M3 to M7 rests on an assumed preparation that only Markiyan can confirm. One line per question is enough; "no" is a useful answer. When the five answers are here, the assumption at the top of this file is corrected and issue #9 is closed.
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Linear algebra: can you explain why every vector space of finite dimension is determined by its dimension, and what the determinant of a product is? | |
+| 2 | Rings and modules: can you give an example of a module that is not free, and say what a projective module is? | |
+| 3 | Categories and exact sequences: can you say what a functor is, and what it means that $0\to A\to B\to C\to0$ splits? | |
+| 4 | Topology: have you studied compact spaces, homotopy or vector bundles, in a course or alone? | |
+| 5 | Lean and code: can you read a Lean statement and say what it claims, and run the programs of this repository? | |
 
 ## Rules of progression
 

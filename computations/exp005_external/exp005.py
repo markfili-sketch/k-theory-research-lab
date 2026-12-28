@@ -15,6 +15,9 @@ Checks (S = what is compared; every comparison is an exact equality)
                     all fundamental discriminants -max-disc <= D < 0 (input of THM-010)
     pari-cyclotomic Cl(Z[zeta_p]) by bnfinit, certified by bnfcertify for p <= max-certify
                     (the group in Rim's theorem, THM-023)
+    pari-rim        for p <= 29 and primes q = 1 mod p: the class of (q, g - a) in Z[C_p] has the
+                    same order as its image in Cl(Z[zeta_p]), by an explicit generator
+                    (the isomorphism of THM-023 on sample classes)
     oeis-h-minus    relative class number h^-(p), from Maillet's determinant evaluated by
                     PARI  vs  OEIS A000927, 3 <= p <= 163
     gap-meataxe     composition factors of the regular module F_p[C_n] by the MeatAxe
@@ -189,6 +192,47 @@ def pari_cyclotomic(o):
                             f"unconditional for {cert}, the others under GRH")
 
 
+def pari_rim(o):
+    """The isomorphism of THM-023 on sample classes, by an explicit generator.
+
+    For a prime q = 1 mod p and a of order p mod q, I = (q, g - a) is an invertible ideal of
+    Z[C_p] of index q and J = (q, zeta - a) is its image in Z[zeta]. Let k be the order of [J],
+    from PARI. If the theorem holds, I^k is free, so it has a generator b. PARI gives a generator
+    of J^k; it is multiplied by a unit so that its value at zeta = 1 is +-1 mod p, and lifted to
+    b in Z[x]/(x^p - 1) with b(1) = +-1. The test on b uses integers only: b lies in I^k
+    (b(A) = 0 mod q^k, A the p-th root of 1 that lifts a) and the index of (b), the absolute value
+    of the resultant with x^p - 1, is q^k, the index of I^k. Hence (b) = I^k.
+    """
+    ps = [p for p in primes_upto(o.max_rim) if p > 2]
+    out = gp(f"""default(parisizemax, "2G");
+      gens(b, p) = {{ my(U=concat([lift(b.tu[2])], lift(b.fu)), seen=vector(p-1), todo, r, v);
+        seen[1]=Mod(1, b.pol); todo=List([1]);
+        for(i=1, p-1, if(i>#todo, break); r=todo[i];
+          for(j=1, #U, v=lift(Mod(r*subst(U[j], y, 1), p));
+            if(!seen[v], seen[v]=seen[r]*Mod(U[j], b.pol); listput(todo, v)))); seen }};
+      one(b, p, S, q) = {{ my(a, J, c, k, al, v, u, B, A);
+        a=lift(znprimroot(q)^((q-1)/p)); J=idealhnf(b, q, y-a); c=bnfisprincipal(b, J)[1];
+        k=1; for(i=1, #c, k=lcm(k, b.cyc[i]/gcd(b.cyc[i], c[i])));
+        al=lift(nfbasistoalg(b, bnfisprincipal(b, idealpow(b, J, k))[2]));
+        v=lift(1/Mod(subst(al, y, 1), p)); u=if(S[v], S[v], S[p-v]);
+        if(!u, return([q, k, 0]));
+        B=lift(Mod(al, b.pol)*u); v=subst(B, y, 1); v=if((v-1)%p, (-1-v)/p, (1-v)/p);
+        B=B+v*polcyclo(p, y); A=Mod(a, q^k)^(q^(k-1));
+        [q, k, denominator(content(B))==1 && A^p==1 && subst(B, y, A)==0
+               && abs(polresultant(y^p-1, B))==q^k] }};
+      {{foreach({ps}, p, b=bnfinit(polcyclo(p, y), 1); S=gens(b, p); L=List(); q=1;
+        while(#L<{o.rim_samples}, q+=2*p; if(isprime(q), listput(L, one(b, p, S, q))));
+        print(p, "|", Vec(L)))}}""")
+    vals = {int(k): json.loads(v) for k, v in out}
+    obs = {(p, q): ok for p, rows in vals.items() for q, _, ok in rows}
+    orders = {p: sorted({k for _, k, _ in rows}) for p, rows in vals.items()}
+    exp = {key: 1 for key in obs}
+    fails = compare(exp, obs)
+    if list(vals) != ps or len(obs) != len(ps) * o.rim_samples:
+        fails.append(("cases", (ps, o.rim_samples), len(obs)))
+    return len(exp), fails, f"orders of the sampled classes {orders}"
+
+
 def oeis_h_minus(o):
     ps = [p for p in primes_upto(163) if p > 2]
     out = gp("""hm(p)={my(g=(p-1)/2); abs(matdet(matrix(g,g,i,j,lift(Mod(i,p)/j))))/p^((p-3)/2)};
@@ -277,7 +321,8 @@ def gap_wedderga(o):
 
 CHECKS = {
     "pari-factor": pari_factor, "pari-sqrt-5": pari_sqrt5, "pari-quadratic": pari_quadratic,
-    "pari-cyclotomic": pari_cyclotomic, "oeis-h-minus": oeis_h_minus,
+    "pari-cyclotomic": pari_cyclotomic, "pari-rim": pari_rim,
+    "oeis-h-minus": oeis_h_minus,
     "gap-meataxe": gap_meataxe, "gap-exp001": gap_exp001, "gap-FxM2": gap_FxM2,
     "gap-SL2": gap_SL2, "gap-GLab": gap_GLab, "gap-wedderga": gap_wedderga,
 }
@@ -298,6 +343,8 @@ def parser():
     ap.add_argument("--max-disc", type=int, default=5000)
     ap.add_argument("--max-cyclotomic", type=int, default=31)
     ap.add_argument("--max-certify", type=int, default=19)
+    ap.add_argument("--max-rim", type=int, default=29)
+    ap.add_argument("--rim-samples", type=int, default=5, help="primes q for each p in pari-rim")
     ap.add_argument("--max-sl2", type=int, default=31)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--trials", type=int, default=200)
@@ -314,8 +361,10 @@ def main(argv=None):
         exp002.validate(o.max_n, o.primes)
     except ValueError as err:
         ap.error(str(err))
-    if min(o.max_n_meataxe, o.max_disc, o.max_cyclotomic, o.max_sl2, o.trials, o.jobs) < 1:
+    if min(o.max_n_meataxe, o.max_disc, o.max_cyclotomic, o.max_sl2, o.trials, o.jobs, o.rim_samples) < 1:
         ap.error("bounds, --trials and --jobs must be positive")
+    if not 3 <= o.max_rim <= 31:
+        ap.error("--max-rim must be between 3 and 31")
     if not 3 <= o.max_cyclotomic <= 163:
         ap.error("--max-cyclotomic must be between 3 and 163")
     missing = [t for t in ("gp", "gap") if not shutil.which(t)]

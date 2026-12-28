@@ -1,6 +1,6 @@
 # Research state
 
-_Last updated: 2026-12-28: note on the finite generation of $K_1$ (THM-037, `papers/k1-finite-generation/`); licence Apache 2.0._
+_Last updated: 2026-12-28: stabilization round (AI review 8, `Regular.lean`, scope of the Lean formalization, EXP-005 `pari-rim`)._
 
 ## Results
 
@@ -30,20 +30,20 @@ Generated from `research/results.json` (the only place where statuses are edited
 | THM-020, 021 | C*-algebra bridges | known result | cited | - | - | [THM-019-021-Cstar-K0.md](research/operator/THM-019-021-Cstar-K0.md) |
 | THM-022 | $K_0(\mathbb F_p[C_n])\cong\mathbb Z^{r(m)}$, $n=p^am$ (modular case) | deduction | complete | AI review (review 4) | compiled: ordered $K_0$, coordinates the ranks over the local factors, $r$ the number of distinct irreducible factors of $X^n-1$, equal for $n=p^am$ and $m$; residue degrees, coset count, $2^r$ idempotents and non-semisimplicity not formalized (`K0.cyclicAlgebra`, `K0.cyclicAlgebra_apply`, …) | [THM-022-modular-cyclic-group-algebras.md](research/algebraic/THM-022-modular-cyclic-group-algebras.md) |
 | THM-023 | Rim: $K_0(\mathbb Z[C_p])\cong K_0(\mathbb Z[\zeta_p])\cong\mathbb Z\oplus\mathrm{Cl}(\mathbb Z[\zeta_p])$ | known result | complete: §Proof modulo cited Mayer–Vietoris (C1) and C2, C3; §Second proof without C1 | AI review (review 5: first proof; review 7: second proof) | compiled by the second proof; $\mathbb Z[\zeta_p]=\mathcal O$ and its Dedekind property from Mathlib (`K0.rim`, `K0.map_rim_bijective`, …) | [THM-023-rim.md](research/algebraic/THM-023-rim.md) |
-| THM-024 | two nonzero configurations of forwarded copies can reach a common one iff they agree in $\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ | known result | complete | self-review | none | [THM-024-forwarding.md](research/algebraic/THM-024-forwarding.md) |
-| THM-025 | $K_0(\mathrm{End}_K(V))=0$ for $\dim_KV=\aleph_0$; $V(R)\cong\mathbb N\cup\{\infty\}$ | known result | complete | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
-| THM-026 | $K_0$ commutes with filtered colimits; a ring with $K_0\cong\mathbb Q$; a nonzero commutative ring has $\mathbb Z[R]$ as a direct summand of $K_0$, so never $\mathbb Q$ or $\mathbb Z/n$ | known result | complete; a ring with $K_0\cong\mathbb Z/n$ is cited | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
-| THM-027 | tangent bundle of $S^2$: stably free and not free over $C(S^2;\mathbb R)$; as a complex line bundle not stably free, complexified free | known result | complete modulo Swan and the hairy ball theorem | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
-| THM-028 | the centre of $E(R)$ is trivial; $K_2(\mathbb F_q)=0$ | known result | complete modulo Matsumoto | self-review | none | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
-| THM-029 | $K_1(S[\varepsilon])\cong K_1(S)\oplus S$ for a commutative ring $S$, $\varepsilon^2=0$ | known result | complete | self-review | compiled, with functoriality of $K_1$ for arbitrary rings (`K1.dualEquiv`, `K1.map_cls`, …) | [THM-029-030-finite-generation.md](research/algebraic/THM-029-030-finite-generation.md) |
-| THM-030 | $K_1$ of three finitely generated non-reduced rings: infinite rank, infinite torsion, unbounded denominators (with LEM-011) | deduction | complete | self-review | compiled; "not reduced" is in Lean, "hence not regular" is on paper (`bass_rank`, `bass_torsion`, …) | [THM-029-030-finite-generation.md](research/algebraic/THM-029-030-finite-generation.md) |
-| THM-031 | $1\to 1+I\to K_1(R)\to K_1(R/I)\to1$ exact, $R$ commutative, $I$ in the Jacobson radical | known result | complete | self-review | compiled (`K1.map_mk_surjective`, `K1.kerEquiv`, …) | [THM-031-032-nilpotent-ideals.md](research/algebraic/THM-031-032-nilpotent-ideals.md) |
-| THM-032 | $I$ nilpotent, $R$ commutative: $K_1(R)$ is finitely generated iff $K_1(R/I)$ and the additive group of $I$ are | deduction | complete | self-review | compiled (`K1.fg_iff_of_isNilpotent`, `K1.fg_iff_nilradical`, …) | [THM-031-032-nilpotent-ideals.md](research/algebraic/THM-031-032-nilpotent-ideals.md) |
-| THM-033 | $R$ reduced commutative, finitely generated over $\mathbb Z$: $R^\times$ is finitely generated (Roquette) | known result | complete | self-review | compiled (`units_fg_of_isReduced`, `units_fg_of_isDomain`, …) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
-| THM-034 | $R$ commutative, finitely generated over $\mathbb Z$: $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are | deduction | complete | self-review | compiled (`K1.fg_iff_SK1_nilradical`, `units_fg_iff_nilradical`) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
-| THM-035 | $SK_1(R)\cong SK_1(R/I)$ for $I$ in the Jacobson radical; for $R$ finitely generated over $\mathbb Z$, $K_1(R)$ is finitely generated iff $SK_1(R_{\mathrm{red}})$ and $(\mathrm{nil}(R),+)$ are | deduction | complete | self-review | compiled (`SK1.equivOfLeJacobson`, `SK1.equivOfLeJacobson_apply`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
-| THM-036 | $SK_1=1$ for Euclidean domains and their localizations; then $K_1(R)$ is finitely generated iff $(\mathrm{nil}(R),+)$ is, when $R_{\mathrm{red}}$ is of this kind | known result | complete | self-review | compiled (`SK1.eq_bot_of_euclideanDomain`, `SK1.eq_bot_of_isLocalization`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
-| THM-037 | $T=\mathbb F_p[x,t^2,t^3,y,y^{-1}]$ is a finitely generated domain and $SK_1(T)$, $K_1(T)$ are not finitely generated | deduction | complete modulo the units–Pic sequence and the fundamental theorem for $K_1$ | self-review | none | [THM-037-reduced-not-enough.md](research/algebraic/THM-037-reduced-not-enough.md) |
+| THM-024 | in a strongly connected network with an edge that is not a single cycle, two nonzero configurations of forwarded copies can reach a common one iff they agree in $\mathrm{coker}(I-M^T)$; two networks with equal spectrum differ | known result | complete | AI review (review 8) | none (out of scope, see ROADMAP) | [THM-024-forwarding.md](research/algebraic/THM-024-forwarding.md) |
+| THM-025 | $K_0(\mathrm{End}_K(V))=0$ for $\dim_KV=\aleph_0$; $V(R)\cong\mathbb N\cup\{\infty\}$ | known result | complete | AI review (review 8) | none (out of scope, see ROADMAP) | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-026 | $K_0$ commutes with filtered colimits; a ring with $K_0\cong\mathbb Q$; a nonzero commutative ring has $\mathbb Z[R]$ as a direct summand of $K_0$, so never $\mathbb Q$ or $\mathbb Z/n$ | known result | complete; a ring with $K_0\cong\mathbb Z/n$ is cited | AI review (review 8) | none (out of scope, see ROADMAP) | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-027 | tangent bundle of $S^2$: stably free and not free over $C(S^2;\mathbb R)$; as a complex line bundle not stably free, complexified free | known result | complete modulo Swan, the hairy ball theorem and homotopy invariance of vector bundles | AI review (review 8) | none (out of scope, see ROADMAP) | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-028 | the centre of $E(R)$ is trivial; $K_2(\mathbb F_q)=0$ | known result | complete modulo Matsumoto | AI review (review 8) | none (out of scope, see ROADMAP) | [THM-025-028-from-university-questions.md](research/algebraic/THM-025-028-from-university-questions.md) |
+| THM-029 | $K_1(S[\varepsilon])\cong K_1(S)\oplus S$ for a commutative ring $S$, $\varepsilon^2=0$ | known result | complete | AI review (review 8) | compiled, with functoriality of $K_1$ for arbitrary rings (`K1.dualEquiv`, `K1.map_cls`, …) | [THM-029-030-finite-generation.md](research/algebraic/THM-029-030-finite-generation.md) |
+| THM-030 | $K_1$ of three finitely generated non-reduced rings: infinite rank, infinite torsion, unbounded denominators (with LEM-011) | deduction | complete | AI review (review 8) | compiled, including "not reduced, hence not regular" (`bass_rank`, `bass_torsion`, …) | [THM-029-030-finite-generation.md](research/algebraic/THM-029-030-finite-generation.md) |
+| THM-031 | $1\to 1+I\to K_1(R)\to K_1(R/I)\to1$ exact, $R$ commutative, $I$ in the Jacobson radical | known result | complete | AI review (review 8) | compiled (`K1.map_mk_surjective`, `K1.kerEquiv`, …) | [THM-031-032-nilpotent-ideals.md](research/algebraic/THM-031-032-nilpotent-ideals.md) |
+| THM-032 | $I$ nilpotent, $R$ commutative: $K_1(R)$ is finitely generated iff $K_1(R/I)$ and the additive group of $I$ are | deduction | complete | AI review (review 8) | compiled (`K1.fg_iff_of_isNilpotent`, `K1.fg_iff_nilradical`, …) | [THM-031-032-nilpotent-ideals.md](research/algebraic/THM-031-032-nilpotent-ideals.md) |
+| THM-033 | $R$ reduced commutative, finitely generated over $\mathbb Z$: $R^\times$ is finitely generated (Roquette) | known result | complete | AI review (review 8) | compiled (`units_fg_of_isReduced`, `units_fg_of_isDomain`, …) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
+| THM-034 | $R$ commutative, finitely generated over $\mathbb Z$: $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are | deduction | complete | AI review (review 8) | compiled (`K1.fg_iff_SK1_nilradical`, `units_fg_iff_nilradical`) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
+| THM-035 | $SK_1(R)\cong SK_1(R/I)$ for $I$ in the Jacobson radical; for $R$ finitely generated over $\mathbb Z$, $K_1(R)$ is finitely generated iff $SK_1(R_{\mathrm{red}})$ and $(\mathrm{nil}(R),+)$ are | deduction | complete | AI review (review 8) | compiled (`SK1.equivOfLeJacobson`, `SK1.equivOfLeJacobson_apply`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
+| THM-036 | $SK_1=1$ for Euclidean domains and their localizations; then $K_1(R)$ is finitely generated iff $(\mathrm{nil}(R),+)$ is, when $R_{\mathrm{red}}$ is of this kind | known result | complete | AI review (review 8) | compiled (`SK1.eq_bot_of_euclideanDomain`, `SK1.eq_bot_of_isLocalization`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
+| THM-037 | $T=\mathbb F_p[x,t^2,t^3,y,y^{-1}]$ is a finitely generated domain and $SK_1(T)$, $K_1(T)$ are not finitely generated | deduction | complete modulo the units–Pic sequence and the fundamental theorem for $K_1$ | AI review (review 8) | none | [THM-037-reduced-not-enough.md](research/algebraic/THM-037-reduced-not-enough.md) |
 <!-- results:end -->
 
 ## Simulator (2026-12-26)
@@ -96,7 +96,7 @@ Triggered by an external reading of commit 4c1e95c (consolidation plan). Each po
 
 ## Sources
 
-REF-001…010 in `literature/references.bib`; queries and access levels in `literature/search-log.md`. Weibel II and III pinpoints checked against the author's PDFs (through an automated extraction tool). Swan, Quillen, RLL, Blackadar, Atiyah: metadata verified, texts not read.
+REF-001…010 in `literature/references.bib`; queries and access levels in `literature/search-log.md`. Weibel II and III pinpoints checked against the author's PDFs (through an automated extraction tool). Swan 1962: Theorems 1 and 2 read (search log 34). Quillen, RLL, Blackadar, Atiyah: metadata verified, texts not read.
 
 ## Gaps and open items
 
@@ -104,14 +104,14 @@ Stated limitations (not tasks this lab can close alone):
 - **No human review.** Every review is an AI review (same model family) or a self-review; see `00-conventions.md`.
 - Cited inputs are not reproved (Swan, Bott, Quillen; Wedderburn–Artin and $\mathbb Z[\zeta_p]=\mathcal O$ Dedekind are taken from Mathlib; the general Mayer–Vietoris sequence is used only in the first proof of THM-023, not in the second). Rim's 1959 paper was not accessed; THM-023 follows Weibel II Ex. 2.9.
 - arXiv / zbMATH Open not reachable from the cloud environment.
-- Preparation level of Markiyan unconfirmed (issue #9); the roadmap keeps its stated assumption.
+- Preparation level of Markiyan unconfirmed (issue #9); the roadmap keeps its stated assumption and has five questions for Markiyan to answer.
 
 Lean, still missing (exact step):
 - LEM-004 ($SL_n(F)=E_n(F)$) is not a separate statement; its content enters THM-012 through Mathlib's reduction by transvections.
-- THM-010: Mathlib's definition of Dedekind domain is used; its equivalence with "every nonzero ideal invertible", LEM-002 for non-coprime ideals and LEM-010 are not formalized.
+- THM-010: Mathlib's definition of Dedekind domain is used; its equivalence with "every nonzero ideal invertible" is in Lean since 2026-12-28 (`isDedekindDomain_iff_invertible`). LEM-002 for non-coprime ideals and LEM-010 are not formalized.
 - THM-011b/022: field factors and residue degrees, the $2^r$ idempotents and non-semisimplicity are not formalized. The number of irreducible factors of $X^m-1$ over $\mathbb F_p$ as the number of cyclotomic cosets is proved on paper and checked in EXP-002, not in Lean.
 - EX-001: the full group $K_0(\mathbb Z[\sqrt{-5}])$ needs that this ring is Dedekind and its class number, both cited.
-- THM-017, THM-019 (topological and C*-algebraic deductions) and the cited theorems THM-013–016, 018, 020, 021.
+- Out of scope by decision (`ROADMAP.md`, "Scope of the Lean formalization"): THM-013 to THM-021, THM-024 to THM-028, THM-037.
 
 Next phase (outside the current plan): the research question of the self-critique §3 and $\tilde K_0(\mathbb Z[G])$ for non-cyclic $G$.
 
@@ -174,7 +174,7 @@ Report: `reports/external-checks-2026-12-22.md`.
 * **THM-024** (self-review): in a strongly connected network that is not a cycle, two nonzero starts can be forwarded to a common situation iff they have the same class in $K_0$. It separates $A=\begin{pmatrix}3&2\\2&1\end{pmatrix}$ from $B=\begin{pmatrix}4&1\\1&0\end{pmatrix}$, which have the same spectrum: one copy and three copies at a node can meet in $A$, never in $B$.
 * **EXP-006:** search and $K_0$ agree on 182 pairs of starts, 0 disagreements.
 * **Negative part:** if two copies count as one (people informed instead of copies), the group is trivial. No link with the spread of beliefs is claimed.
-* **Gaps:** no independent review, not in Lean; Franks 1984 not read in full.
+* **Gaps:** not in Lean (out of scope); Franks 1984 not read in full. AI review 8 done on 2026-12-28.
 
 ## University questions (2026-12-26)
 
@@ -242,3 +242,15 @@ Background: Bass's conjecture ($K_n(R)$ finitely generated for $R$ regular and f
 * **THM-037** (on paper, not in Lean): a finitely generated domain with $SK_1$ not finitely generated, so the second condition is needed.
 * **Gaps:** no mathematician has read it; whether the criterion is in the literature is not settled (search log 32).
 * **Next action:** find a reader in algebraic K-theory. No new theorems on this line before that.
+
+## Stabilization (2026-12-28)
+
+No new result; gaps of the existing ones are closed or stated.
+* **Review 8** (two separate AI agents, own proofs first): THM-024 to THM-028 and THM-037 (`reports/review-8-A.md`), LEM-011 and THM-029 to THM-036 (`reports/review-8-B.md`). No false statement in the notes and no circular step. One step of THM-024 could fail as worded and was rewritten; the summary of THM-024 in the registry lacked its hypotheses; the remaining findings were applied. **It is not a human review; there is none.**
+* **Lean:** regular local rings are domains, regular rings are reduced, $S[\varepsilon]$ is never regular for $S\ne0$ (`Regular.lean`); $R$ is Dedekind in Mathlib's sense iff every nonzero ideal is invertible (`isDedekindDomain_iff_invertible`; fields satisfy both, while the convention of THM-010 excludes them); formulas for both directions of THM-029; Lemma C of THM-033 as one statement.
+* **Verification:** locally, Lean 4.37.1: `lake build KTheoryLab` success (7681 jobs); `check_axioms.py`: `OK (167 declarations, axioms within ['Classical.choice', 'Quot.sound', 'propext'])`; no `sorry`/`admit`.
+* **Scope:** what stays out of Lean, with reasons, is now decided in `ROADMAP.md`.
+* **EXP-005 `pari-rim`:** the isomorphism of THM-023 on 45 sample classes, $p\le29$, by explicit generators; 0 disagreements.
+* **EXP-009:** its code now has a test in CI on an invented graph, without the download.
+* **Sources:** Swan's Theorem 2 read; Rim 1959 not accessible (search log 33–35).
+* **Next action:** the five answers of issue #9 (`ROADMAP.md`); a human reader.

@@ -160,6 +160,13 @@ def dlog : S[ε]ˣ →* Multiplicative S where
     simp only [smul_eq_mul, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
     linear_combination (snd v.val * fst v.inv) * hu + (snd u.val * fst u.inv) * hv
 
+/-- `dlog (a + b ε) = b / a`. -/
+theorem dlog_mul_fst (v : S[ε]ˣ) : (dlog v).toAdd * fst v.val = snd v.val := by
+  have h : fst v.inv * fst v.val = 1 := by
+    rw [← TrivSqZeroExt.fst_mul, v.inv_val, TrivSqZeroExt.fst_one]
+  show snd v.val * fst v.inv * fst v.val = snd v.val
+  rw [mul_assoc, h, mul_one]
+
 theorem dlog_dualUnit (s : Multiplicative S) : dlog (dualUnit s) = s := by
   simp [dlog, dualUnit]
 
@@ -284,6 +291,14 @@ def K1.dualEquiv : K1 S[ε] ≃* K1 S × Multiplicative S where
 
 theorem K1.dualEquiv_fst (x : K1 S[ε]) :
     (K1.dualEquiv S x).1 = K1.map (fstHom S S S).toRingHom x := rfl
+
+/-- The second coordinate is `dlog` of the determinant. -/
+theorem K1.dualEquiv_snd (x : K1 S[ε]) :
+    (K1.dualEquiv S x).2 = dlog (K1.det S[ε] x) := rfl
+
+/-- The inverse is `(y, s) ↦ ι(y) [1 + s ε]`. -/
+theorem K1.dualEquiv_symm_apply (p : K1 S × Multiplicative S) :
+    (K1.dualEquiv S).symm p = K1.dualInl S p.1 * K1.ofUnits S[ε] (dualUnit p.2) := rfl
 
 theorem K1.dualEquiv_ofUnits (s : S) :
     K1.dualEquiv S (K1.ofUnits S[ε] (dualUnit (Multiplicative.ofAdd s))) =

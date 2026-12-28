@@ -23,6 +23,7 @@ import KTheoryLab.FiniteGeneration
 import KTheoryLab.Nilpotent
 import KTheoryLab.Units
 import KTheoryLab.SK1
+import KTheoryLab.Regular
 
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
@@ -182,3 +183,12 @@ import KTheoryLab.SK1
 #print axioms KTheoryLab.K1.fg_polynomial_zmod
 #print axioms KTheoryLab.K1.fg_zHalf
 #print axioms KTheoryLab.K1.fg_dual_int
+#print axioms KTheoryLab.K1.dualEquiv_snd
+#print axioms KTheoryLab.K1.dualEquiv_symm_apply
+#print axioms KTheoryLab.dlog_mul_fst
+#print axioms KTheoryLab.isDomain_of_isRegularLocalRing
+#print axioms KTheoryLab.isReduced_of_isRegularRing
+#print axioms KTheoryLab.dual_not_isRegularRing
+#print axioms KTheoryLab.eq_one_of_isAlgebraic
+#print axioms KTheoryLab.isDedekindDomain_iff_invertible
+#print axioms KTheoryLab.zHalf_two_divisible
