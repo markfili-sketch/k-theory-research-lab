@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Interactive pictures of the Grothendieck completion, K0 of semisimple rings and forwarded copies"
+license = "Apache-2.0"
 publish = false
 
 [lib]

@@ -95,3 +95,7 @@ cd formalization/lean && lake exe cache get && lake build KTheoryLab.AxiomCheck
 ```
 
 Python ≥ 3.10, standard library only; EXP-005 also needs `apt-get install pari-gp gap-core gap-libs` (its tests are skipped without them). Lean toolchain pinned in `formalization/lean/lean-toolchain`, Mathlib pinned to tag `v4.37.1`.
+
+## License
+
+Code, proofs, texts and images of this repository are released under the [Apache License 2.0](LICENSE). Data downloaded by `lab/get-data.sh`, Mathlib and the cited works are not part of the repository and keep their own terms.
