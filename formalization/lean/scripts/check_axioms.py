@@ -150,6 +150,14 @@ EXPECTED = {
     "KTheoryLab.principalUnits_fg_iff",
     "KTheoryLab.K1.fg_iff_of_isNilpotent",
     "KTheoryLab.K1.fg_iff_nilradical",
+    "KTheoryLab.exists_valuations",
+    "KTheoryLab.isAlgebraic_of_isIntegralElem",
+    "KTheoryLab.exists_specialization",
+    "KTheoryLab.UnitsFG.polynomial",
+    "KTheoryLab.units_fg_of_isDomain",
+    "KTheoryLab.units_fg_of_isReduced",
+    "KTheoryLab.units_fg_iff_nilradical",
+    "KTheoryLab.K1.fg_iff_SK1_nilradical",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PATTERN = re.compile(

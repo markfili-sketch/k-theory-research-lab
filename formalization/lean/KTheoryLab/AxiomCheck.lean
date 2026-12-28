@@ -21,6 +21,7 @@ import KTheoryLab.Rim
 import KTheoryLab.DualNumbers
 import KTheoryLab.FiniteGeneration
 import KTheoryLab.Nilpotent
+import KTheoryLab.Units
 
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
@@ -160,3 +161,11 @@ import KTheoryLab.Nilpotent
 #print axioms KTheoryLab.principalUnits_fg_iff
 #print axioms KTheoryLab.K1.fg_iff_of_isNilpotent
 #print axioms KTheoryLab.K1.fg_iff_nilradical
+#print axioms KTheoryLab.exists_valuations
+#print axioms KTheoryLab.isAlgebraic_of_isIntegralElem
+#print axioms KTheoryLab.exists_specialization
+#print axioms KTheoryLab.UnitsFG.polynomial
+#print axioms KTheoryLab.units_fg_of_isDomain
+#print axioms KTheoryLab.units_fg_of_isReduced
+#print axioms KTheoryLab.units_fg_iff_nilradical
+#print axioms KTheoryLab.K1.fg_iff_SK1_nilradical
