@@ -22,3 +22,4 @@ import KTheoryLab.DualNumbers
 import KTheoryLab.FiniteGeneration
 import KTheoryLab.Nilpotent
 import KTheoryLab.Units
+import KTheoryLab.SK1

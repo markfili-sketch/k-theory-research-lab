@@ -87,3 +87,9 @@ Not done yet: arXiv and zbMATH Open searches were not run in this session (arxiv
 |---|---|---|---|---|
 | 28 | web search for Roquette 1958 → eudml.org doc 146429; arXiv 1107.5756 | bibliographic data (REF-017); the statement "the unit group of a domain finitely generated over $\mathbb Z$ is finitely generated", attributed to Roquette (REF-018) | catalogue page and an automated extraction of the preprint | Roquette's paper not read. arXiv 1905.01862 was looked at for the criterion with the nilradical (THM-034): it has the sequence $1\to1+N\to A^*\to(A/N)^*\to1$, not the criterion |
 | 29 | Tau Ceti (d89d081), Mathlib v4.37.1, quillen-k-theory (c561118): text search `Roquette`, `S-unit`, `Group.FG`/`Monoid.FG` of units; web search for a Lean formalization | Tau Ceti: $S$-units of Dedekind domains with finite class group (`DedekindDomain/SInteger/Unit.lean`) and of function fields over a finite field (`HolomorphyRing/Unit.lean`). Mathlib: Dirichlet's unit theorem | sources searched, nothing compiled | the general theorem (THM-033) and THM-034 were not found; a text search does not prove absence |
+
+## 2026-12-28 — $SK_1$ (THM-035, THM-036)
+
+| # | Query / URL | Found | Access | Limits |
+|---|---|---|---|---|
+| 30 | Tau Ceti (5b28ce2a5, 2026-12-28), text search `SK₁`, `specialAlgebraicK1`, `mennicke`; quillen-k-theory (c561118) and Mathlib v4.37.1, same words | Tau Ceti: $SK_1=1$ for Euclidean domains (`DeterminantK1.lean`); Mennicke symbols, $C_I\cong SK_1(A,I)$ for Dedekind $A$ (`RelativeK1/Equiv.lean`); $SK_1(A,I)$ is killed by the number of roots of unity for localizations of rings of integers (`MennickeSymbol/Exponent.lean`), after Bass–Milnor–Serre, Publ. IHÉS 33 (1967) | sources searched and partly read, nothing compiled | $SK_1(\mathcal O_K)=1$ and $SK_1(R)\cong SK_1(R/I)$ were not found as statements; a text search does not prove absence |

@@ -22,6 +22,7 @@ import KTheoryLab.DualNumbers
 import KTheoryLab.FiniteGeneration
 import KTheoryLab.Nilpotent
 import KTheoryLab.Units
+import KTheoryLab.SK1
 
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat
 #print axioms KTheoryLab.grothendieckEquivIntOfEquivNat_gen
@@ -169,3 +170,15 @@ import KTheoryLab.Units
 #print axioms KTheoryLab.units_fg_of_isReduced
 #print axioms KTheoryLab.units_fg_iff_nilradical
 #print axioms KTheoryLab.K1.fg_iff_SK1_nilradical
+#print axioms KTheoryLab.SK1.equivOfLeJacobson
+#print axioms KTheoryLab.SK1.equivOfLeJacobson_apply
+#print axioms KTheoryLab.K1.fg_iff_SK1_reduced
+#print axioms KTheoryLab.columnReducible_of_euclideanDomain
+#print axioms KTheoryLab.ColumnReducible.of_isLocalization
+#print axioms KTheoryLab.SK1.eq_bot_of_euclideanDomain
+#print axioms KTheoryLab.SK1.eq_bot_of_isLocalization
+#print axioms KTheoryLab.K1.fg_iff_of_reduced_euclidean
+#print axioms KTheoryLab.K1.dual_fg_iff
+#print axioms KTheoryLab.K1.fg_polynomial_zmod
+#print axioms KTheoryLab.K1.fg_zHalf
+#print axioms KTheoryLab.K1.fg_dual_int

@@ -1,6 +1,6 @@
 # Research state
 
-_Last updated: 2026-12-28: units of finitely generated commutative rings and $K_1$ (THM-033, THM-034, in Lean)._
+_Last updated: 2026-12-28: $SK_1$ and finite generation of $K_1$ (THM-035, THM-036, in Lean)._
 
 ## Results
 
@@ -41,6 +41,8 @@ Generated from `research/results.json` (the only place where statuses are edited
 | THM-032 | $I$ nilpotent, $R$ commutative: $K_1(R)$ is finitely generated iff $K_1(R/I)$ and the additive group of $I$ are | deduction | complete | self-review | compiled (`K1.fg_iff_of_isNilpotent`, `K1.fg_iff_nilradical`, …) | [THM-031-032-nilpotent-ideals.md](research/algebraic/THM-031-032-nilpotent-ideals.md) |
 | THM-033 | $R$ reduced commutative, finitely generated over $\mathbb Z$: $R^\times$ is finitely generated (Roquette) | known result | complete | self-review | compiled (`units_fg_of_isReduced`, `units_fg_of_isDomain`, …) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
 | THM-034 | $R$ commutative, finitely generated over $\mathbb Z$: $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are | deduction | complete | self-review | compiled (`K1.fg_iff_SK1_nilradical`, `units_fg_iff_nilradical`) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
+| THM-035 | $SK_1(R)\cong SK_1(R/I)$ for $I$ in the Jacobson radical; for $R$ finitely generated over $\mathbb Z$, $K_1(R)$ is finitely generated iff $SK_1(R_{\mathrm{red}})$ and $(\mathrm{nil}(R),+)$ are | deduction | complete | self-review | compiled (`SK1.equivOfLeJacobson`, `SK1.equivOfLeJacobson_apply`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
+| THM-036 | $SK_1=1$ for Euclidean domains and their localizations; then $K_1(R)$ is finitely generated iff $(\mathrm{nil}(R),+)$ is, when $R_{\mathrm{red}}$ is of this kind | known result | complete | self-review | compiled (`SK1.eq_bot_of_euclideanDomain`, `SK1.eq_bot_of_isLocalization`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
 <!-- results:end -->
 
 ## Simulator (2026-12-26)
@@ -221,4 +223,13 @@ Background: Bass's conjecture ($K_n(R)$ finitely generated for $R$ regular and f
 * **Second look at THM-029 to THM-032:** GAP computes $GL_n(R)^{\mathrm{ab}}$ for ten finite commutative rings; all agree with $R^\times$ (`computations/review_k1/`). The review label stays "self-review": the same author did it.
 * **Verification:** locally `lake build KTheoryLab.Units` success (7212 jobs); the new declarations use only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`. The whole library and the full list (146 declarations) are checked in CI.
 * **Gaps:** self-review only. Nothing is proved about $SK_1(R)$ for reduced or regular $R$: in degree 1, for commutative rings, this is what remains of the question of finite generation.
-* **Next action:** $SK_1$ in dimension 1: which part of the Bass–Milnor–Serre theorem ($SK_1(\mathcal O_K)=1$) exists in Lean; Tau Ceti first.
+* **Next action:** done in the next section.
+
+## $SK_1$ (2026-12-28)
+
+* **Decision:** the Bass–Milnor–Serre theorem ($SK_1=1$ for $S$-integers) is not repeated here: Tau Ceti is formalizing it and is already far (search log 30).
+* **THM-035** (Lean: `SK1.lean`): $SK_1(R)\cong SK_1(R/I)$ for $I$ in the Jacobson radical. So for $R$ commutative and finitely generated over $\mathbb Z$, $K_1(R)$ is finitely generated iff $SK_1$ of the reduced ring and the additive group of the nilradical are.
+* **THM-036** (Lean): $SK_1=1$ for Euclidean domains (known, also in Tau Ceti) and their localizations. $K_1(\mathbb F_p[x])$, $K_1(\mathbb Z[\frac12])$, $K_1(\mathbb Z[\varepsilon])$ are finitely generated; this closes, for the first two, the gap noted under THM-032.
+* **Verification:** locally `lake build KTheoryLab.SK1` success; the 12 new declarations use only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`. The whole library and the full list (158 declarations) are checked in CI.
+* **Gaps:** self-review only. Nothing on $SK_1$ of reduced rings beyond the Euclidean case; $K_1(\mathbb Z[x])$ is not computed.
+* **Next action:** degree 1 is reduced to $SK_1$ of reduced rings; the natural continuation is $K_1(\mathbb Z[x])$ (homotopy invariance for regular rings) or a pause on this line for an outside review.

@@ -158,6 +158,18 @@ EXPECTED = {
     "KTheoryLab.units_fg_of_isReduced",
     "KTheoryLab.units_fg_iff_nilradical",
     "KTheoryLab.K1.fg_iff_SK1_nilradical",
+    "KTheoryLab.SK1.equivOfLeJacobson",
+    "KTheoryLab.SK1.equivOfLeJacobson_apply",
+    "KTheoryLab.K1.fg_iff_SK1_reduced",
+    "KTheoryLab.columnReducible_of_euclideanDomain",
+    "KTheoryLab.ColumnReducible.of_isLocalization",
+    "KTheoryLab.SK1.eq_bot_of_euclideanDomain",
+    "KTheoryLab.SK1.eq_bot_of_isLocalization",
+    "KTheoryLab.K1.fg_iff_of_reduced_euclidean",
+    "KTheoryLab.K1.dual_fg_iff",
+    "KTheoryLab.K1.fg_polynomial_zmod",
+    "KTheoryLab.K1.fg_zHalf",
+    "KTheoryLab.K1.fg_dual_int",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PATTERN = re.compile(

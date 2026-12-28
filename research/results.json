@@ -418,6 +418,26 @@
    "lean": ["K1.fg_iff_SK1_nilradical", "units_fg_iff_nilradical"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-033-034-units.md"
+  },
+  {
+   "id": "THM-035",
+   "statement": "$SK_1(R)\\cong SK_1(R/I)$ for $I$ in the Jacobson radical; for $R$ finitely generated over $\\mathbb Z$, $K_1(R)$ is finitely generated iff $SK_1(R_{\\mathrm{red}})$ and $(\\mathrm{nil}(R),+)$ are",
+   "kind": "deduction",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": ["SK1.equivOfLeJacobson", "SK1.equivOfLeJacobson_apply", "K1.fg_iff_SK1_reduced"],
+   "lean_note": "compiled",
+   "file": "research/algebraic/THM-035-036-SK1.md"
+  },
+  {
+   "id": "THM-036",
+   "statement": "$SK_1=1$ for Euclidean domains and their localizations; then $K_1(R)$ is finitely generated iff $(\\mathrm{nil}(R),+)$ is, when $R_{\\mathrm{red}}$ is of this kind",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": ["SK1.eq_bot_of_euclideanDomain", "SK1.eq_bot_of_isLocalization", "K1.fg_iff_of_reduced_euclidean", "columnReducible_of_euclideanDomain", "ColumnReducible.of_isLocalization", "K1.dual_fg_iff", "K1.fg_polynomial_zmod", "K1.fg_zHalf", "K1.fg_dual_int"],
+   "lean_note": "compiled",
+   "file": "research/algebraic/THM-035-036-SK1.md"
   }
  ]
 }
