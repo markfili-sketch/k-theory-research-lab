@@ -23,7 +23,7 @@ Every result is tracked by a stable identifier (`DEF-`, `LEM-`, `THM-`, `REF-`, 
 | `research/algebraic/` | conventions, definitions and proofs (Markdown + LaTeX) |
 | `research/topological/`, `research/operator/` | topological and C*-algebra K-theory (cited bridges) |
 | `reports/` | independent reviews, external checks, university exam questions |
-| `papers/` | survey draft (LaTeX, compiled in CI) |
+| `papers/` | survey draft and a short note on the finite generation of $K_1$ (LaTeX, compiled in CI) |
 | `assets/logo/` | lab logo (wordmark and mark, light/dark SVG); the mark is the lattice $\mathbb{N}\times\mathbb{N}$ with the diagonals $(a,b)\sim(a+c,b+c)$ of the Grothendieck completion |
 | `literature/` | `references.bib` (verified entries only) and `search-log.md` |
 | `computations/` | reproducible experiments (exact arithmetic) |
@@ -73,6 +73,7 @@ Statuses are generated from `research/results.json` (single source; checked in C
 | THM-034 | $R$ commutative, finitely generated over $\mathbb Z$: $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are | deduction | complete | self-review | compiled (`K1.fg_iff_SK1_nilradical`, `units_fg_iff_nilradical`) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
 | THM-035 | $SK_1(R)\cong SK_1(R/I)$ for $I$ in the Jacobson radical; for $R$ finitely generated over $\mathbb Z$, $K_1(R)$ is finitely generated iff $SK_1(R_{\mathrm{red}})$ and $(\mathrm{nil}(R),+)$ are | deduction | complete | self-review | compiled (`SK1.equivOfLeJacobson`, `SK1.equivOfLeJacobson_apply`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
 | THM-036 | $SK_1=1$ for Euclidean domains and their localizations; then $K_1(R)$ is finitely generated iff $(\mathrm{nil}(R),+)$ is, when $R_{\mathrm{red}}$ is of this kind | known result | complete | self-review | compiled (`SK1.eq_bot_of_euclideanDomain`, `SK1.eq_bot_of_isLocalization`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
+| THM-037 | $T=\mathbb F_p[x,t^2,t^3,y,y^{-1}]$ is a finitely generated domain and $SK_1(T)$, $K_1(T)$ are not finitely generated | deduction | complete modulo the units–Pic sequence and the fundamental theorem for $K_1$ | self-review | none | [THM-037-reduced-not-enough.md](research/algebraic/THM-037-reduced-not-enough.md) |
 <!-- results:end -->
 
 Worked example $A=F\times M_2(F)$: $\theta:K_0(A)\cong\mathbb Z^2$ with $\theta[F\times0]=(1,0)$, $\theta[0\times F^2_{\mathrm{col}}]=(0,1)$, $\theta[A]=(1,2)$, compiled in `KTheoryLab/Examples.lean` and recomputed in EXP-004, together with the positive cone `thetaFM2_cone` (image of $V(A)$ is $\mathbb N^2$).

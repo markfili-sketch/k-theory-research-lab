@@ -438,6 +438,16 @@
    "lean": ["SK1.eq_bot_of_euclideanDomain", "SK1.eq_bot_of_isLocalization", "K1.fg_iff_of_reduced_euclidean", "columnReducible_of_euclideanDomain", "ColumnReducible.of_isLocalization", "K1.dual_fg_iff", "K1.fg_polynomial_zmod", "K1.fg_zHalf", "K1.fg_dual_int"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-035-036-SK1.md"
+  },
+  {
+   "id": "THM-037",
+   "statement": "$T=\\mathbb F_p[x,t^2,t^3,y,y^{-1}]$ is a finitely generated domain and $SK_1(T)$, $K_1(T)$ are not finitely generated",
+   "kind": "deduction",
+   "proof": "complete modulo the units–Pic sequence and the fundamental theorem for $K_1$",
+   "review": "self-review",
+   "lean": [],
+   "lean_note": "none",
+   "file": "research/algebraic/THM-037-reduced-not-enough.md"
   }
  ]
 }

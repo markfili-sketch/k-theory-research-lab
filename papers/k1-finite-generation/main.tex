@@ -1,0 +1,189 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\eps}{\varepsilon}
+\newcommand{\fm}{\mathfrak m}\newcommand{\fp}{\mathfrak p}
+\DeclareMathOperator{\Frac}{Frac}\DeclareMathOperator{\Pic}{Pic}\DeclareMathOperator{\nil}{nil}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\emergencystretch=2em
+
+\title[Finite generation of $K_1$]{When is $K_1$ of a finitely generated commutative ring finitely generated?}
+\author{K$_0$ Lab}
+\date{Draft, 28 December 2026}
+
+\begin{document}
+\begin{abstract}
+Let $R$ be a commutative ring that is finitely generated as a ring. We show that $K_1(R)$ is a finitely generated group if and only if the additive group of the nilradical and $SK_1$ of the reduced ring $R_\red$ are finitely generated. The unit group never causes trouble beyond the nilradical, by a theorem of Roquette, of which we give a short proof. The first condition can fail in several ways, and an example shows that the second can fail too. The criterion and its proof, including Roquette's theorem, are checked in Lean~4; the last example is not, and rests on cited theorems. The ingredients are known. We did not find the criterion stated in the literature, but our search was limited.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+Rings are commutative with $1$. ``Finitely generated'' (f.g.) refers to $\Z$-algebras for rings and to abelian groups for groups. $K_1(R)$ is the abelianization of $GL(R)$, written multiplicatively, and $SK_1(R)$ is the kernel of $\det\colon K_1(R)\to R^\times$. The class of a unit splits $\det$, so
+\begin{equation}\label{eq:split}
+K_1(R)\cong R^\times\times SK_1(R).
+\end{equation}
+We write $N=\nil(R)$ and $R_\red=R/N$.
+
+Bass conjectured that all $K_n(R)$ are f.g.\ when $R$ is a \emph{regular} f.g.\ ring. This note is about $n=1$ only, and about what happens without regularity. It proves nothing on the conjecture itself.
+
+\begin{theorem}\label{thm:main}
+Let $R$ be a f.g.\ commutative ring. Then $K_1(R)$ is f.g.\ if and only if
+\begin{enumerate}
+\item[(i)] the additive group of $N$ is f.g., and
+\item[(ii)] $SK_1(R_\red)$ is f.g.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:auto}
+If $SK_1(R_\red)=1$, then $K_1(R)$ is f.g.\ iff $(N,+)$ is. This applies when $R_\red$ is
+\begin{enumerate}
+\item[(a)] a Euclidean domain or a localization of one;
+\item[(b)] a f.g.\ integrally closed subring of a number field;
+\item[(c)] the coordinate ring of a smooth affine curve over a finite field.
+\end{enumerate}
+\end{corollary}
+For (a) see \S\ref{sec:sk1}. For (b) and (c), $SK_1=1$ is a theorem of Bass, Milnor and Serre and a variant of it \cite[III, Ex.~1.3.6 and Variant~2.5.1]{Weibel}; we only quote it.
+
+\begin{example}\label{ex:nil}
+Let $S$ be a reduced f.g.\ ring with $SK_1(S)=1$ and $S[\eps]=S[x]/(x^2)$. Here $N=S\eps\cong S$, so $K_1(S[\eps])$ is f.g.\ iff $(S,+)$ is. It is f.g.\ for $S=\Z$. It is not f.g.\ for $S=\F_p[x]$, where infinitely many summands $\Z/p$ appear, or for $S=\Z[\frac12]$, where the factor $(S,+)$ has rank $1$ but unbounded denominators.
+\end{example}
+
+\begin{example}\label{ex:cusp}
+Condition (ii) is not automatic. Let
+\[
+T=\F_p[x,\,t^2,\,t^3,\,y,\,y^{-1}]\subset\F_p[x,t,y,y^{-1}].
+\]
+This is a f.g.\ domain, so (i) holds trivially, but $SK_1(T)$ is not f.g.; see \S\ref{sec:cusp}.
+\end{example}
+
+\section{Nilpotent ideals}
+\begin{lemma}\label{lem:rad}
+Let $I$ be an ideal contained in the Jacobson radical of $R$. Then $1\to1+I\to K_1(R)\to K_1(R/I)\to1$ is exact.
+\end{lemma}
+\begin{proof}
+This is the absolute form of \cite[III, Lemma~2.4]{Weibel}. A matrix over $R$ is invertible iff it is so modulo $I$, by the determinant. Hence $GL(R)\to GL(R/I)$ is onto, and so is the map on $K_1$. Let $x\in K_1(R)$ map to $1$. Commutators lift, so $x$ is the class of some $A\in GL_n(R)$ with $A\equiv1$ modulo $I$. The last diagonal entry $u$ of $A$ is a unit in $1+I$. Clearing the last row and column by elementary matrices gives $[A]=[D][u]$ with $D\in GL_{n-1}(R)$ and $D\equiv1$. By induction on $n$, $x=[v]$ with $v\in1+I$. Finally $\det[v]=v$, so $1+I\to K_1(R)$ is injective.
+\end{proof}
+
+\begin{lemma}\label{lem:nil}
+Let $I$ be nilpotent. The group $1+I$ is f.g.\ iff $(I,+)$ is.
+\end{lemma}
+\begin{proof}
+For $i\ge1$ the map $u\mapsto u-1$ induces an isomorphism $(1+I^i)/(1+I^{i+1})\cong I^i/I^{i+1}$, because $uv-1=(u-1)+(v-1)+(u-1)(v-1)$. A group extension of abelian groups is f.g.\ iff both ends are. Descending induction on $i$ from $I^m=0$ gives the claim for all $I^i$.
+\end{proof}
+The groups $1+I$ and $(I,+)$ need not be isomorphic: for $I=(x)$ in $\F_2[x]/(x^3)$ the first is cyclic of order $4$ and the second is not cyclic.
+
+\begin{lemma}\label{lem:sk}
+If $I$ is contained in the Jacobson radical, then $SK_1(R)\to SK_1(R/I)$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+If $x\in SK_1(R)$ maps to $1$, then $x=[u]$ with $u\in1+I$ by Lemma~\ref{lem:rad}, and $u=\det x=1$. If $y\in SK_1(R/I)$, lift it to $x\in K_1(R)$. Then $\det x\in1+I$, and $x[\det x]^{-1}$ lies in $SK_1(R)$ and still maps to $y$.
+\end{proof}
+
+\section{Units}
+\begin{theorem}[Roquette \cite{Roquette}]\label{thm:units}
+If $R$ is f.g.\ and reduced, then $R^\times$ is f.g.
+\end{theorem}
+Roquette's theorem is about domains; we took its statement from \cite{EG}. The proof here was written so as to use only what Lean's library has. We need three lemmas.
+
+\begin{lemma}\label{lem:val}
+Let $D$ be a Dedekind domain, $K$ a finite extension of $\Frac(D)$ and $0\ne g\in D$. There is a homomorphism $f\colon K^\times\to\Z^r$ such that every $u\in\ker f$ that is integral over $D[1/g]$ is integral over $D$.
+\end{lemma}
+\begin{proof}
+Let $L$ be the separable closure of $\Frac(D)$ in $K$, and $q$ a power of the characteristic exponent with $K^q\subseteq L$. The integral closure $C$ of $D$ in $L$ is a Dedekind domain. Let $v_1,\dots,v_r$ be the valuations of the primes of $C$ containing $g$, and $f(u)=(v_i(u^q))_i$. Let $f(u)=0$ and $g^mu$ be integral over $D$. Then $(g^mu)^q\in C$, so $v(u^q)\ge0$ also at the primes not containing $g$. Hence $u^q\in C$, and $u$ is integral over $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:const}
+Let $k\subseteq K$ be fields and $0\ne x\in K$. If $u\in K$ is integral over $k[x]$ and over $k[x^{-1}]$, then $u$ is algebraic over $k$.
+\end{lemma}
+\begin{proof}
+Otherwise $u^{-1}$ is not a unit of $k[u^{-1}]$, and some valuation ring $V\supseteq k[u^{-1}]$ of $K$ does not contain $u$. But $V$ contains $x$ or $x^{-1}$ and is integrally closed, so $u\in V$.
+\end{proof}
+
+\begin{lemma}\label{lem:spec}
+Let $A\subseteq B$ be domains with $B$ of finite type over $A$. There are a domain $C\supseteq A$, of finite type and algebraic over $A$, and an $A$-algebra map $\varphi\colon B\to C$ such that $b=1$ whenever $b\in B$ is algebraic over $A$ and $\varphi(b)=1$.
+\end{lemma}
+\begin{proof}
+Let $k=\Frac(A)$ and let $\fm$ be a maximal ideal of $kB\subseteq\Frac(B)$. The field $kB/\fm$ is finite over $k$; let $C$ be the image of $B$ in it. If $b\ne1$ is algebraic over $A$, then $b-1$ divides in $B$ some $0\ne a\in A$. So $\varphi(b)=1$ would give $a=0$ in $C$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:units}]
+Say that a domain $A$ has property $U$ if $B^\times$ is f.g.\ for every domain $B\supseteq A$ of finite type and algebraic over $A$.
+
+\emph{$\F_p$ and $\Z$ have $U$.} Over $\F_p$, $B$ is a finite field. Over $\Z$, $B$ is integral over some $\Z[1/g]$ and $\Frac(B)$ is a number field. The kernel of $f$ from Lemma~\ref{lem:val} ($D=\Z$) on $B^\times$ consists of units of the ring of integers. Apply Dirichlet's theorem.
+
+\emph{If $A$ has $U$, so does $A[X]$.} Let $B\supseteq A[X]$ be as in the definition, $k=\Frac(A)$, $K=\Frac(B)$, and $x\in K$ the image of $X$. $B$ is integral over $A[X][1/g]$ for some $g\ne0$. Lemma~\ref{lem:val} for $D=k[x]$ and $g$ gives $f_1$ on $K^\times$ such that the units of $B$ in $\ker f_1$ are integral over $k[x]$. Being then integral over $k[x^{-1}][x]$, those that are also in the kernel of a second map $f_2$, given by the lemma for $D=k[x^{-1}]$ and the element $x^{-1}$, are integral over $k[x^{-1}]$ too. By Lemma~\ref{lem:const} the group $B^\times\cap\ker f_1\cap\ker f_2$ consists of elements algebraic over $A$. By Lemma~\ref{lem:spec} it embeds in $C^\times$, which is f.g.\ by $U$. So $B^\times$ is an extension of a subgroup of some $\Z^r$ by a f.g.\ group.
+
+\emph{Domains.} Let $B=A[y_1,\dots,y_n]$ be a domain and let $A$ have $U$. If $y_1$ is transcendental over $A$, then $A[y_1]$ has $U$ by the previous step. If it is algebraic, $A[y_1]$ has $U$ by transitivity. By induction on $n$, $B$ has $U$, and in particular $B^\times$ is f.g. Start with the image of $\Z$ in $B$.
+
+\emph{Reduced rings.} $R$ has finitely many minimal primes $\fp_i$ and embeds in $\prod R/\fp_i$, so $R^\times$ embeds in $\prod(R/\fp_i)^\times$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$R$ is noetherian, so $N$ is nilpotent. By \eqref{eq:split} and Lemma~\ref{lem:sk}, $K_1(R)$ is f.g.\ iff $R^\times$ and $SK_1(R_\red)$ are. The sequence $1\to1+N\to R^\times\to R_\red^\times\to1$ is exact and $R_\red^\times$ is f.g.\ by Theorem~\ref{thm:units}. So $R^\times$ is f.g.\ iff $1+N$ is, that is, iff $(N,+)$ is, by Lemma~\ref{lem:nil}.
+\end{proof}
+
+\section{Euclidean domains and their localizations}\label{sec:sk1}
+That $SK_1(S)=1$ for a Euclidean domain $S$ is classical \cite[III, Ex.~1.3.5]{Weibel}. The Euclidean algorithm takes any column $w\in S^{n}$ to $(0,\dots,0,*)^T$ by elementary operations; only division with a smaller remainder is used. A column over a localization $M^{-1}S$ is a unit times the image of a column over $S$, so it can be reduced in the same way. Apply this to the last column of $A\in GL_n(M^{-1}S)$. The result is $\begin{psmallmatrix}D&0\\c&u\end{psmallmatrix}$ with $u$ a unit and $D$ invertible, so $[A]=[D][u]$. By induction every class in $K_1(M^{-1}S)$ is the class of a unit, and $SK_1(M^{-1}S)=1$.
+
+\section{A domain with \texorpdfstring{$SK_1$}{SK1} not finitely generated}\label{sec:cusp}
+We prove the claim of Example~\ref{ex:cusp}. Let $B=\F_p[x,t]$, $I=t^2B$ and $A=\F_p[x,t^2,t^3]$. Then $I\subset A$, $A/I=\F_p[x]$ and $B/I=\F_p[x][t]/(t^2)$. Since $\Pic(B)=\Pic(A/I)=0$, the units--Pic sequence \cite[I, Thm.~3.10]{Weibel} gives
+\[
+\Pic(A)\cong\frac{(B/I)^\times}{B^\times\cdot(A/I)^\times}
+=\frac{\F_p^\times\times(1+t\,\F_p[x])}{\F_p^\times}\cong(\F_p[x],+),
+\]
+which is not f.g. The determinant $K_0(A)\to\Pic(A)$ is onto, so $K_0(A)$ is not f.g. By the fundamental theorem \cite[III, Thm.~3.6]{Weibel}, $K_0(A)$ is a direct factor of $K_1(A[y,y^{-1}])=K_1(T)$. So $K_1(T)$ is not f.g. As $T$ is a f.g.\ domain, $T^\times$ is f.g.\ by Theorem~\ref{thm:units}, and \eqref{eq:split} shows that $SK_1(T)$ is not f.g.\qed
+
+The ring $T$ has dimension $3$ and is not normal, hence not regular, so this does not touch Bass's conjecture.
+
+\section{What is checked, and how}
+The Lean development is in \lean{formalization/lean} of the repository
+\begin{center}\url{https://github.com/markfili-sketch/k-theory-research-lab}\end{center}
+It uses Mathlib v4.37.1, contains no \lean{sorry}, and the declarations below depend only on the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration, in the namespace \lean{KTheoryLab}\\
+\midrule
+Theorem~\ref{thm:main} & \lean{K1.fg\_iff\_SK1\_reduced}\\
+Corollary~\ref{cor:auto}(a) & \lean{SK1.eq\_bot\_of\_euclideanDomain}\\
+ & \lean{SK1.eq\_bot\_of\_isLocalization}\\
+ & \lean{K1.fg\_iff\_of\_reduced\_euclidean}\\
+Corollary~\ref{cor:auto}(b), (c) & not formalized, cited\\
+Example~\ref{ex:nil} & \lean{K1.dual\_fg\_iff}, \lean{K1.fg\_dual\_int}\\
+ & \lean{bass\_torsion}, \lean{bass\_denominators}\\
+Example~\ref{ex:cusp} & not formalized, uses cited theorems\\
+Lemma~\ref{lem:rad} & \lean{K1.map\_mk\_surjective}, \lean{K1.kerEquiv}, \lean{K1.kerEquiv\_apply}\\
+Lemma~\ref{lem:nil} & \lean{principalUnits\_fg\_iff}\\
+Lemma~\ref{lem:sk} & \lean{SK1.equivOfLeJacobson}\\
+Theorem~\ref{thm:units} & \lean{units\_fg\_of\_isReduced}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Related formalizations} The library Tau Ceti \cite{TauCeti} contains the relative form of Lemma~\ref{lem:rad} and $SK_1=1$ for Euclidean domains, and is formalizing the theorem of Bass, Milnor and Serre. Our proofs do not depend on it.
+
+\subsection*{Use of AI} The proofs, the Lean code and this text were written by an AI system under human direction. A second AI agent, which wrote its own proofs before reading these, found no error in the mathematics or in the Lean statements. No mathematician has reviewed them.
+
+\subsection*{Questions for a reader}
+\begin{enumerate}
+\item Is Theorem~\ref{thm:main} stated somewhere in the literature?
+\item What is the smallest dimension of a f.g.\ reduced ring whose $SK_1$ is not f.g.? Example~\ref{ex:cusp} has dimension $3$.
+\item For which classes of regular f.g.\ rings of dimension at least $2$ is $SK_1$ known to be f.g.?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{EG} J.-H.~Evertse and K.~Gy\H{o}ry, \emph{Effective results for unit equations over finitely generated domains}, arXiv:1107.5756, 2011.
+\bibitem{Roquette} P.~Roquette, \emph{Einheiten und Divisorklassen in endlich erzeugbaren K\"orpern}, Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{60} (1958), 1--21. (Not consulted; quoted from \cite{EG}.)
+\bibitem{TauCeti} \emph{Tau Ceti}, Lean~4 library, \url{https://github.com/TauCetiProject/TauCeti}, consulted 28 December 2026.
+\bibitem{Weibel} C.~A.~Weibel, \emph{The $K$-book: an introduction to algebraic $K$-theory}, Graduate Studies in Mathematics 145, American Mathematical Society, 2013.
+\end{thebibliography}
+\end{document}

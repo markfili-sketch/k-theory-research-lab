@@ -1,6 +1,6 @@
 # Research state
 
-_Last updated: 2026-12-28: $SK_1$ and finite generation of $K_1$ (THM-035, THM-036, in Lean)._
+_Last updated: 2026-12-28: note on the finite generation of $K_1$ (THM-037, `papers/k1-finite-generation/`); licence Apache 2.0._
 
 ## Results
 
@@ -43,6 +43,7 @@ Generated from `research/results.json` (the only place where statuses are edited
 | THM-034 | $R$ commutative, finitely generated over $\mathbb Z$: $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are | deduction | complete | self-review | compiled (`K1.fg_iff_SK1_nilradical`, `units_fg_iff_nilradical`) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
 | THM-035 | $SK_1(R)\cong SK_1(R/I)$ for $I$ in the Jacobson radical; for $R$ finitely generated over $\mathbb Z$, $K_1(R)$ is finitely generated iff $SK_1(R_{\mathrm{red}})$ and $(\mathrm{nil}(R),+)$ are | deduction | complete | self-review | compiled (`SK1.equivOfLeJacobson`, `SK1.equivOfLeJacobson_apply`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
 | THM-036 | $SK_1=1$ for Euclidean domains and their localizations; then $K_1(R)$ is finitely generated iff $(\mathrm{nil}(R),+)$ is, when $R_{\mathrm{red}}$ is of this kind | known result | complete | self-review | compiled (`SK1.eq_bot_of_euclideanDomain`, `SK1.eq_bot_of_isLocalization`, …) | [THM-035-036-SK1.md](research/algebraic/THM-035-036-SK1.md) |
+| THM-037 | $T=\mathbb F_p[x,t^2,t^3,y,y^{-1}]$ is a finitely generated domain and $SK_1(T)$, $K_1(T)$ are not finitely generated | deduction | complete modulo the units–Pic sequence and the fundamental theorem for $K_1$ | self-review | none | [THM-037-reduced-not-enough.md](research/algebraic/THM-037-reduced-not-enough.md) |
 <!-- results:end -->
 
 ## Simulator (2026-12-26)
@@ -232,4 +233,12 @@ Background: Bass's conjecture ($K_n(R)$ finitely generated for $R$ regular and f
 * **THM-036** (Lean): $SK_1=1$ for Euclidean domains (known, also in Tau Ceti) and their localizations. $K_1(\mathbb F_p[x])$, $K_1(\mathbb Z[\frac12])$, $K_1(\mathbb Z[\varepsilon])$ are finitely generated; this closes, for the first two, the gap noted under THM-032.
 * **Verification:** locally `lake build KTheoryLab.SK1` success; the 12 new declarations use only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`. The whole library and the full list (158 declarations) are checked in CI.
 * **Gaps:** self-review only. Nothing on $SK_1$ of reduced rings beyond the Euclidean case; $K_1(\mathbb Z[x])$ is not computed.
-* **Next action:** degree 1 is reduced to $SK_1$ of reduced rings; the natural continuation is $K_1(\mathbb Z[x])$ (homotopy invariance for regular rings) or a pause on this line for an outside review.
+* **Next action:** done in the next section.
+
+## Note for an outside reader (2026-12-28)
+
+* **Central question of this line:** for which finitely generated commutative rings is $K_1(R)$ finitely generated? Answer so far: iff the additive group of the nilradical and $SK_1(R_{\mathrm{red}})$ are (THM-034, THM-035).
+* **Note:** `papers/k1-finite-generation/main.tex`, compiled in CI, with proofs and the table of Lean declarations.
+* **THM-037** (on paper, not in Lean): a finitely generated domain with $SK_1$ not finitely generated, so the second condition is needed.
+* **Gaps:** no mathematician has read it; whether the criterion is in the literature is not settled (search log 32).
+* **Next action:** find a reader in algebraic K-theory. No new theorems on this line before that.

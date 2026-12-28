@@ -97,11 +97,16 @@ jobs:
           root_file: main.tex
           working_directory: papers/k0-foundations
           latexmk_use_lualatex: false
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: papers/k1-finite-generation
+          latexmk_use_lualatex: false
       - name: No unresolved citations or references
         shell: bash
         run: |
           set -euo pipefail
-          if grep -nE "undefined|Citation .* undefined" papers/k0-foundations/main.log; then
+          if grep -nE "undefined|Citation .* undefined" papers/k0-foundations/main.log papers/k1-finite-generation/main.log; then
             echo "unresolved citations or references" >&2
             exit 1
           fi
@@ -109,3 +114,7 @@ jobs:
         with:
           name: k0-foundations-pdf
           path: papers/k0-foundations/main.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k1-finite-generation-pdf
+          path: papers/k1-finite-generation/main.pdf
