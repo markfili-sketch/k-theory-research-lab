@@ -1,0 +1,10 @@
+Z/4 n=3 |GL|=86016 GL^ab=[ 2 ] units=[ 2 ] true
+Z/8 n=3 |GL|=44040192 GL^ab=[ 2, 2 ] units=[ 2, 2 ] true
+Z/9 n=2 |GL|=3888 GL^ab=[ 2, 3 ] units=[ 2, 3 ] true
+Z/12 n=3 |GL|=966131712 GL^ab=[ 2, 2 ] units=[ 2, 2 ] true
+F2[e] n=3 |GL|=86016 GL^ab=[ 2 ] units=[ 2 ] true
+F3[e] n=2 |GL|=3888 GL^ab=[ 2, 3 ] units=[ 2, 3 ] true
+F5[e] n=2 |GL|=300000 GL^ab=[ 4, 5 ] units=[ 4, 5 ] true
+F2[x]/x^3 n=3 |GL|=44040192 GL^ab=[ 4 ] units=[ 4 ] true
+F3[x]/x^3 n=2 |GL|=314928 GL^ab=[ 2, 3, 3 ] units=[ 2, 3, 3 ] true
+F2[x,y]/m^2 n=3 |GL|=44040192 GL^ab=[ 2, 2 ] units=[ 2, 2 ] true

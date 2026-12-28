@@ -398,6 +398,26 @@
    "lean": ["K1.fg_iff_of_isNilpotent", "K1.fg_iff_nilradical", "principalUnits_fg_iff"],
    "lean_note": "compiled",
    "file": "research/algebraic/THM-031-032-nilpotent-ideals.md"
+  },
+  {
+   "id": "THM-033",
+   "statement": "$R$ reduced commutative, finitely generated over $\\mathbb Z$: $R^\\times$ is finitely generated (Roquette)",
+   "kind": "known result",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": ["units_fg_of_isReduced", "units_fg_of_isDomain", "exists_valuations", "isAlgebraic_of_isIntegralElem", "exists_specialization", "UnitsFG.polynomial"],
+   "lean_note": "compiled",
+   "file": "research/algebraic/THM-033-034-units.md"
+  },
+  {
+   "id": "THM-034",
+   "statement": "$R$ commutative, finitely generated over $\\mathbb Z$: $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are",
+   "kind": "deduction",
+   "proof": "complete",
+   "review": "self-review",
+   "lean": ["K1.fg_iff_SK1_nilradical", "units_fg_iff_nilradical"],
+   "lean_note": "compiled",
+   "file": "research/algebraic/THM-033-034-units.md"
   }
  ]
 }

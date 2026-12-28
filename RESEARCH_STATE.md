@@ -1,6 +1,6 @@
 # Research state
 
-_Last updated: 2026-12-27: $K_1$ modulo a nilpotent ideal and finite generation (THM-031, THM-032, in Lean)._
+_Last updated: 2026-12-28: units of finitely generated commutative rings and $K_1$ (THM-033, THM-034, in Lean)._
 
 ## Results
 
@@ -39,6 +39,8 @@ Generated from `research/results.json` (the only place where statuses are edited
 | THM-030 | $K_1$ of three finitely generated non-reduced rings: infinite rank, infinite torsion, unbounded denominators (with LEM-011) | deduction | complete | self-review | compiled; "not reduced" is in Lean, "hence not regular" is on paper (`bass_rank`, `bass_torsion`, …) | [THM-029-030-finite-generation.md](research/algebraic/THM-029-030-finite-generation.md) |
 | THM-031 | $1\to 1+I\to K_1(R)\to K_1(R/I)\to1$ exact, $R$ commutative, $I$ in the Jacobson radical | known result | complete | self-review | compiled (`K1.map_mk_surjective`, `K1.kerEquiv`, …) | [THM-031-032-nilpotent-ideals.md](research/algebraic/THM-031-032-nilpotent-ideals.md) |
 | THM-032 | $I$ nilpotent, $R$ commutative: $K_1(R)$ is finitely generated iff $K_1(R/I)$ and the additive group of $I$ are | deduction | complete | self-review | compiled (`K1.fg_iff_of_isNilpotent`, `K1.fg_iff_nilradical`, …) | [THM-031-032-nilpotent-ideals.md](research/algebraic/THM-031-032-nilpotent-ideals.md) |
+| THM-033 | $R$ reduced commutative, finitely generated over $\mathbb Z$: $R^\times$ is finitely generated (Roquette) | known result | complete | self-review | compiled (`units_fg_of_isReduced`, `units_fg_of_isDomain`, …) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
+| THM-034 | $R$ commutative, finitely generated over $\mathbb Z$: $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are | deduction | complete | self-review | compiled (`K1.fg_iff_SK1_nilradical`, `units_fg_iff_nilradical`) | [THM-033-034-units.md](research/algebraic/THM-033-034-units.md) |
 <!-- results:end -->
 
 ## Simulator (2026-12-26)
@@ -210,4 +212,13 @@ Background: Bass's conjecture ($K_n(R)$ finitely generated for $R$ regular and f
 * **THM-032** (Lean): for $I$ nilpotent, $K_1(R)$ is finitely generated iff $K_1(R/I)$ and the additive group of $I$ are; for noetherian $R$ this applies to the nilradical. So in degree 1 the failures of THM-030 are measured exactly by the nilradical, and the question reduces to reduced rings.
 * **Verification:** locally `lake build KTheoryLab.Nilpotent` success (3688 jobs); the 6 new declarations use only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`. The whole library and the full list (138 declarations) are checked in CI.
 * **Gaps:** self-review only. That $K_1$ of $\mathbb Z[x]$, $\mathbb F_p[x]$, $\mathbb Z[\frac12]$ is finitely generated is classical and not proved here.
-* **Next action:** an independent review of THM-029 to THM-032; then units of reduced finitely generated rings (needed for the reduced case in degree 1; source to be located).
+* **Next action:** done in the next section, except a review by someone else.
+
+## Units and $K_1$ of finitely generated commutative rings (2026-12-28)
+
+* **THM-033** (Lean: `Units.lean`): the units of a reduced commutative ring finitely generated over $\mathbb Z$ form a finitely generated group. For domains this is a theorem of Roquette (1958); the proof here is by induction on generators, from Dirichlet's unit theorem.
+* **THM-034** (Lean): for $R$ commutative and finitely generated over $\mathbb Z$, $R^\times$ is finitely generated iff the additive group of the nilradical is, and $K_1(R)$ is finitely generated iff $SK_1(R)$ and the additive group of the nilradical are.
+* **Second look at THM-029 to THM-032:** GAP computes $GL_n(R)^{\mathrm{ab}}$ for ten finite commutative rings; all agree with $R^\times$ (`computations/review_k1/`). The review label stays "self-review": the same author did it.
+* **Verification:** locally `lake build KTheoryLab.Units` success (7212 jobs); the new declarations use only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`. The whole library and the full list (146 declarations) are checked in CI.
+* **Gaps:** self-review only. Nothing is proved about $SK_1(R)$ for reduced or regular $R$: in degree 1, for commutative rings, this is what remains of the question of finite generation.
+* **Next action:** $SK_1$ in dimension 1: which part of the Bass–Milnor–Serre theorem ($SK_1(\mathcal O_K)=1$) exists in Lean; Tau Ceti first.
