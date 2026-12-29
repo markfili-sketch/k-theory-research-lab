@@ -39,7 +39,7 @@ Searches (2026-12-22): GitHub repository and code search (`k-theory lean`, `alge
 
 ### Tau Ceti (closest)
 
-[TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti), commit `4439b07`, Apache-2.0, Lean 4.38.0-rc2. Its README describes it as written by AI contributors under human-reviewed roadmaps, incubated by the Lean FRO and the Mathlib Initiative. Statements read in the source; **not compiled here**. `KZero R` is the split Grothendieck group of f.g. projective *right* modules; ours uses left modules.
+[TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti), commit `4439b07`, Apache-2.0, Lean 4.38.0-rc2. Its README describes it as written by AI contributors under human-reviewed roadmaps, incubated by the Lean FRO and the Mathlib Initiative. Statements read in the source; **not compiled here** (the modules on $K_1$ and $SK_1$ were compiled on 2026-12-28, `reports/tauceti-comparison-2026-12-28.md`). `KZero R` is the split Grothendieck group of f.g. projective *right* modules; ours uses left modules.
 
 | Here | Tau Ceti | Comparison |
 |---|---|---|

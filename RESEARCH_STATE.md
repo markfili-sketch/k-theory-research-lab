@@ -252,5 +252,6 @@ No new result; gaps of the existing ones are closed or stated.
 * **Scope:** what stays out of Lean, with reasons, is now decided in `ROADMAP.md`.
 * **EXP-005 `pari-rim`:** the isomorphism of THM-023 on 45 sample classes, $p\le29$, by explicit generators; 0 disagreements.
 * **EXP-009:** its code now has a test in CI on an invented graph, without the download.
+* **Tau Ceti compiled** (`reports/tauceti-comparison-2026-12-28.md`): THM-031 and the injectivity in THM-035 follow in a few lines from its theorems; the finiteness statements were not found there; on $SK_1$ of arithmetic rings it is ahead.
 * **Sources:** Swan's Theorem 2 read; Rim 1959 not accessible (search log 33–35).
 * **Next action:** the five answers of issue #9 (`ROADMAP.md`); a human reader.
